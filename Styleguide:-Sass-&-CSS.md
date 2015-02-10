@@ -198,6 +198,15 @@ Needless to say magic numbers are a plague and should be avoided at all costs. W
 }
 ```
 
+### Units of Measurement
+!TODO: add rules.
+
+#### Fonts
+!TODO: add rules.
+
+#### Layout/Grid-based
+!TODO: add rules.
+
 ### Colors
 In order to make colors as simple as they can be, my advice would be to respect the following order of preference for color formats:
 
@@ -709,6 +718,7 @@ Your selectors are fundamental to writing good CSS. We strive to adhere to the f
 * **Do not nest selectors unnecessarily**, because this will increase specificity and affect where else you can use your styles.
 * **Do not qualify selectors unnecessarily**, as this will impact the number of different elements you can apply styles to.
 * **Keep selectors as short as possible**, in order to keep specificity down and performance up.
+* **Keep specificity (see below) as homogenous as possible** when choosing selectors
 
 - - -
 
@@ -729,22 +739,6 @@ We try to not:
 * nest selectors when possible in our Sass;
 * qualify classes in our selectors;
 * chain selectors in our Sass/CSS.
-
-- - -
-
-## Units of Measurement
-!TODO: add rules.
-
-### Fonts
-!TODO: add rules.
-
-### Layout/Grid-based
-!TODO: add rules.
-
-- - -
-
-## Attributes: classes vs. ids
-!TODO: add rules.
 
 - - -
 
