@@ -4,12 +4,23 @@ Welcome to the edX CSS/Sass Styleguide. Before continuing, you should have a gen
 
 At the end of the day, edX's styles should be kept as simple and understandable as it can be. CSS is a simple language. Sass, our pre-processor of choice and being intended to write CSS, should not get much more complex than regular CSS. The [KISS principle](http://en.wikipedia.org/wiki/KISS_principle) (Keep It Simple Stupid) is key here and may even take precedence over the [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself) principle (Don't Repeat Yourself) in some circumstances.
 
+### Sources
+The following were great sources of inspiration, guidance, and debate:
+
+* http://cssguidelin.es/
+* http://sass-guidelin.es/
+* http://codeguide.co/
+* https://github.com/styleguide/css
 
 - - -
 
 ## Background
 
+For more context and related details, please see the following companion documentation:
 
+* HTML Styleguide (!TODO: add link to wiki doc.)
+* Accessibility Styleguide (!TODO: add link to wiki doc.)
+* edX Development Standards (!TODO: add link.)
 
 ### Sass (in SCSS syntax)
 The majority of our CSS is processed from Sass, our chosen pre-processor.
@@ -240,6 +251,8 @@ $tmg-f2:  0.25s;
 $tmg-f3:  0.125s;
 ```
 
+**Tip: If using Sublime Text 2/3, the [Abacus Package](https://packagecontrol.io/packages/Abacus), makes short work of this.**
+
 ### Property and Declaration Order
 Sass/CSS properties should be ordered in [Concentric CSS](https://github.com/brandon-rhodes/Concentric-CSS) order, where properties are defined based on moving from the outside to the inside of an element's box model.
 
@@ -268,6 +281,8 @@ Example:
   font-size: 1.5rem;
 }
 ```
+
+**Tip: If using Sublime Text 2/3, the [CSScomb](https://packagecontrol.io/packages/CSScomb%20Alpha%20Sort), makes short work of this.**
 
 ### Selector/Rule Nesting
 One particular feature Sass provides that is being overly misused by many developers is selector nesting. Selector nesting offers a way for stylesheet authors to compute long selectors by nesting shorter selectors within each others.
@@ -472,6 +487,8 @@ Example Table of Contents:
 
 ```
 
+Begin every new major section of a CSS project with a title:
+
 #### Global Sass Elements Documentation
 Every variable, function, mixin and placeholder that is intended to be reused all over the codebase should be documented as part of the global API using [SassDoc](http://sassdoc.com/).
 
@@ -506,6 +523,40 @@ $vertical-rhythm-baseline: 1.5rem;
 ## UI Naming Conventions
 !TODO: add naming convention rules.
 
+### Naming Elements
+Name an element something that is sensible, but somewhat ambiguous: aim for high reusability. For example, instead of a class like ``.site-nav``, choose something like ``.primary-nav``; rather than ``.footer-links``, favour a class like ``.sub-links``.
+
+The first name of each of the two examples above is tied to a very specific use case: they can only be used as the site’s navigation or the footer’s links respectively. By using slightly more ambiguous names (such as those in the second of each two examples), we can increase our ability to reuse these components in different circumstances.
+
+```scss
+// Example: Nope
+// Runs the risk of becoming out of date; not very maintainable.
+.blue {
+  color: blue;
+}
+
+// Example: Nope
+Depends on location in order to be rendered properly and does not maintain homogenous specificity.
+.header span {
+  color: blue;
+}
+
+// Example: Nope
+Too specific; limits our ability to reuse.
+.header-color {
+  color: blue;
+}
+
+// Example: Yep
+Nicely abstracted, very portable, doesn’t risk becoming out of date.
+.highlight-color {
+  color: blue;
+}
+```
+
+### Behavior-based Classes
+!TODO: add rules.
+
 ### Sass Elements
 There are a few things you can name in Sass, and it is important to name them well so the whole code base looks both consistent and easy to read:
 
@@ -532,11 +583,11 @@ $vertical-rhythm-baseline: 1.5rem;
 #### Elements that are Constants
 If you happen to be a framework developer or library writer, you might find yourself dealing with variables that are not meant to be updated in any circumstances: constants. 
 
-We suggest all-caps snakerized variables when they are constants. Not only is this a very old convention, but it also contrasts well with usual lowercased hyphenated variables.
+We suggest all-caps variables when they are constants. Not only is this a very old convention, but it also contrasts well with usual lowercased variables.
 
 ```scss
 // Example: Yep
-$CSS_POSITIONS: top, right, bottom, left, center;
+$CSS-POSITIONS: top, right, bottom, left, center;
 
 // Example: Nope
 $css-positions: top, right, bottom, left, center;
@@ -561,6 +612,126 @@ $ora-configuration: ( ... );
 
 - - -
 
+## UI Principles
+
+### Objection-Orientation
+Object-orientation is a programming paradigm that breaks larger programs up into smaller, in(ter)dependent objects that all have their own roles and responsibilities. When applied to CSS, we call it object-oriented CSS, or OOCSS. OOCSS deals with the separation of UIs into structure and skin: breaking UI components into their underlying structural forms, and layering their cosmetic forms on separately. 
+
+Example: 
+```scss
+// A simple, design-free button object. Extend this object with a `.button-*` skin class.
+.button {
+  display: inline-block;
+  padding: 1em 2em;
+  vertical-align: middle;
+}
+
+// button: confirm (extends .button)
+.button-confirm {
+  background-color: green;
+  color: white;
+}
+
+// button: delete (extends .button)
+.button-delete {
+  background-color: red;
+  color: white;
+}
+```
+
+```HTML
+<button class="btn  btn-delete">Delete</button>
+```
+
+We prefer the multiple-class approach over using a Sass ``@extend``: using multiple classes in your markup, as opposed to wrapping the classes up into one using a preprocessor:
+
+* gives us a better paper-trail in our markup, and allows you to see quickly and explicitly which classes are acting on a piece of HTML;
+* allows for greater composition in that classes are not tightly bound to other styles in your CSS.
+
+Whenever we are building a UI component, we prefer breaking it into two parts: one for structural styles (paddings, layout, etc.) and another for skin (colours, typefaces, etc.).
+
+### The Single Responsibility Principle
+The single responsibility principle is a paradigm that, very loosely, states that all pieces of code (in our case, classes) should focus on doing one thing and one thing only.
+
+What this means for us is that our CSS should be composed of a series of much smaller classes that focus on providing very specific and limited functionality.
+
+```scss
+// Example: Nope
+.error-message {
+  display: block;
+  padding: 10px;
+  border-top: 1px solid #f00;
+  border-bottom: 1px solid #f00;
+  background-color: #fee;
+  color: #f00;
+  font-weight: bold;
+}
+
+.success-message {
+  display: block;
+  padding: 10px;
+  border-top: 1px solid #0f0;
+  border-bottom: 1px solid #0f0;
+  background-color: #efe;
+  color: #0f0;
+  font-weight: bold;
+}
+
+// Example: Yep
+.box {
+  display: block;
+  padding: 10px;
+}
+
+.message {
+  border-style: solid;
+  border-width: 1px 0;
+  font-weight: bold;
+}
+
+.message--error {
+  background-color: #fee;
+  color: #f00;
+}
+
+.message--success {
+  background-color: #efe;
+  color: #0f0;
+}
+```
+- - -
+
+## Selectors
+Your selectors are fundamental to writing good CSS. We strive to adhere to the following principles when constructing our selectors:
+
+* **Select what you want explicitly**, rather than relying on circumstance or coincidence. Good Selector Intent will rein in the reach and leak of your styles.
+* **Write selectors for reusability**, so that you can work more efficiently and reduce waste and repetition.
+* **Do not nest selectors unnecessarily**, because this will increase specificity and affect where else you can use your styles.
+* **Do not qualify selectors unnecessarily**, as this will impact the number of different elements you can apply styles to.
+* **Keep selectors as short as possible**, in order to keep specificity down and performance up.
+
+- - -
+
+## Specificity
+Specificity can, among other things:
+
+* limit your ability to extend and manipulate a codebase;
+* interrupt and undo CSS’ cascading, inheriting nature;
+* cause avoidable verbosity in your project;
+* prevent things from working as expected when moved into different environments;
+* lead to serious developer frustration.
+
+All of these issues are greatly magnified when working on a larger project with a number of developers contributing code. **We try to make sure there isn’t a lot of variance between selectors in our codebase, and that all selectors strive for as low a specificity as possible.**
+
+We try to not:
+
+* use IDs in our Sass/CSS;
+* nest selectors when possible in our Sass;
+* qualify classes in our selectors;
+* chain selectors in our Sass/CSS.
+
+- - -
+
 ## Units of Measurement
 !TODO: add rules.
 
@@ -578,6 +749,57 @@ $ora-configuration: ( ... );
 - - -
 
 ## Style/Display Hacks
+
+### Using !important
+The !important modifier (example: ``margin: { 0 !important }``) does have a place in CSS projects, but only if used sparingly and proactively.
+
+Proactive use of !important is when it is used before you’ve encountered any specificity problems; when it is used as a guarantee rather than as a fix. For example:
+
+```css
+.one-half {
+    width: 50% !important;
+}
+
+.hidden {
+    display: none !important;
+}
+```
+
+These two helper, or utility, classes are very specific in their intentions: we would only use them if we wanted something to be rendered at 50% width or not rendered at all. If we didn’t want this behaviour, we would not use these classes, therefore whenever we do use them we will definitely want them to win.
+
+Here we proactively apply !important to ensure that these styles always win. This is correct use of !important to guarantee that these trumps always work, and don’t accidentally get overridden by something else more specific.
+
+Incorrect, reactive use of !important is when it is used to combat specificity problems after the fact: applying !important to declarations because of poorly architected CSS. For example, let’s imagine we have this HTML:
+
+```HTML
+<div class="content">
+    <h2 class="heading-sub">...</h2>
+</div>
+```
+
+…and this CSS:
+
+```CSS
+.content h2 {
+    font-size: 2em;
+}
+
+.heading-sub {
+    font-size: 1.5em !important;
+}
+```
+
+For the sake of specificity, preferred alternatives to the reactive use of !important (when refactoring or proper styling isn't an option) are: 
+
+1. to place a rule within the ``_shame.scss`` Sass partial of an edX app. This places the rule at the end of the Sass's compilation order, and isolates/organizes rules that need to be addressed in the near future for others.
+
+2. to chain the selector (preferrably in the ``_shame.scss`` file mentioned above) with a double of the original selector.
+
+Example of double-chaining: 
+
+```scss
+.notes-copy.notes-copy { ... }
+```
 
 ### Browser Specific Styles
 We encourage troubleshooting and building code that will work in all browsers without special modifications, but sometimes it is necessary to use conditional IE comments for CSS hooks we can use in our stylesheets.
