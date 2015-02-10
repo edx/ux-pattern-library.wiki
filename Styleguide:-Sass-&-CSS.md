@@ -1,6 +1,15 @@
 ## General
 
+Welcome to the edX CSS/Sass Styleguide. Before continuing, you should have a general understanding for specificity, the cascading principle of Cascading Style Sheets, the [SCSS](http://sass-lang.com/) syntax, and knowledge of Sass/SCSS compilation.
+
 At the end of the day, edX's styles should be kept as simple and understandable as it can be. CSS is a simple language. Sass, our pre-processor of choice and being intended to write CSS, should not get much more complex than regular CSS. The [KISS principle](http://en.wikipedia.org/wiki/KISS_principle) (Keep It Simple Stupid) is key here and may even take precedence over the [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself) principle (Don't Repeat Yourself) in some circumstances.
+
+
+- - -
+
+## Background
+
+
 
 ### Sass (in SCSS syntax)
 The majority of our CSS is processed from Sass, our chosen pre-processor.
@@ -21,6 +30,7 @@ In general, edX styling should adhere to:
 * mulitple selectors displayrelated selectors on the same line; unrelated selectors on new lines;
 * a space before any opening brace ({);
 * properties and values on the same line;
+* limit use of shorthand declarations to instances where you must explicitly set all the available values.
 * detailed comments to help readers;
 
 
@@ -29,14 +39,15 @@ In general, edX styling should adhere to:
 .foo {
   display: block;
   overflow: hidden;
-  padding: 0 1em;
+  padding-top: 0;
+  padding-right: 1em;
 }
 
 // Example: Nope
 .foo 
 { display: block;
   overflow: hidden;
-  padding: 0 1em; }
+  padding: 0 1em inherit inherit; }
 
 // Example: Nope
 .foo {
@@ -58,7 +69,7 @@ Adding to those CSS-related guidelines, we want to pay attention to:
 * mixin calls with no @content coming before any declaration;
 * nested selectors always coming after a new line;
 * mixin calls with @content coming after any nested selector;
-* no new line before a closing brace (}).
+* no new line before a closing brace (});
 
 Example:
 
@@ -125,13 +136,13 @@ URLs should be quoted as well, for the same reasons as above:
 Numbers should display leading zeros before a decimal value less than one. Never display trailing zeros.
 
 ```scss
-// Yep
+// Example: Yep
 .foo {
   padding: 2em;
   opacity: 0.5;
 }
 
-// Nope
+// Example: Nope
 .foo {
   padding: 2.0em;
   opacity: .5;
@@ -142,10 +153,10 @@ Numbers should display leading zeros before a decimal value less than one. Never
 When dealing with lengths, a 0 value should never ever have a unit.
 
 ```scss
-// Yep
+// Example: Yep
 $length: 0;
 
-// Nope
+// Example: Nope
 $length: 0em;
 ```
 
@@ -153,12 +164,12 @@ $length: 0em;
 Top-level numeric calculations should always be wrapped in parentheses. Not only does this requirement dramatically improve readability, it also prevents some edge cases by forcing Sass to evaluate the contents of the parentheses.
 
 ```scss
-// Yep
+// Example: Yep
 .foo {
   width: (100% / 3);
 }
 
-// Nope
+// Example: Nope
 .foo {
   width: 100% / 3;
 }
@@ -172,7 +183,7 @@ Needless to say magic numbers are a plague and should be avoided at all costs. W
 ```scss
 // Magic Number: This value is the lowest I could find to align the top of `.foo` with its parent. Ideally, we should fix it properly.
 .foo {
-  top: 0.327em; /* 1 */
+  top: 0.327em;
 }
 ```
 
@@ -189,13 +200,13 @@ For starters, keywords often speak for themselves. The HSL representation is not
 When using HSL or RGB notation, always add a single space after a comma (,) and no space between parentheses ((, )) and content.
 
 ```scss
-// Yep
+// Example: Yep
 .foo {
   color: rgba(0, 0, 0, 0.1);
   background: hsl(300, 100%, 100%);
 }
 
-// Nope
+// Example: Nope
 .foo {
   color: rgba(0,0,0,0.1);
   background: hsl( 300, 100%, 100% );
@@ -206,11 +217,11 @@ When using HSL or RGB notation, always add a single space after a comma (,) and 
 When using a color more than once, store it in a variable with a meaningful name representing the color (with the proper level of theming application applied):
 
 ```scss
-// Yep
+// Example: Yep
 $action-primary-color: hsla(0%, 0%, 26%, 1.0);
 $error-color: red;
 
-// Nope
+// Example: Nope
 $sass-pink: blue;
 $light-blue: hsla(58%, 73%, 76%, 1.0);
 ```
@@ -308,7 +319,34 @@ Styling can be tricky and to some of our earlier principles, we strive to be cle
 * the thought process behind a way of doing things.
 
 #### Sass Comments (for development)
-When commenting a Sass-specific section, use Sass inline comments instead of a C-style block. This makes the comment invisible in the output, even in expanded mode during development.
+We start every mixin, function and extend with a block of documentation explaining:
+
+* what the following piece of code does
+* what arguments it accepts (if any)
+* an example for how to use it
+* We write them all in single-line Sass comments so that they do not get compiled into the generated CSS, allowing us to have documentation without worrying about bloating our code with unnecessary comments.
+
+Example comment block from a mixin partial: 
+```scss
+//
+// Prints out the width and height of an element.
+//
+// $width - String or number representation of the element width
+// $height - String or number representation of the element height
+// false if it is the same as the width
+//
+// Examples
+// @include size(10px);
+// @include size(10px, 30px);
+//
+
+@mixin size($width, $height: false) {
+  width: $width;
+  height: if($height, $height, $width);
+}
+```
+
+When commenting on a particular section or line of Sass/CSS code, use Sass inline comments instead of a block. This makes the comment invisible in the output, even in expanded mode during development.
 
 ```scss
 // Add current module to the list of imported modules.
@@ -341,21 +379,14 @@ Example:
 ```
 
 #### CSS Comments (for production)
-While generally not needed or desired, there may be a case where you want comments to render in production-ready CSS. For that, please use a C-style comment block before the described CSS block.
+While generally not needed or desired, there may be a case where you want comments to render in production-ready CSS. For that, please use an inline comment before the described Sass/CSS properties affected.
 
-Example: 
-
+Example comment block from a mixin partial: 
 ```css
-/**
- * Helper class to truncate and add ellipsis to a string too long for it to fit
- * on a single line.
- * 1. Prevent content from wrapping, forcing it on a single line.
- * 2. Add ellipsis at the end of the line.
- */
-.ellipsis {
-  white-space: nowrap; /* 1 */
-  text-overflow: ellipsis; /* 2 */
-  overflow: hidden;
+.foo {
+  /* <gollum>We makes it's position fixed, my precious</gollum> */ 
+  position: fixed;
+  ...
 }
 ```
 
@@ -365,8 +396,79 @@ A table of contents of major sections of a Sass file should be included and upda
 * Sass Compilation files (e.g. main.scss, app.scss)
 * Vendor Sass/CSS files (which should retain their original syntax for maintenance/updating purposes)
 
-Example:
+A table of contents for each Sass file/partial should contain:
+
+* App Name + Sass file/partial name;
+* General summary of the scope of the file;
+* Sections of rules/stlying (with an anchor for easy finding in the file)
+* Summary of sections with brief descriptions
+
+Example Table of Contents:
 ```scss
+
+// ------------------------------
+// edX LMS: Actions
+
+// About: Sass partial for styling all of the LMS's actions (buttons, links, form actions, etc.). Further customization per view or UI element (e.g. header, primary nav) should be done in those specific files/partials.             
+
+// #SETTINGS
+// Global:                    scoped variables and config.
+
+// #TOOLS
+// Mixins:                    Useful mixins.
+// Functions:                 Useful functions.
+// Animations/Transitions:    Canned motion/stateful changing.
+
+// #BASE
+// Reset:                     Basic reset of button/action elements.
+// Visual Styles:             Presentation styles/types for actions.
+
+// #COMPONENTS
+// Primary:                   Primary actions.
+// Secondary:                 Secondary actions.
+// Tertiary:                  Less important actions.
+// Inline:                    Inline actions.
+// Action Groups:             groups of actions together.
+// Action + Multiple Select:  dropdown actions.
+
+// #CONTEXTS
+// Messages:                  Actions in messages and alerts.
+// States:                    Disabled, loading, processing, etc.
+// Buttons:                   Button elements.
+
+// #TRUMPS
+// Hacks:                     IE9 and Display fixes.
+// ------------------------------
+
+// ------------------------------
+// #SETTINGS
+// ------------------------------
+// sections content goes here...
+
+// ------------------------------
+// #TOOLS
+// ------------------------------
+// sections content goes here...
+
+// ------------------------------
+// #BASE
+// ------------------------------
+// sections content goes here...
+
+// ------------------------------
+// #COMPONENTS
+// ------------------------------
+// sections content goes here...
+
+// ------------------------------
+// #CONTEXTS
+// ------------------------------
+// sections content goes here...
+
+// ------------------------------
+// #TRUMPS
+// ------------------------------
+// sections content goes here...
 
 ```
 
@@ -433,10 +535,10 @@ If you happen to be a framework developer or library writer, you might find your
 We suggest all-caps snakerized variables when they are constants. Not only is this a very old convention, but it also contrasts well with usual lowercased hyphenated variables.
 
 ```scss
-// Yep
+// Example: Yep
 $CSS_POSITIONS: top, right, bottom, left, center;
 
-// Nope
+// Example: Nope
 $css-positions: top, right, bottom, left, center;
 ```
 
