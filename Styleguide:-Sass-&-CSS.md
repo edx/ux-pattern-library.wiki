@@ -97,15 +97,15 @@ Example:
     
     // STATE: hover and focus
     &:hover, &:focus {
-      color: red;
+        color: red;
     }
 
     &.is-disabled {
-      opacity: 0.5;
+        opacity: 0.5;
     }
 
-    @include respond-to('small') {
-      overflow: visible;
+    @include media($mobile) {
+        @include span-columns(3);
     }
 }
 ```
@@ -644,7 +644,122 @@ Example ``main.scss`` compile:
 - - -
 
 ## UI Naming Conventions
-!TODO: add naming convention rules.
+Naming conventions in CSS are hugely useful in making your code more strict, more transparent, and more informative.
+
+A good naming convention tells us:
+
+* what type of thing a class does;
+* where a class can be used;
+* what (else) a class might be related to.
+
+### Naming Syntax
+The naming convention we follow is based off of hyphen (-) delimited strings:
+
+```scss
+// Examples: Yep
+.navigation-primary { ... }
+
+.has-errors { ... }
+
+// Examples: Nope
+navigationPrimary { ... }
+
+.has__errors { ... }
+```
+
+For larger, more interrelated pieces of UI that require a number of classes, we use a BEM-like naming convention in philosophy, but not in execution (i.e. no underscores or double-hyphens). BEM, meaning Block, Element, Modifier, is a front-end methodology coined by developers working at Yandex. Whilst BEM is a complete methodology, here we are only concerned with its naming convention. 
+
+BEM splits components’ classes into three groups:
+
+* **Block**: The sole root of the component.
+* **Element**: A component part of the Block.
+* **Modifier**: A variant or extension of the Block.
+
+While we don't follow the specific syntax of BEM, we do follow the sequence of block -> element -> modifier when creating class attribute names.
+
+```scss
+// Example: Yep
+.header { ... }
+
+.header-logo { ... }
+
+.header-tagline { ... }
+
+// Example: Nope
+.header {
+    
+    .logo { ... }
+
+    .tagline { ... }
+}
+
+// Example: Nope
+.header {
+    
+    .header-logo { ... }
+
+    .header-tagline { ... }
+}
+
+// Example: Nope
+.header {
+    
+    img { ... }
+}
+
+.headerTagline { ... }
+
+```
+
+```scss
+// Example: Yep
+.course { ... }
+
+.course-title { ... }
+
+.course-image { ... }
+
+.course-description { ... }
+
+...
+
+.listing-courses { ... }
+
+.listing-courses {
+    
+    // specific within listing-centric styling of a course element
+    .course { ... }
+
+    .course-description { ... }
+}
+```
+
+BEM's philosophical benefits allow us to manage specificity, nesting, and styling-scent (letting someone not intimately familiar with your markup to follow what's being styled).
+
+**Note:** Since we follow [SMACSS](https://smacss.com/)'s stateful class conventions, any BEM-centric classes should not consider state. Those state-focused classes will be added separately.
+
+```scss
+// Example: Yep
+.course { ... }
+
+.course {
+
+    // STATE: is-loading
+    &.is-loading { ... }
+    
+    // CASE: is not available
+    &.is-unavailable { ... }
+
+    // CASE: has reprequisites
+    &.has-prereqs { ... }
+}
+
+// Example: Nope
+.course.is-loading { ... }
+
+// Example: Nope
+.course-is-unavailable { ... }
+```
 
 ### Naming Elements
 Name an element something that is sensible, but somewhat ambiguous: aim for high reusability. For example, instead of a class like ``.site-nav``, choose something like ``.primary-nav``; rather than ``.footer-links``, favour a class like ``.sub-links``.
@@ -679,6 +794,48 @@ Nicely abstracted, very portable, doesn’t risk becoming out of date.
 
 ### Behavior-based Classes
 !TODO: add rules.
+
+### Responsive Breakpoints
+Media queries should not be tied to specific devices. Media queries should take care of a range of screen sizes, until the design breaks and the next media query takes over. For the same reasons, breakpoints should not be named after devices but something more general.
+
+At this point, any naming convention that makes crystal clear that a design is not intimately tied to a specific device type will do the trick, as long as it gives a sense of the range covered.
+
+```scss
+// Example: Yep
+$breakpoints: (
+  'medium': (min-width: 800px),
+  'large': (min-width: 1000px),
+  'huge': (min-width: 1200px),
+);
+
+// Example: Nope
+$breakpoints: (
+  'mobile-phone': (min-width: 480px),
+  'tablet': (min-width: 800px),
+  'computer': (min-width: 1000px),
+  'tv': (min-width: 1200px),
+);
+```
+#### Referencing Breakpoints
+We lean on [Neat](http://neat.bourbon.io/) to help in [formatting our media queries](http://thoughtbot.github.io/neat-docs/latest/#media) and referencing our breakpoints.
+
+```scss
+// Example: using Neat's media-query syntax
+.course-card {
+    // CASE: baseline/small
+    @include span-columns(8);
+
+    // CASE: medium 
+    @include media($breakpoints, medium) {
+        @include span-columns(4);
+    } 
+
+    // CASE: large 
+    @include media($breakpoints, large) {
+        @include span-columns(2);
+    }  
+}
+```
 
 ### Sass Elements
 There are a few things you can name in Sass, and it is important to name them well so the whole code base looks both consistent and easy to read:
@@ -812,12 +969,12 @@ What this means for us is that our CSS should be composed of a series of much sm
   font-weight: bold;
 }
 
-.message--error {
+.message-error {
   background-color: #fee;
   color: #f00;
 }
 
-.message--success {
+.message-success {
   background-color: #efe;
   color: #0f0;
 }
