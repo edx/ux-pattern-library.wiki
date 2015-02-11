@@ -18,8 +18,9 @@ The following were great sources of inspiration, guidance, and debate:
 
 For more context and related details, please see the following companion documentation:
 
-* HTML Styleguide (!TODO: add link to wiki doc.)
-* Accessibility Styleguide (!TODO: add link to wiki doc.)
+* [General Front End Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-General)
+* [HTML Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-HTML)
+* [Accessibility Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Accessibility)
 * edX Development Standards (!TODO: add link.)
 
 ### Sass (in SCSS syntax)
