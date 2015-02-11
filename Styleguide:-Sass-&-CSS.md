@@ -662,7 +662,7 @@ The naming convention we follow is based off of hyphen (-) delimited strings:
 .has-errors { ... }
 
 // Examples: Nope
-navigationPrimary { ... }
+.navigationPrimary { ... }
 
 .has__errors { ... }
 ```
