@@ -216,6 +216,8 @@ Some utilities we leverage include:
 * [Grid Calculator](http://gridcalculator.dk/) - for grid definition
 * [Neat](http://neat.bourbon.io/) - for grid implementation/management
 
+**Note**: When using or designing a layout, we adhere to the **The Separation of Concerns** UI principle (see in this doc) and markup/styles for the layout should be independent of the content within the layout.
+
 ### Colors
 In order to make colors as simple as they can be, my advice would be to respect the following order of preference for color formats:
 
@@ -782,19 +784,19 @@ The first name of each of the two examples above is tied to a very specific use 
 }
 
 // Example: Nope
-Depends on location in order to be rendered properly and does not maintain homogenous specificity.
+// Depends on location in order to be rendered properly and does not maintain homogenous specificity.
 .header span {
     color: blue;
 }
 
 // Example: Nope
-Too specific; limits our ability to reuse.
+// Too specific; limits our ability to reuse.
 .header-color {
     color: blue;
 }
 
 // Example: Yep
-Nicely abstracted, very portable, doesn’t risk becoming out of date.
+// Nicely abstracted, very portable, doesn’t risk becoming out of date.
 .highlight-color {
     color: blue;
 }
@@ -987,6 +989,28 @@ What this means for us is that our CSS should be composed of a series of much sm
   color: #0f0;
 }
 ```
+
+### The Separation of Concerns
+The separation of concerns is a principle which, at first, sounds a lot like the single responsibility principle. The separation of concerns states that code should be broken up and be **modular**.
+
+A great example is layout. When using a grid system, all of the code pertaining to layout should exist on its own, without including anything else. Ideally, we've written code that handles layout, and that’s it:
+
+```html
+<div class="layout">
+    <div class="layout-item  two-thirds">
+        <section class="content-primary">
+            ...
+        </section>
+    </div>
+
+    <div class="layout-item  one-third">
+        <section class="content-secondary">
+            ...
+        </section>
+    </div>
+</div>
+```
+
 - - -
 
 ## Selectors
