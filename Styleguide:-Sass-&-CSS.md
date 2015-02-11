@@ -199,13 +199,24 @@ Needless to say magic numbers are a plague and should be avoided at all costs. W
 ```
 
 ### Units of Measurement
-!TODO: add rules.
+Use px for font-size, because it offers absolute control over text. Additionally, unit-less line-height is preferred because it does not inherit a percentage value of its parent element, but instead is based on a multiplier of the font-size.
+
+We prefer using relative units (rems or percentage-based) in general for sizing. Thinking in pixel-based dimensions is easier to plan out, so we leverage some utilities to convert pixel-based values/scales to a relative scale:
+
+* [Bourbon's Pixel to Rems Mixin](http://bourbon.io/docs/#px-to-rem)
 
 #### Fonts
-!TODO: add rules.
+When sizing type, we prefer to use rems as our unit of measurement. Rems allow us to scale type size while still scoping the base of the scale to a relative point in our UI (read more about [rems](http://snook.ca/archives/html_and_css/font-size-with-rem) in [type-sizing](http://css-tricks.com/rems-ems/)). 
+
+When we use rems, we always set a base scale (usually 62.5% on the body DOM element, which converts a base 16px browser default size to ~10px for easier font-sizing properties with a scale based on 10).
 
 #### Layout/Grid-based
-!TODO: add rules.
+With grids that control our layouts, we prefer percentage-based measurements (alongside pixel or feature-based media-queries for responsiveness).
+
+Some utilities we leverage include:
+
+* [Grid Calculator](http://gridcalculator.dk/) - for grid definition
+* [Neat](http://neat.bourbon.io/) - for grid implementation/management
 
 ### Colors
 In order to make colors as simple as they can be, my advice would be to respect the following order of preference for color formats:
