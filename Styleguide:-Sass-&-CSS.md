@@ -685,6 +685,14 @@ While we don't follow the specific syntax of BEM, we do follow the sequence of b
 
 .header-tagline { ... }
 
+...
+
+.header-edx { ... }
+
+.header-edx-logo { ... }
+
+.header-edx-tagline { ... }
+
 // Example: Nope
 .header {
     
