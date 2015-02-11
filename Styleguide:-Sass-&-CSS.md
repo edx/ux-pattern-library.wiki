@@ -534,11 +534,11 @@ application
 |   |   └── layouts           // grid, canned layouts, layout-based rules
 |   |   └── shame             // browser/UI hacks, and poorly-scoped overrides
 |   |   └── themes            // canned/formal themes for application 
-|   |   |   └── [theme-name]      // individual theme
-|   |   └── utilities     // utilities 
-|   |   └── vendor        // vendor overrides, and standalone css
-|   |   └── views         // page/view specifics
-|   |   └── main.scss     // main application compile
+|   |   |   └── [theme-name]  // individual theme
+|   |   └── utilities         // utilities 
+|   |   └── vendor            // vendor overrides, and standalone css
+|   |   └── views             // page/view specifics
+|   |   └── main.scss         // main application compile
 |   ...
 ```
 
