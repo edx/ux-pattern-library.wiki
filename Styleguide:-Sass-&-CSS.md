@@ -199,8 +199,6 @@ Needless to say magic numbers are a plague and should be avoided at all costs. W
 ```
 
 ### Units of Measurement
-Use px for font-size, because it offers absolute control over text. Additionally, unit-less line-height is preferred because it does not inherit a percentage value of its parent element, but instead is based on a multiplier of the font-size.
-
 We prefer using relative units (rems or percentage-based) in general for sizing. Thinking in pixel-based dimensions is easier to plan out, so we leverage some utilities to convert pixel-based values/scales to a relative scale:
 
 * [Bourbon's Pixel to Rems Mixin](http://bourbon.io/docs/#px-to-rem)
