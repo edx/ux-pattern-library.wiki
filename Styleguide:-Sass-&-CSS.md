@@ -34,8 +34,8 @@ When possible and supported, we prefer [LibSass](https://github.com/sass/libsass
 ## Syntax & Formatting
 In general, edX styling should adhere to:
 
-* two (2) spaces indents, no tabs;
-* ideally, 80-characters wide lines;
+* four (4) spaces indents, no tabs;
+* ideally, 100-characters wide lines;
 * properly written multi-line CSS rules (one rule per line);
 * meaningful use of whitespace;
 * mulitple selectors displayrelated selectors on the same line; unrelated selectors on new lines;
@@ -48,17 +48,17 @@ In general, edX styling should adhere to:
 ```scss
 // Example: Yep
 .foo {
-  display: block;
-  overflow: hidden;
-  padding-top: 0;
-  padding-right: 1rem;
+    display: block;
+    overflow: hidden;
+    padding-top: 0;
+    padding-right: 1rem;
 }
 
 // Example: Nope
 .foo 
 { display: block;
-  overflow: hidden;
-  padding: 0 1em inherit inherit; }
+    overflow: hidden;
+    padding: 0 1em inherit inherit; }
 
 // Example: Nope
 .foo {
@@ -87,26 +87,26 @@ Example:
 ```scss
 .foo, .foo-bar,
 .baz {
-  $length: 50rem;
+    $length: 50rem;
 
-  @include ellipsis;
-  @include size($length);
-  display: block;
-  overflow: hidden;
-  margin: 0 auto;
-  
-  // STATE: hover and focus
-  &:hover, &:focus {
-    color: red;
-  }
+    @include ellipsis;
+    @include size($length);
+    display: block;
+    overflow: hidden;
+    margin: 0 auto;
+    
+    // STATE: hover and focus
+    &:hover, &:focus {
+      color: red;
+    }
 
-  &.is-disabled {
-    opacity: 0.5;
-  }
+    &.is-disabled {
+      opacity: 0.5;
+    }
 
-  @include respond-to('small') {
-    overflow: visible;
-  }
+    @include respond-to('small') {
+      overflow: visible;
+    }
 }
 ```
 
@@ -134,12 +134,12 @@ URLs should be quoted as well, for the same reasons as above:
 ```scss
 // Example: Yep
 .foo {
-  background-image: url('/images/logo-edx.jpg');
+    background-image: url('/images/logo-edx.jpg');
 }
 
 // Example: Nope
 .foo {
-  background-image: url(/images/logo-edx.jpg);
+    background-image: url(/images/logo-edx.jpg);
 }
 ```
 
@@ -149,14 +149,14 @@ Numbers should display leading zeros before a decimal value less than one. Never
 ```scss
 // Example: Yep
 .foo {
-  padding: 2rem;
-  opacity: 0.5;
+    padding: 2rem;
+    opacity: 0.5;
 }
 
 // Example: Nope
 .foo {
-  padding: 2.0rem;
-  opacity: .5;
+    padding: 2.0rem;
+    opacity: .5;
 }
 
 ```
@@ -177,12 +177,12 @@ Top-level numeric calculations should always be wrapped in parentheses. Not only
 ```scss
 // Example: Yep
 .foo {
-  width: (100% / 3);
+    width: (100% / 3);
 }
 
 // Example: Nope
 .foo {
-  width: 100% / 3;
+    width: 100% / 3;
 }
 ```
 
@@ -194,7 +194,7 @@ Needless to say magic numbers are a plague and should be avoided at all costs. W
 ```scss
 // Magic Number: This value is the lowest I could find to align the top of `.foo` with its parent. Ideally, we should fix it properly.
 .foo {
-  top: 0.327rem;
+    top: 0.327rem;
 }
 ```
 
@@ -231,14 +231,14 @@ When using HSL or RGB notation, always add a single space after a comma (,) and 
 ```scss
 // Example: Yep
 .foo {
-  color: rgba(0, 0, 0, 0.1);
-  background: hsl(300, 100%, 100%);
+    color: rgba(0, 0, 0, 0.1);
+    background: hsl(300, 100%, 100%);
 }
 
 // Example: Nope
 .foo {
-  color: rgba(0,0,0,0.1);
-  background: hsl( 300, 100%, 100% );
+    color: rgba(0,0,0,0.1);
+    background: hsl( 300, 100%, 100% );
 }
 ```
 
@@ -280,23 +280,23 @@ Example:
 
 ```scss
 .foo {
-  $foo-color: hsla(58%, 73%, 76%, 1.0);
+    $foo-color: hsla(58%, 73%, 76%, 1.0);
 
-  @include margin(0 20rem);
-  @include clearfix();
-  
-  @extend %bar;
+    @include margin(0 20rem);
+    @include clearfix();
+    
+    @extend %bar;
 
-  width: 10rem;
-  height: 10rem;
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  background: black;
-  overflow: hidden;
-  color: $foo-color;
-  font-weight: bold;
-  font-size: 1.5rem;
+    width: 10rem;
+    height: 10rem;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    background: black;
+    overflow: hidden;
+    color: $foo-color;
+    font-weight: bold;
+    font-size: 1.5rem;
 }
 ```
 
@@ -308,20 +308,20 @@ One particular feature Sass provides that is being overly misused by many develo
 For instance, the following Sass nesting:
 ```scss
 .foo {
-  .bar {
-    &:hover {
-      color: red;
+    .bar {
+        &:hover {
+            color: red;
+        }
     }
-  }
 }
 ```
 ... will generate this CSS:
 
 ```css
 .foo {
-  &-bar {
-    color: red;
-  }
+    &-bar {
+      color: red;
+    }
 }
 ```
 
@@ -374,8 +374,8 @@ Example comment block from a mixin partial:
 //
 
 @mixin size($width, $height: false) {
-  width: $width;
-  height: if($height, $height, $width);
+    width: $width;
+    height: if($height, $height, $width);
 }
 ```
 
@@ -392,22 +392,22 @@ Sass comments that point out a particular context, such as a use-case or state o
 Example:
 ```scss
 .foo {
-  color: blue;
+    color: blue;
   
-  // STATE: hover and focus
-  &:hover, &:focus {
-    color: teal;
-  }
+    // STATE: hover and focus
+    &:hover, &:focus {
+      color: teal;
+    }
   
-  // STATE: is disabled
-  &.is-disabled {
-    @extend %disabled;
-  }
+    // STATE: is disabled
+    &.is-disabled {
+      @extend %disabled;
+    }
   
-  // CASE: has associated actions
-  &.has-actions {
-    display: block;
-  }
+    // CASE: has associated actions
+    &.has-actions {
+      display: block;
+    }
 }
 ```
 
@@ -417,9 +417,9 @@ While generally not needed or desired, there may be a case where you want commen
 Example comment block from a mixin partial: 
 ```css
 .foo {
-  /* <gollum>We makes it's position fixed, my precious</gollum> */ 
-  position: fixed;
-  ...
+    /* <gollum>We makes it's position fixed, my precious</gollum> */ 
+    position: fixed;
+    ...
 }
 ```
 
@@ -442,7 +442,7 @@ Example Table of Contents:
 // ------------------------------
 // edX LMS: Actions
 
-// About: Sass partial for styling all of the LMS's actions (buttons, links, form actions, etc.). Further customization per view or UI element (e.g. header, primary nav) should be done in those specific files/partials.             
+// About: Sass partial for styling all of the LMS's actions (buttons, links, form actions, etc.). Further customization per view or UI element (e.g. header, primary nav) should be done in those specific files/partials.
 
 // #SETTINGS
 // Global:                    scoped variables and config.
@@ -529,7 +529,7 @@ $vertical-rhythm-baseline: 1.5rem;
 !TODO: add rules.
 
 ### Vendor Files
-!TODO: add rules.
+We try to 
 
 ##### Known/Chosen Vendor Files
 * [Bourbon](http://bourbon.io/) ([docs](http://bourbon.io/docs/)) - A set of utilities for writing SCSS
@@ -550,25 +550,25 @@ The first name of each of the two examples above is tied to a very specific use 
 // Example: Nope
 // Runs the risk of becoming out of date; not very maintainable.
 .blue {
-  color: blue;
+    color: blue;
 }
 
 // Example: Nope
 Depends on location in order to be rendered properly and does not maintain homogenous specificity.
 .header span {
-  color: blue;
+    color: blue;
 }
 
 // Example: Nope
 Too specific; limits our ability to reuse.
 .header-color {
-  color: blue;
+    color: blue;
 }
 
 // Example: Yep
 Nicely abstracted, very portable, doesn’t risk becoming out of date.
 .highlight-color {
-  color: blue;
+    color: blue;
 }
 ```
 
@@ -590,11 +590,11 @@ Regarding variables, functions and mixins, we stick to something very similar to
 $vertical-rhythm-baseline: 1.5rem;
 
 @mixin size($width, $height: $width) {
-  // ...
+    // ...
 }
 
 @function opposite-direction($direction) {
-  // ...
+    // ...
 }
 ```
 
@@ -624,7 +624,7 @@ For instance, if you're working on the Open Response Assessment (ORA) project, y
 $ora-configuration: ( ... );
 
 @function ora-status($ora-complete) {
-  // ...
+    // ...
 }
 ```
 
@@ -639,20 +639,20 @@ Example:
 ```scss
 // A simple, design-free button object. Extend this object with a `.button-*` skin class.
 .button {
-  display: inline-block;
-  padding: 1rem 2rem;
-  vertical-align: middle;
+    display: inline-block;
+    padding: 1rem 2rem;
+    vertical-align: middle;
 }
 
 // button: confirm (extends .button)
 .button-confirm {
-  background-color: green;
-  color: white;
+    background-color: green;
+    color: white;
 }
 
 // button: delete (extends .button)
 .button-delete {
-  background-color: red;
+    background-color: red;
   color: white;
 }
 ```
