@@ -902,7 +902,7 @@ $ora-configuration: ( ... );
 
 ## UI Principles
 
-### Objection-Orientation
+### Object-Orientation
 Object-orientation is a programming paradigm that breaks larger programs up into smaller, in(ter)dependent objects that all have their own roles and responsibilities. When applied to CSS, we call it object-oriented CSS, or OOCSS. OOCSS deals with the separation of UIs into structure and skin: breaking UI components into their underlying structural forms, and layering their cosmetic forms on separately. 
 
 Example: 
