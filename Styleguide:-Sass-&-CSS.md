@@ -339,7 +339,7 @@ To prevent such a situation, **we avoid selector nesting as much as possible**. 
 
 
 ### Inline + In-Document Styles
-We strive to maintain proper separation of content and design, and therefore highly discourage the use of inline style=”…” attributes as well as ```<style></style>``` elements that contain rules on a per document or page level.
+We strive to maintain proper separation of content and design, and therefore **highly discourage the use of inline style=”…” attributes as well as ```<style></style>``` elements** that contain rules on a per document or page level.
 
 ### Inline Documentation
 Styling can be tricky and to some of our earlier principles, we strive to be clear in explaining why we did something so that the next person or the person 4 years later can follow why or how we were doing something. This means commenting on things like:
