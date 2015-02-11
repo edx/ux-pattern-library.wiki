@@ -520,21 +520,126 @@ $vertical-rhythm-baseline: 1.5rem;
 - - -
 
 ## File Organization
-!TODO: add rules.
+We adhere to the [7-1 Pattern](http://sass-guidelin.es/#the-7-1-pattern) when organizing our applications' Sass files. This means, we leverage the following directory structure:
+
+```scss
+application
+├── static
+|   └── vendor                // vendor packages that should not be split up
+|   └── css
+|   |   └── main.css          // compiled css
+|   └── sass
+|   |   └── base              // set up, variables, and reset
+|   |   └── components        // atomic, elemental, and molecular-level UI
+|   |   └── layouts           // grid, canned layouts, layout-based rules
+|   |   └── shame             // browser/UI hacks, and poorly-scoped overrides
+|   |   └── themes            // canned/formal themes for application 
+|   |   |   └── [theme-name]      // individual theme
+|   |   └── utilities     // utilities 
+|   |   └── vendor        // vendor overrides, and standalone css
+|   |   └── views         // page/view specifics
+|   |   └── main.scss     // main application compile
+|   ...
+```
 
 ### File Naming
-!TODO: add rules.
+We adhere to the following conventions when naming:
 
-### Directory Structure
-!TODO: add rules.
+* files should be named in all lowercase with ``-`` separating legible words (e.g. ``main-rtl.scss``)
+* Sass partial files (ones to never be compiled on their own) are prefixed with an underscore (e.g. ``_modal.scss``) for native Sass compilation parsing and for a visual cue that the file is not standalone.
+* Main Sass compilation files
+* Vendor files that need to be given the ``.scss`` file format (for compilation purposes), should preserve their original file names for easier maintenance and updating
 
 ### Vendor Files
-We try to 
+When using vendor files within our CSS/Sass, we follow our general vendor rules (!TODO: add link to general vendor standards once written). When possible, **we do not**:
+
+* edit a vendor file directly
+* change a vendor file's name
+* split specific vendor files that are bundled together (this means customizing folder paths when referencing vendor files)
 
 ##### Known/Chosen Vendor Files
 * [Bourbon](http://bourbon.io/) ([docs](http://bourbon.io/docs/)) - A set of utilities for writing SCSS
 * [Neat](http://neat.bourbon.io/) ([docs](http://thoughtbot.github.io/neat-docs/latest/)) - A responsive-friendly grid framework based upon Bourbon.
 * [Normalize](http://necolas.github.io/normalize.css/) - A common and basic CSS reset that makes cross-browser/agent rendering more consistent.
+
+### Main Style Compile
+The main file (usually labelled ``main.scss``) should be the only Sass file from the whole code base not to begin with an underscore. This file should not contain anything but ``@import`` and comments.
+
+Example ``main.scss`` compile: 
+
+```scss
+// ------------------------------
+// edX LMS: Main Style Compile
+
+// About: Sass compile for the edX LMS application. This does not contain styles for other edX products/experiences (e.g. account/onboarding).
+
+// ------------------------------
+// #VENDOR
+// ------------------------------
+@import 'vendor/bourbon/bourbon';
+@import 'vendor/neat/neat';
+@import 'vendor/jquery-ui';
+...
+
+// ------------------------------
+// #UTILITIES
+// ------------------------------
+@import 'utils/variables';
+@import 'utils/functions';
+@import 'utils/mixins';
+@import 'utils/helpers';
+...
+
+// ------------------------------
+// #BASE
+// ------------------------------
+@import 'base/reset';
+@import 'base/typography';
+...
+
+
+// ------------------------------
+// #COMPONENT
+// ------------------------------
+@import 'components/buttons';
+@import 'components/carousel';
+@import 'components/cover';
+@import 'components/dropdown';
+...
+
+// ------------------------------
+// #LAYOUT
+// ------------------------------
+@import 'layout/grid';
+@import 'layout/navigation';
+@import 'layout/header';
+@import 'layout/footer';
+@import 'layout/sidebar';
+@import 'layout/forms';
+...
+
+// ------------------------------
+// #VIEWS
+// ------------------------------
+@import 'views/admin';
+@import 'views/home';
+@import 'views/login';
+@import 'views/register';
+...
+
+// ------------------------------
+// #THEME
+// ------------------------------
+@import 'themes/[theme-name]/variables.scss';
+@import 'themes/[theme-name]/overrides.scss';
+
+// ------------------------------
+// #SHAME
+// ------------------------------
+@import 'utils/developers';
+@import 'shame/hacks';
+@import 'shame/overrides';
+```
 
 - - -
 
