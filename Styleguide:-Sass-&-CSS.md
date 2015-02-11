@@ -51,7 +51,7 @@ In general, edX styling should adhere to:
   display: block;
   overflow: hidden;
   padding-top: 0;
-  padding-right: 1em;
+  padding-right: 1rem;
 }
 
 // Example: Nope
@@ -64,12 +64,12 @@ In general, edX styling should adhere to:
 .foo {
     display: block; overflow: hidden;
 
-    padding: 0 1em;
+    padding: 0 1rem;
 }
 
 // Example: Nope
 .foo {
-    display: block; overflow: hidden; padding: 0 1em;
+    display: block; overflow: hidden; padding: 0 1rem;
 }
 ```
 
@@ -149,13 +149,13 @@ Numbers should display leading zeros before a decimal value less than one. Never
 ```scss
 // Example: Yep
 .foo {
-  padding: 2em;
+  padding: 2rem;
   opacity: 0.5;
 }
 
 // Example: Nope
 .foo {
-  padding: 2.0em;
+  padding: 2.0rem;
   opacity: .5;
 }
 
@@ -168,7 +168,7 @@ When dealing with lengths, a 0 value should never ever have a unit.
 $length: 0;
 
 // Example: Nope
-$length: 0em;
+$length: 0rem;
 ```
 
 ### Calculations
@@ -194,7 +194,7 @@ Needless to say magic numbers are a plague and should be avoided at all costs. W
 ```scss
 // Magic Number: This value is the lowest I could find to align the top of `.foo` with its parent. Ideally, we should fix it properly.
 .foo {
-  top: 0.327em;
+  top: 0.327rem;
 }
 ```
 
@@ -287,8 +287,8 @@ Example:
   
   @extend %bar;
 
-  width: 100px;
-  height: 100px;
+  width: 10rem;
+  height: 10rem;
   position: absolute;
   right: 0;
   bottom: 0;
@@ -369,8 +369,8 @@ Example comment block from a mixin partial:
 // false if it is the same as the width
 //
 // Examples
-// @include size(10px);
-// @include size(10px, 30px);
+// @include size(1rem);
+// @include size(1rem, 3rem);
 //
 
 @mixin size($width, $height: false) {
@@ -640,7 +640,7 @@ Example:
 // A simple, design-free button object. Extend this object with a `.button-*` skin class.
 .button {
   display: inline-block;
-  padding: 1em 2em;
+  padding: 1rem 2rem;
   vertical-align: middle;
 }
 
@@ -677,9 +677,9 @@ What this means for us is that our CSS should be composed of a series of much sm
 // Example: Nope
 .error-message {
   display: block;
-  padding: 10px;
-  border-top: 1px solid #f00;
-  border-bottom: 1px solid #f00;
+  padding: 10rem;
+  border-top: .1rem solid #f00;
+  border-bottom: .1rem solid #f00;
   background-color: #fee;
   color: #f00;
   font-weight: bold;
@@ -687,9 +687,9 @@ What this means for us is that our CSS should be composed of a series of much sm
 
 .success-message {
   display: block;
-  padding: 10px;
-  border-top: 1px solid #0f0;
-  border-bottom: 1px solid #0f0;
+  padding: 1rem;
+  border-top: .1rem solid #0f0;
+  border-bottom: .1rem solid #0f0;
   background-color: #efe;
   color: #0f0;
   font-weight: bold;
@@ -698,12 +698,12 @@ What this means for us is that our CSS should be composed of a series of much sm
 // Example: Yep
 .box {
   display: block;
-  padding: 10px;
+  padding: 1rem;
 }
 
 .message {
   border-style: solid;
-  border-width: 1px 0;
+  border-width: .1rem 0;
   font-weight: bold;
 }
 
@@ -784,7 +784,7 @@ Incorrect, reactive use of !important is when it is used to combat specificity p
 
 ```CSS
 .content h2 {
-    font-size: 2em;
+    font-size: 2rem;
 }
 
 .heading-sub {
