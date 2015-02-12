@@ -1,6 +1,6 @@
 ## General
 
-Welcome to the edX HTML Styleguide. Before continuing, you should have a general understanding of semantic markup, the syntax of HTML (5 preferrably), and knowledge of the Document Object Model (DOM).
+Welcome to the edX HTML Styleguide. Before continuing, you should have a general understanding of specificity, the cascading principle of Cascading Style Sheets, the [SCSS](http://sass-lang.com/) syntax, and knowledge of Sass/SCSS compilation.
 
 This document is meant to be referenced alongside the following more detailed styleguides:
 
@@ -103,7 +103,7 @@ Per HTML5 spec, typically there is no need to specify a type when including CSS 
 
 ```html
 <!-- Example: External CSS -->
-<link rel="stylesheet" href="code-guide.css">
+<link rel="stylesheet" href="main.min.css">
 
 <!-- Example: In-document CSS -->
 <style>
@@ -111,7 +111,30 @@ Per HTML5 spec, typically there is no need to specify a type when including CSS 
 </style>
 
 <!-- Example: JavaScript -->
-<script src="code-guide.js"></script>
+<script src="main.min.js"></script>
+```
+
+Its important to also:
+
+* load style and javascript assets directly needed for the page/view to render in the ``<head>`` 
+* load supplemental javascript assets for the page/view before the close of the ``<body>`` element (i.e. ``</body>``).
+* compress and reduce the filesize of production-ready assets as much as possible (with some communication of the compression in their name - ".min."). 
+
+```html
+<!DOCTYPE html>
+  <html>
+    <head>
+        <title>Page Title</title>
+
+        <link rel="stylesheet" href="main.min.css">
+        <script src="main.min.js"></script>
+    </head>
+    <body>
+        ...
+
+        <script src="view.min.js"></script>
+    </body>
+</html>
 ```
 
 ### Browser Specific Scoping
@@ -270,6 +293,7 @@ An important point to note is that you are not restricted to use one ``<footer>`
 The ``<main>`` element is an exact analogue of ARIA's ``role="main"``, and is designed to show screenreaders and assistive technologies exactly where main content begins, so it can be a target for a "skip links" keyboard command, for example. It could also be used for content syndication (Instapaper-ish things); mobile browsers could zoom in on main when encountering non-responsive websites. It should therefore be used once per page. If you use something like ``<div id="main">`` (or similar, such as ``<div id="content">``), simply replace that with ``<main role="main">``.
 
 - - -
+
 
 
 
