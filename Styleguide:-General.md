@@ -16,6 +16,17 @@ In general, edX styling should adhere to:
 
 - - -
 
+## File Organization
+
+### Vendor Files
+When possible, **we do not**:
+
+* edit a vendor file directly or change a vendor's source code
+* change a vendor file's name
+* split specific vendor files that are bundled together (this means customizing folder paths when referencing vendor files)
+
+- - -
+
 ## Git Etiquette
 Never check production-ready files into a codebase's repository including:
 
