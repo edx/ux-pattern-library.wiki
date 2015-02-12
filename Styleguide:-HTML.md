@@ -1,1 +1,276 @@
-!TODO: add rules.
+## General
+
+Welcome to the edX HTML Styleguide. Before continuing, you should have a general understanding of semantic markup, the syntax of HTML (5 preferrably), and knowledge of the Document Object Model (DOM).
+
+This document is meant to be referenced alongside the following more detailed styleguides:
+
+* [General Front End Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-General)
+* [Sass & CSS Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Sass-&-CSS)
+* [Accessibility Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Accessibility)
+
+- - -
+
+## Syntax & Formatting
+In general, edX styling should adhere to:
+
+* four (4) spaces indents, no tabs;
+* nested elements should be indented once;
+* don’t omit optional closing tags;
+* always use double quotes, never single quotes, on attributes;
+* use a new line for every block, list, or table element, and indent every such child element;
+* don't include a trailing slash in self-closing elements—[the HTML5](http://dev.w3.org/html5/spec-author-view/syntax.html#syntax-start-tag) spec says they're optional;
+* don't use HTML entity references;
+* detailed comments to help readers.
+
+We use the the HTML 5 Doctype to enforce standards mode and more consistent rendering in every browser possible with this simple doctype at the beginning of every HTML page.
+
+```html
+<!-- Example: Yep -->
+<!DOCTYPE html>
+<html>
+    <head>
+    </head>
+</html>
+```
+
+```html
+<!-- Example: Yep -->
+<!DOCTYPE html>
+  <html>
+    <head>
+        <title>Page Title</title>
+    </head>
+    <body>
+        <img src="images/company-logo.png" alt="Company">
+        <h1 class="hello-world">Hello, world!</h1>
+    </body>
+</html>
+```
+
+### Language Attribute
+Given that our applications have a global audience, we set this ``<html>`` attribute dynamically given a user's language preferences.
+
+```html
+<!-- Example: Yep -->
+<html lang="en-us">
+</html>
+```
+
+### Character Encoding
+We ensure proper rendering of your content by declaring an explicit character encoding. When doing so, you may avoid using character entities in your HTML, provided their encoding matches that of the document (generally UTF-8).
+
+```html
+<!-- Example: Yep -->
+<head>
+    <meta charset="UTF-8">
+</head>
+```
+
+### Attribute Order
+HTML attributes should come in this particular order for easier reading of code.
+
+* ``class``;
+* ``id, name``;
+* ``data-*``;
+* ``src``, ``for``, ``type``, ``ref``, ``value``;
+* ``title``, ``alt``;
+* ``aria-*``, ``role`.`
+
+### Boolean Attributes
+A boolean attribute is one that needs no declared value. XHTML required you to declare a value, but HTML5 has no such requirement. For further reading, consult the WhatWG section on boolean attributes:
+
+> The presence of a boolean attribute on an element represents the true value, and the absence of the attribute represents the false value.
+
+```html
+<!-- Example: Yep -->
+<button type="submit" disabled></button>
+
+<input type="checkbox" value="1" checked>
+
+<select>
+    <option value="1" selected>1</option>
+</select>
+```
+
+### Referenced Assets
+When referencing assets, we prefer:
+
+* to use an absolute path when referencing an external assets (not hosted by edX)
+* to use a root relative path when referencing an edX-hosted/managed asset
+* only reference assets 
+
+Per HTML5 spec, typically there is no need to specify a type when including CSS and JavaScript files as ``text/css`` and ``text/javascript`` are their respective defaults.
+
+```html
+<!-- Example: External CSS -->
+<link rel="stylesheet" href="code-guide.css">
+
+<!-- Example: In-document CSS -->
+<style>
+/*  ... */
+</style>
+
+<!-- Example: JavaScript -->
+<script src="code-guide.js"></script>
+```
+
+### Browser Specific Scoping
+We encourage troubleshooting and building code that will work in all browsers without special modifications, but sometimes it is necessary to use conditional IE comments for CSS hooks we can use in our stylesheets.
+
+Class the html tag with the appropriate version of IE to be used directly in the master stylesheet that contains the selector being re-written. There are several versions of this idea; here is a common one from the HMTL5 boilerplate.
+
+```html
+<!-- Example: Yep -->
+<!--[if IE 8]><html class="no-js lt-ie10 lt-ie9"><![endif]-->
+<!--[if IE 9]><html class="no-js lt-ie10"><![endif]-->
+<!--[if gt IE 9]><!--><html class="no-js"><!--<![endif]-->
+```
+
+#### IE compatibility mode
+Internet Explorer supports the use of a document compatibility ``<meta>`` tag to specify what version of IE the page should be rendered as. Unless circumstances require otherwise, it's most useful to instruct IE to use the latest supported mode with edge mode.
+
+```html
+<!-- Example: Yep -->
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+```
+
+### Inline Documentation
+Markup can be tricky and to some of our earlier principles, we strive to be clear in explaining why we did something so that the next person or the person 4 years later can follow why or how we were doing something. This means commenting on things like:
+
+* the structure and/or role of a file;
+* the goal of a ruleset;
+* the idea behind a magic number;
+* the reason for a CSS declaration;
+* the order of CSS declarations;
+* the thought process behind a way of doing things.
+
+#### HTML Comments
+While more rare than Sass/CSS comments in production files and questionable, we write every in-line/explanative HTML comment as such:
+
+```html
+<!-- wrapping for positioning/responsive purposes -->
+<div class="header-wrapper">
+  <header class="header header-global">
+      <h1 class="header-logo header-logo-product">
+        <!-- need to clear document flow -->
+        <img class="logo-product-image clearfix" src="company.png" alt="Company">
+        <span class="logo-product-name">Product Name</span>
+      </h1>
+  </header>
+</div>
+```
+
+Avoid writing closing tag comments, like ``<!-- /.element -->``. This just adds to page load time. 
+
+- - -
+
+## File Organization
+We adhere to the following:
+
+### File Naming
+We adhere to the following conventions when naming:
+
+* files should be named in all lowercase with ``-`` separating legible words (e.g. ``footer-global.html``)
+* prefix any partial or included file (a file that should not render on its own) with an underscore (e.g. ``_header-primary.html``).
+
+- - -
+
+## Semantics & Elements
+Almost all HTML elements carry an inherent meaning and should be used appropriately based on context. Follow these guidelines in that spirit:
+
+* Paragraphs of text should always be placed in a ``<p>`` tag. Never use multiple ``<br>`` tags.
+* Items in list form should always be in ``<ul>``, ``<ol>``, or ``<dl>``. Never use a set of ``<div>`` or ``<p>``.
+* Every form input that has text attached should utilize a ``<label>`` tag. Especially radio or checkbox elements.
+* Even though quotes around attributes is optional, always put quotes around attributes for readability.
+* Avoid trailing slashes in self-closing elements. For example, ``<br>``, ``<hr>``, ``<img>,`` and ``<input>``.
+* Don't set tabindex manually—rely on the browser to set the order.
+* Do not use the size attribute on your inputs The size attribute is relative to the font-size of the text inside the input. Instead use css width.
+* Do not use the size attribute on your images. Instead use css width/height.
+* Don’t use tables for layout, only for tabular data.
+* Make use of ``<thead>``, ``<tbody>``, and ``<th>`` tags (and the ``scope`` attribute) when appropriate with tabular data.
+* Be sparing when using extra tags for visual effects (icons, wrappers, etc). * Ideally, every semantic tag on your page should have a specific, non-visual meaning.
+* Prefer to use JS to add any non-semantic tags needed for a JS feature.
+
+### Class and ID Attributes
+IDs and Classes should be specific and meaningful. IDs should be avoided where possible, due to their difficulty to override or reuse.
+
+When creating IDs and Classes, try to avoid visual identifiers such as directions and colors like top, left, red and blue unless absolutely necessary on a system of large scale and complexity. This keeps visual meaning out of markup and leaves it up to CSS to define layout. When naming multiple identical regions differentiate by nothing other than position or color, use a numbering sequence such as “section-1” and “group-2”.
+
+### HTML5 Elements
+Use parts of HTML5 when appropriate, while ensuring older browsers are handled fairly. Feature availability sites like http://caniuse.com/ are your friend.
+
+#### Article
+An independent piece of content, one suitable for putting in an ``<article>`` element, is content that makes sense on its own. This yardstick is up to your interpretation, but an easy smell test is would this make sense in an RSS feed? Of course weblog articles and static pages would make sense in a feed reader, and some sites have weblog comment feeds. On the other hand, a feed with each paragraph of this article as a separate post wouldn’t be very useful. The key point here is that the content has to make sense independent of its context, i.e. when all the surrounding content is stripped away.
+
+#### Aside
+The ``<aside>`` element can now represent secondary content when used outside of an article. Keep in mind that aside — and, more generally, secondary content — does not necessarily mean “sidebar”. The style of the content should not dictate the use of the element. For content that is not the primary focus of an article (or page) but is still related to the article (or page), aside is what you need, regardless of its visual design.
+
+**NOTE**: [See UI Naming Conventions](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Sass-&-CSS#ui-naming-conventions) for further guidelines on class names applied to HTML attributes.
+
+#### Header
+Well the obvious place to start would be at the beginning of your page. We we can start with something like this that includes your primary page heading.
+
+```html
+<header>
+    <h1>The most important heading on this page</h1>
+    <p>With some supplementary information</p>
+</header>
+```
+
+An important point to note is that you are not restricted to using one <header> element per site. You can use multiple headers, each of which will then become the ``<header>`` for that section of the document. You could therefore have...
+
+```html
+<header>
+    <h1>The most important heading on this page</h1>
+    <p>With some supplementary information</p>
+</header>
+
+<article>
+<header>
+    <h2>Title of this article</h2>
+    <p>By John Doe</p>
+</header>
+    <p> ... </p>
+</article>
+```
+
+#### Section
+``<section>`` elements are blobs of content that you could store as an individual records in a database. They generally looks like this (and note that the heading goes inside the section element, not immediately before it):
+
+```html
+<body>
+    ...
+
+    <section>
+      <h2>level of heading = section nesting level</h2>
+      rest of the content
+    </section>
+
+    ...
+</body>
+```
+
+With very few exceptions, a section should not be used if there is no natural semantic heading for it.
+
+#### Nav
+The ``<nav>`` element represents navigation for a document. It is also section containing links to other documents or to parts within the current document. Possible uses include:
+
+* **Main Site/Application Navigation**
+* **Table of Contents** – it is primary navigation for that particularly content
+* **Previous/next buttons (or pagination)** - important to the overall structure and hierarchy of the blog/site
+* **Search form** -  a search form is hugely important to the navigation of a site, particularly large sites which rely almost solely on their search engine.
+* **Breadcrumbs** - although breadcrumbs are not always necessary and can be used when not applicable, on large sites a breadcrumb trail can be an important navigation aid.
+
+#### Footer
+The ``<footer>`` element represents the "footer" of a document or section of a document. The footer element typically contains metadata about its enclosing section
+
+An important point to note is that you are not restricted to use one ``<footer>`` element per site, you can use multiple footers, each of which will then become the ``<footer>`` for that section of the document. You could therefore have a ``<footer>`` for a ``<section>`` or an ``<article>``.
+
+#### Main
+The ``<main>`` element is an exact analogue of ARIA's ``role="main"``, and is designed to show screenreaders and assistive technologies exactly where main content begins, so it can be a target for a "skip links" keyboard command, for example. It could also be used for content syndication (Instapaper-ish things); mobile browsers could zoom in on main when encountering non-responsive websites. It should therefore be used once per page. If you use something like ``<div id="main">`` (or similar, such as ``<div id="content">``), simply replace that with ``<main role="main">``.
+
+- - -
+
+
+
+
