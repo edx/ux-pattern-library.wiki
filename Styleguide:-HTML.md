@@ -154,6 +154,8 @@ Class the html tag with the appropriate version of IE to be used directly in the
 ```
 Similar to the above comment, I don't think we need IE compatibility mode (CR)
 ```
+
+```
 #### IE compatibility mode
 Internet Explorer supports the use of a document compatibility ``<meta>`` tag to specify what version of IE the page should be rendered as. Unless circumstances require otherwise, it's most useful to instruct IE to use the latest supported mode with edge mode.
 
