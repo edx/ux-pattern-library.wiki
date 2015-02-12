@@ -561,11 +561,7 @@ We adhere to the following conventions when naming:
 * Vendor files that need to be given the ``.scss`` file format (for compilation purposes), should preserve their original file names for easier maintenance and updating
 
 ### Vendor Files
-When using vendor files within our CSS/Sass, we follow our general vendor rules (!TODO: add link to general vendor standards once written). When possible, **we do not**:
-
-* edit a vendor file directly
-* change a vendor file's name
-* split specific vendor files that are bundled together (this means customizing folder paths when referencing vendor files)
+When using vendor files within our CSS/Sass, we follow [our general vendor rules](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-General#vendor-files).
 
 ##### Known/Chosen Vendor Files
 * [Bourbon](http://bourbon.io/) ([docs](http://bourbon.io/docs/)) - A set of utilities for writing SCSS
