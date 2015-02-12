@@ -138,7 +138,7 @@ Its important to also:
 ```
 
 ```
-I don't think we need this portion as we're targetting IE9+ which makes most, if not all of this irrelevant (CR) -```
+I don't think we need Browser Specific Scoping as we're targetting IE9+ which makes most, if not all of this irrelevant (CR) -```
 ### Browser Specific Scoping
 We encourage troubleshooting and building code that will work in all browsers without special modifications, but sometimes it is necessary to use conditional IE comments for CSS hooks we can use in our stylesheets.
 
@@ -152,7 +152,7 @@ Class the html tag with the appropriate version of IE to be used directly in the
 ```
 
 ```
-Similar to the above, I don't think we need this (CR)
+Similar to the above comment, I don't think we need IE compatibility mode (CR)
 ```
 #### IE compatibility mode
 Internet Explorer supports the use of a document compatibility ``<meta>`` tag to specify what version of IE the page should be rendered as. Unless circumstances require otherwise, it's most useful to instruct IE to use the latest supported mode with edge mode.
@@ -189,7 +189,7 @@ While more rare than Sass/CSS comments in production files and questionable, we 
 ```
 
 ```
-Not sure about page load as this is extremely minimal, but clutter perhaps (CR)
+Not sure how much closing comments affect page load as this is extremely minimal, but clutter perhaps (CR)
 ```
 Avoid writing closing tag comments, like ``<!-- /.element -->``. This just adds to page load time. 
 
@@ -226,8 +226,9 @@ Almost all HTML elements carry an inherent meaning and should be used appropriat
 IDs and Classes should be specific and meaningful. IDs should be avoided where possible, due to their difficulty to override or reuse.
 
 When creating IDs and Classes, try to avoid visual identifiers such as directions and colors like top, left, red and blue unless absolutely necessary on a system of large scale and complexity. This keeps visual meaning out of markup and leaves it up to CSS to define layout. When naming multiple identical regions differentiate by nothing other than position or color, use a numbering sequence such as “section-1” and “group-2”.
+
 ```
-I'd suggest single digits begin with a zero (i.e., 01, 02, 03, etc.) in case we want to filter, sort, etc. programmatically (CR)
+For the above, I'd suggest single digits begin with a zero (i.e., 01, 02, 03, etc.) in case we want to filter, sort, etc. programmatically (CR)
 ```
 
 ### HTML5 Elements
