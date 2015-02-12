@@ -51,7 +51,7 @@ We use the the HTML 5 Doctype to enforce standards mode and more consistent rend
 Given that our applications have a global audience, we set this ``<html>`` attribute dynamically given a user's language preferences.
 
 ```html
-<!-- Example: Yep -->
+<!-- Example: Yep (set for US English dynamically by system) -->
 <html lang="en-us">
 </html>
 ```
