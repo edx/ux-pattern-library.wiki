@@ -76,7 +76,7 @@ In general, edX styling should adhere to:
 }
 ```
 
-### Sass specificly
+### Sass specifically
 Adding to those CSS-related guidelines, we want to pay attention to:
 
 * local variables being declared before any declarations, then spaced from declarations by a new line;
