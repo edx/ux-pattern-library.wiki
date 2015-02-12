@@ -19,7 +19,7 @@ In general, edX styling should adhere to:
 * always use double quotes, never single quotes, on attributes;
 * use a new line for every block, list, or table element, and indent every such child element;
 * don't include a trailing slash in self-closing elements—[the HTML5](http://dev.w3.org/html5/spec-author-view/syntax.html#syntax-start-tag) spec says they're optional;
-``<!-- okay with this though i prefer explicit self-closing (FB) -->``
+```<!-- okay with this though i prefer explicit self-closing (FB) -->```
 * don't use HTML entity references;
 * detailed comments to help readers.
 
@@ -67,7 +67,7 @@ We ensure proper rendering of your content by declaring an explicit character en
 </head>
 ```
 
-``<!-- we should add the RTL bit here as well (FB): https://github.com/edx/edx-platform/wiki/RTL-UI-Best-Practices#html --> ``
+```<!-- we should add the RTL bit here as well (FB): https://github.com/edx/edx-platform/wiki/RTL-UI-Best-Practices#html --> ```
 
 ### Attribute Order
 HTML attributes should come in this particular order for easier reading of code.
@@ -252,7 +252,7 @@ Well the obvious place to start would be at the beginning of your page. We we ca
 ```
 
 An important point to note is that you are not restricted to using one <header> element per site. You can use multiple headers, each of which will then become the ``<header>`` for that section of the document. You could therefore have...
-``<!-- Do we want to leave this so open? I am worried about there being 500 headers on the page with little other  structure (FB) --> ``
+```<!-- Do we want to leave this so open? I am worried about there being 500 headers on the page with little other  structure (FB) --> ```
 
 ```html
 <header>
@@ -296,7 +296,7 @@ The ``<nav>`` element represents navigation for a document. It is also section c
 * **Search form** -  a search form is hugely important to the navigation of a site, particularly large sites which rely almost solely on their search engine.
 * **Breadcrumbs** - although breadcrumbs are not always necessary and can be used when not applicable, on large sites a breadcrumb trail can be an important navigation aid.
 
-``<!--I recommend including ``<figure>`` here as well, as well as recommend their use when using ``<img>``'s (CR)-->``
+``<!--I recommend including ```<figure>``` here as well, as well as recommend their use when using ```<img>```'s (CR)-->``
 
 #### Footer
 The ``<footer>`` element represents the "footer" of a document or section of a document. The footer element typically contains metadata about its enclosing section
