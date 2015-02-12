@@ -137,7 +137,8 @@ Its important to also:
 </html>
 ```
 
-<!-- I don't think we need this portion as we're targetting IE9+ which makes most, if not all of this irrelevant (CR) -->
+<!---
+I don't think we need this portion as we're targetting IE9+ which makes most, if not all of this irrelevant (CR) --->
 ### Browser Specific Scoping
 We encourage troubleshooting and building code that will work in all browsers without special modifications, but sometimes it is necessary to use conditional IE comments for CSS hooks we can use in our stylesheets.
 
@@ -150,7 +151,9 @@ Class the html tag with the appropriate version of IE to be used directly in the
 <!--[if gt IE 9]><!--><html class="no-js"><!--<![endif]-->
 ```
 
-<!-- Similar to the above, I don't think we need this (CR) -->
+<!---
+Similar to the above, I don't think we need this (CR)
+-->
 #### IE compatibility mode
 Internet Explorer supports the use of a document compatibility ``<meta>`` tag to specify what version of IE the page should be rendered as. Unless circumstances require otherwise, it's most useful to instruct IE to use the latest supported mode with edge mode.
 
@@ -185,7 +188,9 @@ While more rare than Sass/CSS comments in production files and questionable, we 
 </div>
 ```
 
-<!-- Not sure about page load as this is extremely minimal, but clutter perhaps (CR) -->
+<!---
+Not sure about page load as this is extremely minimal, but clutter perhaps (CR)
+-->
 Avoid writing closing tag comments, like ``<!-- /.element -->``. This just adds to page load time. 
 
 - - -
@@ -221,7 +226,9 @@ Almost all HTML elements carry an inherent meaning and should be used appropriat
 IDs and Classes should be specific and meaningful. IDs should be avoided where possible, due to their difficulty to override or reuse.
 
 When creating IDs and Classes, try to avoid visual identifiers such as directions and colors like top, left, red and blue unless absolutely necessary on a system of large scale and complexity. This keeps visual meaning out of markup and leaves it up to CSS to define layout. When naming multiple identical regions differentiate by nothing other than position or color, use a numbering sequence such as “section-1” and “group-2”.
-<!-- I'd suggest single digits begin with a zero (i.e., 01, 02, 03, etc.) in case we want to filter, sort, etc. programmatically (CR) -->
+<!---
+I'd suggest single digits begin with a zero (i.e., 01, 02, 03, etc.) in case we want to filter, sort, etc. programmatically (CR)
+-->
 
 ### HTML5 Elements
 Use parts of HTML5 when appropriate, while ensuring older browsers are handled fairly. Feature availability sites like http://caniuse.com/ are your friend.
@@ -288,7 +295,9 @@ The ``<nav>`` element represents navigation for a document. It is also section c
 * **Search form** -  a search form is hugely important to the navigation of a site, particularly large sites which rely almost solely on their search engine.
 * **Breadcrumbs** - although breadcrumbs are not always necessary and can be used when not applicable, on large sites a breadcrumb trail can be an important navigation aid.
 
-<!-- I recommend including ``<figure>`` here as well, as well as recommend their use when using ``<img>``'s (CR) -->
+<!---
+I recommend including ``<figure>`` here as well, as well as recommend their use when using ``<img>``'s (CR)
+-->
 
 #### Footer
 The ``<footer>`` element represents the "footer" of a document or section of a document. The footer element typically contains metadata about its enclosing section
