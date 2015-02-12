@@ -22,7 +22,7 @@ Never check production-ready files into a codebase's repository including:
 * Sass sourcemaps
 * compiled CSS files
 * compressed assets (CSS and JavaScript files)
-* local editor/project namangement files
+* local editor/project management files
 * local cache-based files
 
 All of these files should be added to either your local global .gitignore file or better yet the edX project's .gitignore file.
