@@ -151,11 +151,9 @@ Class the html tag with the appropriate version of IE to be used directly in the
 <!--[if IE 8]><html class="no-js lt-ie10 lt-ie9"><![endif]-->
 <!--[if IE 9]><html class="no-js lt-ie10"><![endif]-->
 <!--[if gt IE 9]><!--><html class="no-js"><!--<![endif]-->
-```
 
-``<!-- Similar to the above comment, I don't think we need IE compatibility mode (CR) -->``
+```<!-- Similar to the above comment, I don't think we need IE compatibility mode (CR) -->```
 
-```
 #### IE compatibility mode
 Internet Explorer supports the use of a document compatibility ``<meta>`` tag to specify what version of IE the page should be rendered as. Unless circumstances require otherwise, it's most useful to instruct IE to use the latest supported mode with edge mode.
 
