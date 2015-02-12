@@ -67,6 +67,8 @@ We ensure proper rendering of your content by declaring an explicit character en
 </head>
 ```
 
+``<!-- we should add the RTL bit here as well (FB): https://github.com/edx/edx-platform/wiki/RTL-UI-Best-Practices#html --> ``
+
 ### Attribute Order
 HTML attributes should come in this particular order for easier reading of code.
 
