@@ -18,8 +18,7 @@ In general, edX styling should adhere to:
 * don’t omit optional closing tags;
 * always use double quotes, never single quotes, on attributes;
 * use a new line for every block, list, or table element, and indent every such child element;
-* don't include a trailing slash in self-closing elements—[the HTML5](http://dev.w3.org/html5/spec-author-view/syntax.html#syntax-start-tag) spec says they're optional;
-```<!-- okay with this though i prefer explicit self-closing (FB) -->```
+* include a trailing slash in self-closing elements (.e.g ``<br />`` and ``<hr />``)
 * don't use HTML entity references;
 * detailed comments to help readers.
 
@@ -214,7 +213,6 @@ Almost all HTML elements carry an inherent meaning and should be used appropriat
 * Items in list form should always be in ``<ul>``, ``<ol>``, or ``<dl>``. Never use a set of ``<div>`` or ``<p>``.
 * Every form input that has text attached should utilize a ``<label>`` tag. Especially radio or checkbox elements.
 * Even though quotes around attributes is optional, always put quotes around attributes for readability.
-* Avoid trailing slashes in self-closing elements. For example, ``<br>``, ``<hr>``, ``<img>,`` and ``<input>``.
 * Don't set tabindex manually—rely on the browser to set the order.
 * Do not use the size attribute on your inputs The size attribute is relative to the font-size of the text inside the input. Instead use css width.
 * Do not use the size attribute on your images. Instead use css width/height.
