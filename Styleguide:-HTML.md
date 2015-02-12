@@ -252,6 +252,7 @@ Well the obvious place to start would be at the beginning of your page. We we ca
 ```
 
 An important point to note is that you are not restricted to using one <header> element per site. You can use multiple headers, each of which will then become the ``<header>`` for that section of the document. You could therefore have...
+``<!-- Do we want to leave this so open? I am worried about there being 500 headers on the page with little other  structure (FB) --> ``
 
 ```html
 <header>
