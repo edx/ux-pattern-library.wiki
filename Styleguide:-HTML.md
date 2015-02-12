@@ -151,6 +151,7 @@ Class the html tag with the appropriate version of IE to be used directly in the
 <!--[if IE 8]><html class="no-js lt-ie10 lt-ie9"><![endif]-->
 <!--[if IE 9]><html class="no-js lt-ie10"><![endif]-->
 <!--[if gt IE 9]><!--><html class="no-js"><!--<![endif]-->
+```
 
 ```<!-- Similar to the above comment, I don't think we need IE compatibility mode (CR) -->```
 
