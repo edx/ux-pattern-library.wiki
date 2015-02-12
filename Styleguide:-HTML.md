@@ -19,6 +19,7 @@ In general, edX styling should adhere to:
 * always use double quotes, never single quotes, on attributes;
 * use a new line for every block, list, or table element, and indent every such child element;
 * don't include a trailing slash in self-closing elements—[the HTML5](http://dev.w3.org/html5/spec-author-view/syntax.html#syntax-start-tag) spec says they're optional;
+``<!-- okay with this though i prefer explicit self-closing (FB) -->``
 * don't use HTML entity references;
 * detailed comments to help readers.
 
