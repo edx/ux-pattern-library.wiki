@@ -211,6 +211,9 @@ When sizing type, we prefer to use rems as our unit of measurement. Rems allow u
 
 When we use rems, we always set a base scale (usually 62.5% on the body DOM element, which converts a base 16px browser default size to ~10px for easier font-sizing properties with a scale based on 10).
 
+```<!-- Can we do unitless line-height? http://meyerweb.com/eric/thoughts/2006/02/08/unitless-line-heights/ --> ```
+
+
 #### Layout/Grid-based
 With grids that control our layouts, we prefer percentage-based measurements (alongside pixel or feature-based media-queries for responsiveness).
 
