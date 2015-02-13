@@ -220,7 +220,6 @@ Some utilities we leverage include:
 * [Grid Calculator](http://gridcalculator.dk/) - for grid definition
 * [Neat](http://neat.bourbon.io/) - for grid implementation/management
 
-**Note**: When using or designing a layout, we adhere to the **The Separation of Concerns** UI principle (see in this doc) and markup/styles for the layout should be independent of the content within the layout.
 
 ### Colors
 In order to make colors as simple as they can be, my advice would be to respect the following order of preference for color formats:
@@ -849,6 +848,39 @@ We lean on [Neat](http://neat.bourbon.io/) to help in [formatting our media quer
 }
 ```
 
+### Layout
+When we create layouts for our applications, we:
+
+* always follow the existing grid system and configuration of the application
+* define layout separate from other style rules
+* adhere to existing responsive breakpoints (as well as strategically update these) for larger layout/grid system needs/issues
+
+#### Archteype Layouts
+Based on the views planned in each application, we create grid-based layouts that mirror the alignment of major sections/elements in each view, this may mean creating the following:
+
+* simple layouts (1-column layout, empty layout);
+* detail layouts (multi-column layouts);
+* unique layouts (homepage, login, etc.)
+
+#### View-based Layouts
+When possible, we should apply archetype layouts to each view using a class on the ``<body>`` element, such as:
+
+```HTML
+<!-- Example: Yep -->
+<!DOCTYPE html>
+  <html>
+    <head>
+        ...
+    </head>
+    <body class="view-course-detail layout-detail">
+        ...
+    </body>
+</html>
+```
+
+**Note**: When using or designing a layout, we adhere to the [The Separation of Concerns](http://cssguidelin.es/#the-separation-of-concerns) UI principle and markup/styles for the layout should be independent of the content within the layout.
+
+
 ### Sass Elements
 There are a few things you can name in Sass, and it is important to name them well so the whole code base looks both consistent and easy to read:
 
@@ -990,27 +1022,6 @@ What this means for us is that our CSS should be composed of a series of much sm
   background-color: #efe;
   color: #0f0;
 }
-```
-
-### The Separation of Concerns
-The separation of concerns is a principle which, at first, sounds a lot like the single responsibility principle. The separation of concerns states that code should be broken up and be **modular**.
-
-A great example is layout. When using a grid system, all of the code pertaining to layout should exist on its own, without including anything else. Ideally, we've written code that handles layout, and that’s it:
-
-```html
-<div class="layout">
-    <div class="layout-item  two-thirds">
-        <section class="content-primary">
-            ...
-        </section>
-    </div>
-
-    <div class="layout-item  one-third">
-        <section class="content-secondary">
-            ...
-        </section>
-    </div>
-</div>
 ```
 
 - - -
