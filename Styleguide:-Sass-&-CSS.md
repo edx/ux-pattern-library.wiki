@@ -1,4 +1,4 @@
-Yep## General
+## General
 
 Welcome to the edX CSS/Sass Styleguide. Before continuing, you should have a general understanding of specificity, the cascading principle of Cascading Style Sheets, the [SCSS](http://sass-lang.com/) syntax, and knowledge of Sass/SCSS compilation.
 
