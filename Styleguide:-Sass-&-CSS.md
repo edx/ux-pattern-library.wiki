@@ -159,7 +159,6 @@ Numbers should display leading zeros before a decimal value less than one. Never
     padding: 2.0rem;
     opacity: .5;
 }
-
 ```
 
 When dealing with lengths, a 0 value should never ever have a unit.
@@ -209,8 +208,34 @@ When sizing type, we prefer to use rems as our unit of measurement. Rems allow u
 
 When we use rems, we always set a base scale (usually 62.5% on the body DOM element, which converts a base 16px browser default size to ~10px for easier font-sizing properties with a scale based on 10).
 
-```<!-- Can we do unitless line-height? http://meyerweb.com/eric/thoughts/2006/02/08/unitless-line-heights/ (FB) --> ```
+#### Line Heights
+When setting line-heights of our type, we define numbers that are unitless. This, [borrowed from Eric Meyer](http://meyerweb.com/eric/thoughts/2006/02/08/unitless-line-heights/), allows the unitless value to be used by the current element and by descendent elements as a scaling factor.
 
+```scss
+// Example: Yep
+.foo {
+    font-size: 1.4rem;
+    line-height: 1.48;
+}
+
+// Example: Nope
+.foo {
+    font-size: 1.4rem;
+    line-height: 1.48rem;
+}
+
+// Example: Nope
+.foo {
+    font-size: 1.2rem;
+    line-height: 1em;
+}
+
+// Example: Nope
+.foo {
+    font-size: 2.4rem;
+    line-height: 32px;
+}
+```
 
 #### Layout/Grid-based
 With grids that control our layouts, we prefer percentage-based measurements (alongside pixel or feature-based media-queries for responsiveness).
