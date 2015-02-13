@@ -839,17 +839,17 @@ At this point, any naming convention that makes crystal clear that a design is n
 ```scss
 // Example: Yep
 $breakpoints: (
-  'medium': (min-width: 800px),
-  'large': (min-width: 1000px),
-  'huge': (min-width: 1200px),
+    'medium':   (min-width: 800px),
+    'large':    (min-width: 1000px),
+    'huge':     (min-width: 1200px),
 );
 
 // Example: Nope
 $breakpoints: (
-  'mobile-phone': (min-width: 480px),
-  'tablet': (min-width: 800px),
-  'computer': (min-width: 1000px),
-  'tv': (min-width: 1200px),
+    'mobile-phone': (min-width: 480px),
+    'tablet':       (min-width: 800px),
+    'computer':     (min-width: 1000px),
+    'tv':           (min-width: 1200px),
 );
 ```
 #### Referencing Breakpoints
