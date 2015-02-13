@@ -3,12 +3,13 @@
 - - -
 
 ## Accessibility Recipes
-* [Tab order and focus outlines][]
-* [Links][]
-* [Images/Figures][]
-* [Forms][]
+* [Tab order and focus outlines](#tab-order)
+* [Links](#links)
+* [Images/Figures](#images-alt)
+* [Forms](#forms)
+* [Contrast](#contrast)
 
-### Tab order and focus outlines
+### <a name="tab-order"></a> Tab order and focus outlines
 For many users, the mouse is a means of interacting with the Web. For others, interactions are performed by the keyboard. For keyboard users, the tab order is very important to a positive experience.
 
 #### What is tab order?
@@ -33,7 +34,7 @@ Additionally, we're changing the value of `aria-hidden` to `false` so that the c
 
 When this modal is closed, we set `aria-hidden` back to `true` and send focus back to the element that launched this modal.
 
-### Links
+### <a name="links"></a> Links
 Links are the backbone and foundation of the Internet. Without them, we have no Internet. Links should look like links and _not_ look like its surrounding content. Additionally, there should be nothing that looks like a link unless it _is_ a link.
 
 A good example of this would be how Github (this page you're reading) handles links. Links are blue while the text is black. It is extremely clear what is clickable and what is not.
@@ -50,7 +51,7 @@ This is a paragraph, and [within it](#) is a link. Can you find the link?
 This is a paragraph, and <a href="#">within it</a> is a link. Can you find the link?
 ```
 
-### Images/Figures and `alt` attributes
+### <a name="images-alt"></a> Images/Figures and `alt` attributes
 Images can help convey certain information and can add interestingness to your web pages. Images that provide context for content or that are useful, should always have an `alt` attribute. The `alt` attribute provides alternative text for non-sighted users that briefly explains what the image is. When `alt` attributes are used properly, they can even assist visually impaired users better make sense of the content. However when used improperly they can hurt accessibility big time.
 
 #### Using `alt` attributes
@@ -68,7 +69,7 @@ Glad you asked! HTML5 offers a new element: `figure` and within it `figcaption`.
 </figure>
 ```
 
-### Forms
+### <a name="forms"></a> Forms
 asdf
 
 #### Labels
@@ -76,7 +77,7 @@ asdf
 #### HTML5 input elements
 #### Buttons and button roles
 
-### Contrast
+### <a name="contrast"></a> Contrast
 Providing enough contrast makes your content easier to consume. For those with vision impairments or with old/aging eyesight, contrast is extremely important. The ability to differentiate between black and white is super easy. In contrast (pun intended) the ability to differentiate between light gray on a dark gray is more difficult. This difficulty is more pronounced for those with vision impairments.
 
 Best practices state require:
