@@ -249,14 +249,12 @@ Some utilities we leverage include:
 ### Colors
 In order to make colors as simple as they can be, my advice would be to respect the following order of preference for color formats:
 
-1. [CSS color keywords](http://www.w3.org/TR/css3-color/#svg-color);
-2. [HSL notation](http://en.wikipedia.org/wiki/HSL_and_HSV);
-3. [RGB notation](http://en.wikipedia.org/wiki/RGB_color_model);
-4. Hexadecimal notation. Preferably lowercase and shortened when possible.
+1. [HSL notation](http://en.wikipedia.org/wiki/HSL_and_HSV);
+2. [RGB notation](http://en.wikipedia.org/wiki/RGB_color_model);
+3. Hexadecimal notation. Preferably lowercase and shortened when possible.
+4. [CSS color keywords](http://www.w3.org/TR/css3-color/#svg-color);
 
-```<!-- i might go with moving number #1 to #4. I would also love to have a computed color for any variables we create so they are easy to access (FB) -->```
-
-For starters, keywords often speak for themselves. The HSL representation is not only the easiest one for the human brain to comprehend, it also makes it easy for stylesheet authors to tweak the color by adjusting the hue, saturation and lightness individually. RGB still has the benefit of showing right away if the color is more of a blue, a green or a red but it does not make it easy to build a color from the three parts. Lastly, hexadecimal is close to indecipherable for the human mind.
+The HSL representation is not only the easiest one for the human brain to comprehend, it also makes it easy for stylesheet authors to tweak the color by adjusting the hue, saturation and lightness individually. RGB still has the benefit of showing right away if the color is more of a blue, a green or a red but it does not make it easy to build a color from the three parts. Lastly, hexadecimal is close to indecipherable for the human mind.
 
 When using HSL or RGB notation, always add a single space after a comma (,) and no space between parentheses ((, )) and content.
 
