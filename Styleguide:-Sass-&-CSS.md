@@ -278,12 +278,26 @@ When using a color more than once, store it in a variable with a meaningful name
 ```scss
 // Example: Yep
 $action-primary-color: hsla(0%, 0%, 26%, 1.0);
-$error-color: red;
 
 // Example: Nope
 $sass-pink: blue;
 $light-blue: hsla(58%, 73%, 76%, 1.0);
 ```
+
+When using Sass to calculate derivative color values, also include the actual value in an inline comment next to the calculation syntax.
+
+```scss
+
+$action-color: hsla(54%, 80%, 44%, 1.0);
+
+...
+
+$action-primary-color: $action-color;
+$action-secondary-color: tint($action-color, 25%);    // hsla(52%, 72%, 50%, 1.0)
+$action-tertiary-color: shade($action-color, 25%);   // hsla(53%, 42%, 30%, 1.0)
+```
+
+
 
 ### Alignment
 Attempt to align common and related identical strings in declarations, such as variable values, for example:
