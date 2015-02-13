@@ -938,6 +938,7 @@ We lean on [Neat](http://neat.bourbon.io/) to help in [formatting our media quer
         @include media($breakpoints, medium) {
             display: inline-block;
             vertical-align: middle;
+            margin-top: 0;
             margin-right: ($baseline/2);
         }
     }
