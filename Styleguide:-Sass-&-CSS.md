@@ -831,48 +831,6 @@ The first name of each of the two examples above is tied to a very specific use 
 ### Behavior-based Classes
 !TODO: add rules.
 
-### Responsive Breakpoints
-Media queries should not be tied to specific devices. Media queries should take care of a range of screen sizes, until the design breaks and the next media query takes over. For the same reasons, breakpoints should not be named after devices but something more general.
-
-At this point, any naming convention that makes crystal clear that a design is not intimately tied to a specific device type will do the trick, as long as it gives a sense of the range covered.
-
-```scss
-// Example: Yep
-$breakpoints: (
-    'medium':   (min-width: 800px),
-    'large':    (min-width: 1000px),
-    'huge':     (min-width: 1200px),
-);
-
-// Example: Nope
-$breakpoints: (
-    'mobile-phone': (min-width: 480px),
-    'tablet':       (min-width: 800px),
-    'computer':     (min-width: 1000px),
-    'tv':           (min-width: 1200px),
-);
-```
-#### Referencing Breakpoints
-We lean on [Neat](http://neat.bourbon.io/) to help in [formatting our media queries](http://thoughtbot.github.io/neat-docs/latest/#media) and referencing our breakpoints.
-
-```scss
-// Example: using Neat's media-query syntax
-.course-card {
-    // CASE: baseline/small
-    @include span-columns(8);
-
-    // CASE: medium 
-    @include media($breakpoints, medium) {
-        @include span-columns(4);
-    } 
-
-    // CASE: large 
-    @include media($breakpoints, large) {
-        @include span-columns(2);
-    }  
-}
-```
-
 ### Layout
 When we create layouts for our applications, we:
 
@@ -904,6 +862,68 @@ When possible, we should apply archetype layouts to each view using a class on t
 ```
 
 **Note**: When using or designing a layout, we adhere to the [The Separation of Concerns](http://cssguidelin.es/#the-separation-of-concerns) UI principle and markup/styles for the layout should be independent of the content within the layout.
+
+### Responsive Breakpoints
+Media queries should not be tied to specific devices. Media queries should take care of a range of screen sizes, until the design breaks and the next media query takes over. For the same reasons, breakpoints should not be named after devices but something more general.
+
+At this point, any naming convention that makes crystal clear that a design is not intimately tied to a specific device type will do the trick, as long as it gives a sense of the range covered.
+
+```scss
+// Example: Yep
+$breakpoints: (
+    'medium':   (min-width: 800px),
+    'large':    (min-width: 1000px),
+    'huge':     (min-width: 1200px),
+);
+
+// Example: Nope
+$breakpoints: (
+    'mobile-phone': (min-width: 480px),
+    'tablet':       (min-width: 800px),
+    'computer':     (min-width: 1000px),
+    'tv':           (min-width: 1200px),
+);
+```
+#### Referencing Breakpoints
+We lean on [Neat](http://neat.bourbon.io/) to help in [formatting our media queries](http://thoughtbot.github.io/neat-docs/latest/#media) and referencing our breakpoints.
+
+```scss
+// Example: using Neat's media-query syntax
+.layout-multi-1+3 {
+    @include outer-container;
+    
+    .layout-item-1 {
+        // CASE: baseline/small
+        @include fill-parent();
+
+        // CASE: medium 
+        @include media($breakpoints, medium) {
+            @include span-columns(1);
+        } 
+
+        // CASE: large 
+        @include media($breakpoints, large) {
+            @include span-columns(3);
+        }  
+    }
+
+    .layout-item-3 {
+        // CASE: baseline/small
+        @include fill-parent();
+        @include omega();
+
+        // CASE: medium 
+        @include media($breakpoints, medium) {
+            @include span-columns(3);
+        } 
+
+        // CASE: large 
+        @include media($breakpoints, large) {
+            @include span-columns(9);
+        }  
+    }
+}
+```
 
 
 ### Sass Elements
