@@ -1103,9 +1103,15 @@ Example of double-chaining:
 ```
 
 ### Browser Specific Styles
-We encourage troubleshooting and building code that will work in all browsers without special modifications, but sometimes it is necessary to use conditional IE comments for CSS hooks we can use in our stylesheets.
+We encourage troubleshooting and building code that will work in all browsers without special modifications.
 
-Class the html tag with the appropriate version of IE to be used directly in the master stylesheet that contains the selector being re-written. There are several versions of this idea; here is a common one from the HMTL5 boilerplate.
+While we do not have to support less than modern browsers (including < IE9) within our apps. If for some reason you do need to target older browsers, we recommend doing so with:
+
+* with an eye towards [progressive enhancement](http://blog.teamtreehouse.com/progressive-enhancement-past-present-future);
+* conditional IE comments for IE-specific display issues/adjustments (see below).
+
+#### Targeting less than modern versions of IE
+If using IE comments, class the html tag with the appropriate version of IE and scope/include any rules in the ``shame/_overrides.scss`` or ``shame/_hacks.scss``.
 
 ##### HTML
 ```html
