@@ -1,4 +1,4 @@
-## General
+Yep## General
 
 Welcome to the edX CSS/Sass Styleguide. Before continuing, you should have a general understanding of specificity, the cascading principle of Cascading Style Sheets, the [SCSS](http://sass-lang.com/) syntax, and knowledge of Sass/SCSS compilation.
 
@@ -803,6 +803,12 @@ Name an element something that is sensible, but somewhat ambiguous: aim for high
 The first name of each of the two examples above is tied to a very specific use case: they can only be used as the site’s navigation or the footer’s links respectively. By using slightly more ambiguous names (such as those in the second of each two examples), we can increase our ability to reuse these components in different circumstances.
 
 ```scss
+// Example: Yep
+// Nicely abstracted, very portable, doesn’t risk becoming out of date.
+.highlight-color {
+    color: blue;
+}
+
 // Example: Nope
 // Runs the risk of becoming out of date; not very maintainable.
 .blue {
@@ -818,12 +824,6 @@ The first name of each of the two examples above is tied to a very specific use 
 // Example: Nope
 // Too specific; limits our ability to reuse.
 .header-color {
-    color: blue;
-}
-
-// Example: Yep
-// Nicely abstracted, very portable, doesn’t risk becoming out of date.
-.highlight-color {
     color: blue;
 }
 ```
@@ -1005,27 +1005,6 @@ The single responsibility principle is a paradigm that, very loosely, states tha
 What this means for us is that our CSS should be composed of a series of much smaller classes that focus on providing very specific and limited functionality.
 
 ```scss
-// Example: Nope
-.error-message {
-  display: block;
-  padding: 10rem;
-  border-top: .1rem solid #f00;
-  border-bottom: .1rem solid #f00;
-  background-color: #fee;
-  color: #f00;
-  font-weight: bold;
-}
-
-.success-message {
-  display: block;
-  padding: 1rem;
-  border-top: .1rem solid #0f0;
-  border-bottom: .1rem solid #0f0;
-  background-color: #efe;
-  color: #0f0;
-  font-weight: bold;
-}
-
 // Example: Yep
 .box {
   display: block;
@@ -1047,6 +1026,28 @@ What this means for us is that our CSS should be composed of a series of much sm
   background-color: #efe;
   color: #0f0;
 }
+
+// Example: Nope
+.error-message {
+  display: block;
+  padding: 10rem;
+  border-top: .1rem solid #f00;
+  border-bottom: .1rem solid #f00;
+  background-color: #fee;
+  color: #f00;
+  font-weight: bold;
+}
+
+.success-message {
+  display: block;
+  padding: 1rem;
+  border-top: .1rem solid #0f0;
+  border-bottom: .1rem solid #0f0;
+  background-color: #efe;
+  color: #0f0;
+  font-weight: bold;
+}
+
 ```
 
 - - -
