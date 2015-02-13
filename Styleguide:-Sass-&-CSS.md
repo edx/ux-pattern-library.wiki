@@ -888,7 +888,7 @@ $breakpoints: (
 We lean on [Neat](http://neat.bourbon.io/) to help in [formatting our media queries](http://thoughtbot.github.io/neat-docs/latest/#media) and referencing our breakpoints.
 
 ```scss
-// Example: using Neat's media-query syntax
+// Example: using responsive breakpoints in _layouts.scss partial
 .layout-multi-1+3 {
     @include outer-container();
     
@@ -921,6 +921,33 @@ We lean on [Neat](http://neat.bourbon.io/) to help in [formatting our media quer
         @include media($breakpoints, large) {
             @include span-columns(9);
         }  
+    }
+}
+```
+
+```scss
+// Example: using responsive breakpoints in particular smaller UI element (course listing)
+.course-actions {
+    
+    .action {
+        // CASE: baseline/small
+        display: block;
+        margin-bottom: ($baseline);
+
+        // CASE: medium 
+        @include media($breakpoints, medium) {
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: ($baseline/2);
+        }
+    }
+
+    .action-enroll {
+        ...
+    }
+
+    .action-unenroll {
+        ...
     }
 }
 ```
