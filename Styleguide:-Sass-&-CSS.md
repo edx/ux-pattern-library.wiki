@@ -21,14 +21,14 @@ For more context and related details, please see the following companion documen
 * [General Front End Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-General)
 * [HTML Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-HTML)
 * [Accessibility Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Accessibility)
-* edX Development Standards (!TODO: add link.)
 
-```<!-- is this a good spot to mention RTL docs as well? https://github.com/edx/edx-platform/wiki/RTL-UI-Best-Practices (FB) -->```
+* edX Development Standards (!TODO: add link.)
+* [edX RTL Best Practices](https://github.com/edx/edx-platform/wiki/RTL-UI-Best-Practices)
 
 ### Sass (in SCSS syntax)
 The majority of our CSS is processed from Sass, our chosen pre-processor.
 
-We prefer SCSS syntax over the original Sass syntax when writing pre-processed CSS. See http://thesassway.com/editorial/sass-vs-scss-which-syntax-is-better for more details. Thus, all files should have a ``.scss`` extension.
+We prefer [SCSS syntax over the original Sass syntax](http://thesassway.com/editorial/sass-vs-scss-which-syntax-is-better) when writing pre-processed CSS.Thus, all files should have a ``.scss`` extension.
 
 When possible and supported, we prefer [LibSass](https://github.com/sass/libsass) over RubySass for the sake of edX standards/platform language support and for the speed/efficiency with local development workflows (Node.js-based).
 
