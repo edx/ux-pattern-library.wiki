@@ -890,7 +890,7 @@ We lean on [Neat](http://neat.bourbon.io/) to help in [formatting our media quer
 ```scss
 // Example: using Neat's media-query syntax
 .layout-multi-1+3 {
-    @include outer-container;
+    @include outer-container();
     
     .layout-item-1 {
         // CASE: baseline/small
