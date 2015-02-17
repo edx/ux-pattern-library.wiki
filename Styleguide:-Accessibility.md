@@ -89,11 +89,10 @@ Do this:
 <button>I'll do something</button>
 ```
 
-Not this:
+Not this (the role here isn't necessary):
 ```
 <button role="button">I'll do something</button>
 ```
-_The role here is unnecessary._
 
 Or this:
 ```
