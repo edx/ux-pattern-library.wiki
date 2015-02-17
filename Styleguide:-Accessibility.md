@@ -10,16 +10,11 @@ This document is meant to be referenced alongside the following styleguides:
 ## A few ground rules
 In order to make our applications as inclusive as possible, be sure to:
 
-* *use the HTML 5 Doctype*
-   This helps to enforce standards mode and provide consistent rendering;
-* *use native HTML elements in their natural habitat*
-   For example, use a button for a button, rather than a link styled to be a button;
-* *maintain tab order*
-   Avoid prescribing tab order other than `0` or `-1` and create a natural flow through the page;
-* *embrace the focus ring*
-   Keyboard-only users will thank you;
-* *use what's necessary, don't over-engineer*
-   There's no need to add a role of button to a button; it already knows its roll.
+* use the HTML 5 Doctype
+* use native HTML elements in their natural habitat
+* maintain tab order
+* embrace the focus ring
+* use what's necessary and don't over-engineer
 
 ---
 
@@ -65,7 +60,7 @@ supplementary "skip navigation" mechanisms.
 </div>
 ```
 
-#### Complimentary
+#### Complementary
 ```
 <aside role="complementary">
     ...
