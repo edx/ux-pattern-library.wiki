@@ -613,7 +613,9 @@ While some vendor CSS files are best left out to a separate asset/reference call
 ### Theming
 Basic and controlled levels of theming (core settings such as colors, typography, etc.) can be set on a per-theme level using the ``_variables.scss`` partial in a configured themes ``static/themes/[theme-name]/sass/`` directory.
 
-More advanced Sass/CSS overrides can occur in the ``_overridess.scss`` partial in a configured themes ``static/themes/[theme-name]/sass/`` directory. **NOTE:** writing custom overrides for Open edX Sass/CSS is welcome, but not directly supported within the Open edX theming service currently.
+More advanced Sass/CSS overrides to particular parts of the styling/compilation can occur in specific partials (which are always listed at the bottom of each compilation section) in a configured themes ``static/themes/[theme-name]/sass/`` directory. 
+
+**NOTE:** writing custom overrides for Open edX Sass/CSS is welcome, but not directly supported within the Open edX theming service currently.
 
 ### Main Style Compile
 The main file (usually labelled ``main.scss``) should be the only Sass file from the whole code base not to begin with an underscore. This file should not contain anything but ``@import`` and comments.
@@ -645,10 +647,7 @@ Example ``main.scss`` compile:
 @import 'utilities/helpers';
 ...
 
-// ------------------------------
-// #THEME - basic
-// ------------------------------
-@import 'themes/[theme-name]/variables.scss';
+@import 'themes/[theme-name]/utilities.scss';
 
 // ------------------------------
 // #BASE
@@ -656,26 +655,29 @@ Example ``main.scss`` compile:
 @import 'base/reset';
 @import 'base/typography';
 ...
+@import 'themes/[theme-name]/base.scss';
 
 // ------------------------------
-// #COMPONENT
+// #COMPONENTS
 // ------------------------------
 @import 'components/buttons';
 @import 'components/carousel';
 @import 'components/cover';
 @import 'components/dropdown';
 ...
+@import 'themes/[theme-name]/components.scss';
 
 // ------------------------------
-// #LAYOUT
+// #LAYOUTS
 // ------------------------------
-@import 'layout/grid';
-@import 'layout/navigation';
-@import 'layout/header';
-@import 'layout/footer';
-@import 'layout/sidebar';
-@import 'layout/forms';
+@import 'layouts/grid';
+@import 'layouts/navigation';
+@import 'layouts/header';
+@import 'layouts/footer';
+@import 'layouts/sidebar';
+@import 'layouts/forms';
 ...
+@import 'themes/[theme-name]/layouts.scss';
 
 // ------------------------------
 // #VIEWS
@@ -685,17 +687,13 @@ Example ``main.scss`` compile:
 @import 'views/login';
 @import 'views/register';
 ...
+@import 'themes/[theme-name]/views.scss';
 
 // ------------------------------
 // #SHAME
 // ------------------------------
 @import 'utilities/developers';
-@import 'shame/hacks';
-@import 'shame/overrides';
-
-// ------------------------------
-// #THEME - advanced
-// ------------------------------
+@import 'utilities/shame';
 @import 'themes/[theme-name]/overrides.scss';
 ```
 
