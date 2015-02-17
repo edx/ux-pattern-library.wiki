@@ -559,7 +559,7 @@ Begin every new major section of a CSS project with a title:
 #### Global Sass Elements Documentation
 Every variable, function, mixin and placeholder that is intended to be reused all over the codebase should be documented as part of the global API using [SassDoc](http://sassdoc.com/).
 
-Exmaple: 
+Example: 
 ```scss
 /// Vertical rhythm baseline used all over the code base.
 /// @type Length
