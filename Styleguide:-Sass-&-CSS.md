@@ -566,7 +566,7 @@ $vertical-rhythm-baseline: 1.5rem;
 ## File Organization
 We adhere to the [7-1 Pattern](http://sass-guidelin.es/#the-7-1-pattern) when organizing our applications' Sass files. This means, we leverage the following directory structure:
 
-```scss
+```
 [application-name]
 ├── static
 |   └── vendor                       // vendor packages
