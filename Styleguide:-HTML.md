@@ -66,7 +66,24 @@ We ensure proper rendering of your content by declaring an explicit character en
 </head>
 ```
 
-```<!-- we should add the RTL bit here as well (FB): https://github.com/edx/edx-platform/wiki/RTL-UI-Best-Practices#html --> ```
+### Right to Left (RTL) Support
+We support RTL layout support in our applications. With HTML, the W3C recommends adding the language direction attribute (dir="rtl") on the root (html) element to define the language direction of the document. Because some browsers incorrectly switch the location of the scroll bar to the left as well, current best-practice is to add the ``dir="rtl"`` attribute to the ``<head>`` tag and to a ``<div>`` wrapping the whole page to directionally reverse the entire document (which is an alternate recommendation by W3C) to ensure that the scrollbar isn't directionally reversed.
+
+Example RTL set-up:
+```html
+<!DOCTYPE html>
+  <html>
+    <head dir="rtl">
+        ...
+    </head>
+    <body>
+        <div class="wrapper-view" dir="rtl">
+            ...
+        </div>
+    </body>
+</html>
+```
+
 
 ### Attribute Order
 HTML attributes should come in this particular order for easier reading of code.
@@ -304,7 +321,3 @@ An important point to note is that you are not restricted to use one ``<footer>`
 The ``<main>`` element is an exact analogue of ARIA's ``role="main"``, and is designed to show screenreaders and assistive technologies exactly where main content begins, so it can be a target for a "skip links" keyboard command, for example. It could also be used for content syndication (Instapaper-ish things); mobile browsers could zoom in on main when encountering non-responsive websites. It should therefore be used once per page. If you use something like ``<div id="main">`` (or similar, such as ``<div id="content">``), simply replace that with ``<main role="main">``.
 
 - - -
-
-
-
-
