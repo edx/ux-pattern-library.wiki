@@ -570,6 +570,7 @@ We adhere to the [7-1 Pattern](http://sass-guidelin.es/#the-7-1-pattern) when or
 [application-name]
 ├── static
 |   └── vendor                       // vendor packages
+|   └── vendor-extensions            // customizations to vendor packages
 |   └── css
 |   |   └── main.css                 // compiled css
 |   └── sass
@@ -604,7 +605,10 @@ When using vendor files within our CSS/Sass, we follow [our general vendor rules
 ##### Known/Chosen Vendor Files
 * [Bourbon](http://bourbon.io/) ([docs](http://bourbon.io/docs/)) - A set of utilities for writing SCSS
 * [Neat](http://neat.bourbon.io/) ([docs](http://thoughtbot.github.io/neat-docs/latest/)) - A responsive-friendly grid framework based upon Bourbon.
-* [Normalize](http://necolas.github.io/normalize.css/) - A common and basic CSS reset that makes cross-browser/agent rendering more consistent.
+* [normalize](http://necolas.github.io/normalize.css/) - A common and basic CSS reset that makes cross-browser/agent rendering more consistent.
+
+#### Vendor CSS + Sass Compilation
+While some vendor CSS files are best left out to a separate asset/reference call when loading a page (through another ``<link>`` element), any vendor Sass/CSS files that our Sass compiled application CSS will benefit from should be included in the compilation. A good example of this is [normalize](http://necolas.github.io/normalize.css/), where both future rules in our styling (both vendor-extensions and everything else) may be dependending on that vendor code being parsed by the browser and being placed in the cascade already. When this is the case, we **do not edit the file, but do edit the file's extension and name to become a Sass partial**, so ``normalize.css`` becomes ``_normalize.scss``.
 
 ### Theming
 Basic and controlled levels of theming (core settings such as colors, typography, etc.) can be set on a per-theme level using the ``_variables.scss`` partial in a configured themes ``static/themes/[theme-name]/sass/`` directory.
@@ -628,6 +632,7 @@ Example ``main.scss`` compile:
 @import '../vendor/bourbon/bourbon';
 @import '../vendor/neat/neat';
 @import '../vendor/jquery-ui';
+@import '../vendor-extensions/jquery-ui';
 ...
 
 // ------------------------------
