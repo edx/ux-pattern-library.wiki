@@ -322,9 +322,6 @@ Note again that Sass includes and extends along with variables should be defined
 
 Example: 
 
-`I feel like positioning should come before height and width properties. (CR)`
-`Are we using 'bold' for font weight, or the numerical weights (100, 300, 500, 700, etc.)? (CR)`
-
 ```scss
 .foo {
     $foo-color: hsla(58%, 73%, 76%, 1.0);
@@ -363,8 +360,6 @@ For instance, the following Sass nesting:
 }
 ```
 ... will generate this CSS:
-
-`Won't the above produce .foo.bar rather than .foo-bar? (CR)`
 
 ```css
 .foo {
@@ -559,7 +554,7 @@ Begin every new major section of a CSS project with a title:
 #### Global Sass Elements Documentation
 Every variable, function, mixin and placeholder that is intended to be reused all over the codebase should be documented as part of the global API using [SassDoc](http://sassdoc.com/).
 
-Example: 
+Exmaple: 
 ```scss
 /// Vertical rhythm baseline used all over the code base.
 /// @type Length
@@ -570,9 +565,6 @@ $vertical-rhythm-baseline: 1.5rem;
 
 ## File Organization
 We adhere to the [7-1 Pattern](http://sass-guidelin.es/#the-7-1-pattern) when organizing our applications' Sass files. This means, we leverage the following directory structure:
-
-`vendor-extensions is confusing. Are these packages other than the base packages, or overrides? (CR)`
-`Are we assuming there are scripts folders too in the main static and theme folders? (CR)`
 
 ```
 [application-name]
@@ -611,15 +603,14 @@ We adhere to the following conventions when naming:
 When using vendor files within our CSS/Sass, we follow [our general vendor rules](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-General#vendor-files).
 
 ##### Known/Chosen Vendor Files
+We use the following Front End Development centric utilities and vendors to help with our Sass/CSS:
+
 * [Bourbon](http://bourbon.io/) ([docs](http://bourbon.io/docs/)) - A set of utilities for writing SCSS
 * [Neat](http://neat.bourbon.io/) ([docs](http://thoughtbot.github.io/neat-docs/latest/)) - A responsive-friendly grid framework based upon Bourbon.
 * [normalize](http://necolas.github.io/normalize.css/) - A common and basic CSS reset that makes cross-browser/agent rendering more consistent.
 
 #### Vendor CSS + Sass Compilation
 While some vendor CSS files are best left out to a separate asset/reference call when loading a page (through another ``<link>`` element), any vendor Sass/CSS files that our Sass compiled application CSS will benefit from should be included in the compilation. A good example of this is [normalize](http://necolas.github.io/normalize.css/), where both future rules in our styling (both vendor-extensions and everything else) may be dependending on that vendor code being parsed by the browser and being placed in the cascade already. When this is the case, we **do not edit the file, but do edit the file's extension and name to become a Sass partial**, so ``normalize.css`` becomes ``_normalize.scss``.
-
-
-`Are we only allowing institutions to override styles, or will we allow functionality updates too, such as scripting and additional vendor packages? (CR)`
 
 ### Theming
 Basic and controlled levels of theming (core settings such as colors, typography, etc.) can be set on a per-theme level using the ``_variables.scss`` partial in a configured themes ``static/themes/[theme-name]/sass/`` directory.
@@ -630,8 +621,6 @@ More advanced Sass/CSS overrides to particular parts of the styling/compilation 
 
 ### Main Style Compile
 The main file (usually labelled ``main.scss``) should be the only Sass file from the whole code base not to begin with an underscore. This file should not contain anything but ``@import`` and comments.
-
-`I think each theme folder should mirror the structure of the base/global folder. Meaning, static/sass/ or static/scripts, etc. Unless we're not allowing them to theme anything other than styles. And then what about images (theme/static/images), etc. (CR)`
 
 Example ``main.scss`` compile: 
 
@@ -1331,8 +1320,6 @@ Example of double-chaining:
 .notes-copy.notes-copy { ... }
 ```
 
-`Do we really need browser-specific styles? (CR)`
-
 ### Browser Specific Styles
 We encourage troubleshooting and building code that will work in all browsers without special modifications.
 
@@ -1340,8 +1327,6 @@ While we do not have to support less than modern browsers (including < IE9) with
 
 * with an eye towards [progressive enhancement](http://blog.teamtreehouse.com/progressive-enhancement-past-present-future);
 * conditional IE comments for IE-specific display issues/adjustments (see below).
-
-`Do we really need to include older versions of IE? (CR)`
 
 #### Targeting less than modern versions of IE
 If using IE comments, class the html tag with the appropriate version of IE and scope/include any rules in the ``shame/_overrides.scss`` or ``shame/_hacks.scss``.
