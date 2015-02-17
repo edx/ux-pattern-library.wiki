@@ -581,8 +581,8 @@ application
 |   |   └── views                    // page/view specifics
 |   |   └── main.scss                // main application compile
 ...
-└── themes                       // canned/formal themes for application 
-|   └── [theme-name]             // individual theme
+└── themes                           // canned/formal themes for application 
+|   └── [theme-name]                 // individual theme
 |   |   └── static
 |   |   |   └── sass
 |   |   |   |   └── _variables.scss  // variable/settings overrides (beginner)
