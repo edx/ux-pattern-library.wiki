@@ -93,6 +93,7 @@ Not this:
 ```
 <button role="button">I'll do something</button>
 ```
+_The role here is unnecessary._
 
 Or this:
 ```
@@ -156,19 +157,6 @@ $('.modal').on('click', '.close', function() {
     $('.modal').hide().attr('aria-hidden', 'true');
     initiator.focus();
 });
-```
-
-### Over-engineering
-It's best to use only what you need and nothing more.
-
-Do something like this:
-```
-<button>This is a button</button>
-```
-
-And not this, because the role here is unnecessary:
-```
-<button role="button">This is a button</button>
 ```
 
 
