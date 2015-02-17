@@ -21,7 +21,7 @@ For more context and related details, please see the following companion documen
 * [General Front End Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-General)
 * [HTML Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-HTML)
 * [Accessibility Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Accessibility)
-* [edX RTL Best Practices](https://github.com/edx/edx-platform/wiki/RTL-UI-Best-Practices)
+* [edX Right to Left Best Practices](https://github.com/edx/edx-platform/wiki/RTL-UI-Best-Practices)
 
 ### Sass (in SCSS syntax)
 The majority of our CSS is processed from Sass, our chosen pre-processor.
@@ -632,6 +632,7 @@ Example ``main.scss`` compile:
 @import '../vendor/bourbon/bourbon';
 @import '../vendor/neat/neat';
 @import '../vendor/jquery-ui';
+@import '../vendor/bi-app/bi-app-ltr';    // LTR support
 @import '../vendor-extensions/jquery-ui';
 ...
 
@@ -891,6 +892,61 @@ When possible, we should apply archetype layouts to each view using a class on t
 ```
 
 **Note**: When using or designing a layout, we adhere to the [The Separation of Concerns](http://cssguidelin.es/#the-separation-of-concerns) UI principle and markup/styles for the layout should be independent of the content within the layout.
+
+#### Right to Left (RTL) Support
+We are using [Bi-App Sass](http://anasnakawa.github.io/bi-app-sass/) to help reverse the layout of our UI for languages that read right to left. The primary css properties that are involved in flipping are ``float``, ``margin``, ``padding``, ``text-align``, ``positioning``, ``border-left`` and ``border-right``. When using these properties, we confirm if these properties need to be flipped for right-to-left languages. If so, use the bi-app mixins instead of the regular property: value syntax. For instructions on usage, check the [bi-app readme](https://github.com/anasnakawa/bi-app-sass/blob/master/README.md).
+
+In addition to referencing the Bi-App Sass methods, we must import the correct Bi-App direction based on either RTL or LTR support in our main application compilation file with the proper suffix attached to the file:
+
+Example ``main-ltr.scss`` compile: 
+
+```scss
+// ------------------------------
+// edX [application-name]: Main Style Compile - LTR
+
+// About: Sass compile for the edX [application-name],with Left to Right support. This does not contain styles for other edX products/experiences (e.g. account/onboarding). This should come before any vendor extensions or any application-centric Sass.
+
+// ------------------------------
+// #VENDOR
+// ------------------------------
+@import '../vendor/bourbon/bourbon';
+@import '../vendor/neat/neat';
+@import '../vendor/jquery-ui';
+@import '../vendor/bi-app/bi-app-ltr';    // LTR support
+...
+@import '../vendor-extensions/jquery-ui';
+...
+
+// ------------------------------
+// #UTILITIES
+// ------------------------------
+...
+```
+
+Example ``main-rtl.scss`` compile: 
+
+```scss
+// ------------------------------
+// edX [application-name]: Main Style Compile - RTL
+
+// About: Sass compile for the edX [application-name],with Right to Left support. This does not contain styles for other edX products/experiences (e.g. account/onboarding). This should come before any vendor extensions or any application-centric Sass.
+
+// ------------------------------
+// #VENDOR
+// ------------------------------
+@import '../vendor/bourbon/bourbon';
+@import '../vendor/neat/neat';
+@import '../vendor/jquery-ui';
+@import '../vendor/bi-app/bi-app-rtl';    // RTL support
+...
+@import '../vendor-extensions/jquery-ui';
+...
+
+// ------------------------------
+// #UTILITIES
+// ------------------------------
+...
+```
 
 ### Responsive Breakpoints
 Media queries should not be tied to specific devices. Media queries should take care of a range of screen sizes, until the design breaks and the next media query takes over. For the same reasons, breakpoints should not be named after devices but something more general.
