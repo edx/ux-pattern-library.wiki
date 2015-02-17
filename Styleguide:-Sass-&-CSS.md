@@ -723,15 +723,73 @@ The naming convention we follow is based off of hyphen (-) delimited strings:
 .has__errors { ... }
 ```
 
-For larger, more interrelated pieces of UI that require a number of classes, we use a BEM-like naming convention in philosophy, but not in execution (i.e. no underscores or double-hyphens). BEM, meaning Block, Element, Modifier, is a front-end methodology coined by developers working at Yandex. Whilst BEM is a complete methodology, here we are only concerned with its naming convention. 
+For larger, more interrelated pieces of UI that require a number of classes, we use a [BEM](http://csswizardry.com/2013/01/mindbemding-getting-your-head-round-bem-syntax/)-like naming convention in philosophy, but not in execution (i.e. no underscores or double-hyphens). This means when naming elements via class atrributes, we separate our classes into three groups:
 
-BEM splits components’ classes into three groups:
+* The sole root/purpose of the component.
+* A child/part of the component.
+* A variant or extension of the component.
 
-* **Block**: The sole root of the component.
-* **Element**: A component part of the Block.
-* **Modifier**: A variant or extension of the Block.
+Example of the syntax using the human anatomy: 
 
-While we don't follow the specific syntax of BEM, we do follow the sequence of block -> element -> modifier when creating class attribute names.
+```scss
+.person { ... }
+
+.person-head { ... }
+
+.person-foot { ... }
+
+.person-foot-left { ... }
+.person-foot-right { ... }
+```
+
+#### Over Extension
+We do not condone extending this naming method too far into the UI as it creates bloat and fragility. Instead, think of each element/component using this method as its own walled room. It should be configurable within a house, but have all of its details defined by itself.
+
+Here's that human anatomy example from above extended too far:
+
+```scss
+// Example: Yep
+.hat { ... }
+
+.hat-blue { ... }
+
+...
+
+.person { ... }
+
+.person-head {
+    ...
+
+    .hat {
+        ...
+    }
+
+    .hat-blue {
+        ...
+    }
+}
+
+// Example: Nope
+.person { ... }
+
+.person-head-hat { ... }
+
+.person-head-hat-blue { ... }
+```
+
+This approach can be used for larger elements within a view or page, including elements like:
+
+* Global elements like an application's header/footer;
+* Layout/Grid configuration;
+* UI messages;
+* Navigation.
+
+This approach is also used on consistent and specific smaller components that are used throughout the application, such as:
+
+* Button/control types;
+* Form layouts and fields;
+* repeatable UI elements within a layout.
+
 
 ```scss
 // Example: Yep
@@ -748,14 +806,6 @@ While we don't follow the specific syntax of BEM, we do follow the sequence of b
 .header-edx-logo { ... }
 
 .header-edx-tagline { ... }
-
-// Example: Nope
-.header {
-    
-    .logo { ... }
-
-    .tagline { ... }
-}
 
 // Example: Nope
 .header {
@@ -798,9 +848,9 @@ While we don't follow the specific syntax of BEM, we do follow the sequence of b
 }
 ```
 
-BEM's philosophical benefits allow us to manage specificity, nesting, and styling-scent (letting someone not intimately familiar with your markup to follow what's being styled).
+This approach allow us to manage specificity, nesting, and styling-scent (letting someone not intimately familiar with your markup to follow what's being styled).
 
-**Note:** Since we follow [SMACSS](https://smacss.com/)'s stateful class conventions, any BEM-centric classes should not consider state. Those state-focused classes will be added separately.
+**Note:** Since we follow [SMACSS](https://smacss.com/)'s stateful class conventions, any classes formatted this way should not consider state. Those state-focused classes will be added separately.
 
 ```scss
 // Example: Yep
