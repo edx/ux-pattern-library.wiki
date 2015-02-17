@@ -330,6 +330,24 @@ The ``<nav>`` element represents navigation for a document. It is also section c
 * **Breadcrumbs** - although breadcrumbs are not always necessary and can be used when not applicable, on large sites a breadcrumb trail can be an important navigation aid.
 
 #### Figure
+The ``<figure>`` element is intended to be used in conjunction with the <figcaption> element to mark up diagrams, illustrations, photos, and code examples (among other things).
+
+You should not constrain using ``<figure>`` elements to images and code examples. Other content suitable for use in ``<figure>`` includes audio, video, charts, poems, or tables of statistics.
+
+It may not always be appropriate to use the ``<figure>`` element, though. For example, a graphic banner should not be marked up with ``<figure>``. Instead, simply use the ``<img />`` element.
+
+```html
+<!-- Example: Yep (without figcaption) -->
+<figure>
+    <img src="/orang-utan.jpg" alt="Baby Orang Utan hanging from a rope">
+</figure>
+
+<!-- Example: Yep -->
+<figure>
+    <img src="/macaque.jpg" alt="Macaque in the trees">
+    <figcaption>A cheeky macaque, Lower Kintaganban River, Borneo. Original by <a href="http://www.flickr.com/photos/rclark/">Richard Clark</a></figcaption>
+</figure>
+```
 
 #### Footer
 The ``<footer>`` element represents the "footer" of a document or section of a document. The footer element typically contains metadata about its enclosing section
