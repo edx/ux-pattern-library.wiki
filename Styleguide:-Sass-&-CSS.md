@@ -631,6 +631,8 @@ More advanced Sass/CSS overrides to particular parts of the styling/compilation 
 ### Main Style Compile
 The main file (usually labelled ``main.scss``) should be the only Sass file from the whole code base not to begin with an underscore. This file should not contain anything but ``@import`` and comments.
 
+`I think each theme folder should mirror the structure of the base/global folder. Meaning, static/sass/ or static/scripts, etc. Unless we're not allowing them to theme anything other than styles. And then what about images (theme/static/images), etc. (CR)`
+
 Example ``main.scss`` compile: 
 
 ```scss
