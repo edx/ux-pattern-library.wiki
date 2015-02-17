@@ -322,6 +322,9 @@ Note again that Sass includes and extends along with variables should be defined
 
 Example: 
 
+`I feel like positioning should come before height and width properties. (CR)`
+`Are we using 'bold' for font weight, or the numerical weights (100, 300, 500, 700, etc.)? (CR)`
+
 ```scss
 .foo {
     $foo-color: hsla(58%, 73%, 76%, 1.0);
@@ -360,6 +363,8 @@ For instance, the following Sass nesting:
 }
 ```
 ... will generate this CSS:
+
+`Won't the above produce .foo.bar rather than .foo-bar? (CR)`
 
 ```css
 .foo {
@@ -566,6 +571,9 @@ $vertical-rhythm-baseline: 1.5rem;
 ## File Organization
 We adhere to the [7-1 Pattern](http://sass-guidelin.es/#the-7-1-pattern) when organizing our applications' Sass files. This means, we leverage the following directory structure:
 
+`vendor-extensions is confusing. Are these packages other than the base packages, or overrides? (CR)`
+`Are we assuming there are scripts folders too in the main static and theme folders? (CR)`
+
 ```
 [application-name]
 ├── static
@@ -609,6 +617,9 @@ When using vendor files within our CSS/Sass, we follow [our general vendor rules
 
 #### Vendor CSS + Sass Compilation
 While some vendor CSS files are best left out to a separate asset/reference call when loading a page (through another ``<link>`` element), any vendor Sass/CSS files that our Sass compiled application CSS will benefit from should be included in the compilation. A good example of this is [normalize](http://necolas.github.io/normalize.css/), where both future rules in our styling (both vendor-extensions and everything else) may be dependending on that vendor code being parsed by the browser and being placed in the cascade already. When this is the case, we **do not edit the file, but do edit the file's extension and name to become a Sass partial**, so ``normalize.css`` becomes ``_normalize.scss``.
+
+
+`Are we only allowing institutions to override styles, or will we allow functionality updates too, such as scripting and additional vendor packages? (CR)`
 
 ### Theming
 Basic and controlled levels of theming (core settings such as colors, typography, etc.) can be set on a per-theme level using the ``_variables.scss`` partial in a configured themes ``static/themes/[theme-name]/sass/`` directory.
