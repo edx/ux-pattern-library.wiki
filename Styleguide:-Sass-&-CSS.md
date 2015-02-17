@@ -569,21 +569,25 @@ We adhere to the [7-1 Pattern](http://sass-guidelin.es/#the-7-1-pattern) when or
 ```scss
 application
 ├── static
-|   └── vendor                // vendor packages that should not be split up
+|   └── vendor                       // vendor packages
 |   └── css
-|   |   └── main.css          // compiled css
+|   |   └── main.css                 // compiled css
 |   └── sass
-|   |   └── base              // set up, variables, and reset
-|   |   └── components        // atomic, elemental, and molecular-level UI
-|   |   └── layouts           // grid, canned layouts, layout-based rules
-|   |   └── shame             // browser/UI hacks, and poorly-scoped overrides
-|   |   └── themes            // canned/formal themes for application 
-|   |   |   └── [theme-name]  // individual theme
-|   |   └── utilities         // utilities 
-|   |   └── vendor            // vendor overrides, and standalone css
-|   |   └── views             // page/view specifics
-|   |   └── main.scss         // main application compile
-|   ...
+|   |   └── base                     // set up, variables, and reset
+|   |   └── components               // atomic, elemental, and molecular-level UI
+|   |   └── layouts                  // grid, canned layouts, layout-based rules
+|   |   └── shame                    // browser/UI hacks, and poorly-scoped overrides
+|   |   └── utilities                // utilities
+|   |   └── views                    // page/view specifics
+|   |   └── main.scss                // main application compile
+...
+└── themes                       // canned/formal themes for application 
+|   └── [theme-name]             // individual theme
+|   |   └── static
+|   |   |   └── sass
+|   |   |   |   └── _variables.scss  // variable/settings overrides (beginner)
+|   |   |   |   └── _overrides.scss  // overrides to other Sass/CSS (advanced)
+|   |   |   ...
 ```
 
 ### File Naming
@@ -602,6 +606,11 @@ When using vendor files within our CSS/Sass, we follow [our general vendor rules
 * [Neat](http://neat.bourbon.io/) ([docs](http://thoughtbot.github.io/neat-docs/latest/)) - A responsive-friendly grid framework based upon Bourbon.
 * [Normalize](http://necolas.github.io/normalize.css/) - A common and basic CSS reset that makes cross-browser/agent rendering more consistent.
 
+### Theming
+Basic and controlled levels of theming (core settings such as colors, typography, etc.) can be set on a per-theme level using the ``_variables.scss`` partial in a configured themes ``static/themes/[theme-name]/sass/`` directory.
+
+More advanced Sass/CSS overrides can occur in the ``_overridess.scss`` partial in a configured themes ``static/themes/[theme-name]/sass/`` directory. **NOTE:** writing custom overrides for Open edX Sass/CSS is welcome, but not directly supported within the Open edX theming service currently.
+
 ### Main Style Compile
 The main file (usually labelled ``main.scss``) should be the only Sass file from the whole code base not to begin with an underscore. This file should not contain anything but ``@import`` and comments.
 
@@ -616,19 +625,24 @@ Example ``main.scss`` compile:
 // ------------------------------
 // #VENDOR
 // ------------------------------
-@import 'vendor/bourbon/bourbon';
-@import 'vendor/neat/neat';
-@import 'vendor/jquery-ui';
+@import '../vendor/bourbon/bourbon';
+@import '../vendor/neat/neat';
+@import '../vendor/jquery-ui';
 ...
 
 // ------------------------------
 // #UTILITIES
 // ------------------------------
-@import 'utils/variables';
-@import 'utils/functions';
-@import 'utils/mixins';
-@import 'utils/helpers';
+@import 'utilities/variables';
+@import 'utilities/functions';
+@import 'utilities/mixins';
+@import 'utilities/helpers';
 ...
+
+// ------------------------------
+// #THEME - basic
+// ------------------------------
+@import 'themes/[theme-name]/variables.scss';
 
 // ------------------------------
 // #BASE
@@ -636,7 +650,6 @@ Example ``main.scss`` compile:
 @import 'base/reset';
 @import 'base/typography';
 ...
-
 
 // ------------------------------
 // #COMPONENT
@@ -668,9 +681,8 @@ Example ``main.scss`` compile:
 ...
 
 // ------------------------------
-// #THEME
+// #THEME - advanced
 // ------------------------------
-@import 'themes/[theme-name]/variables.scss';
 @import 'themes/[theme-name]/overrides.scss';
 
 // ------------------------------
