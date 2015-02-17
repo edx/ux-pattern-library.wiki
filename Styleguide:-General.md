@@ -74,11 +74,18 @@ When possible, **we do not**:
 * split specific vendor files that are bundled together (this means customizing folder paths when referencing vendor files)
 
 ##### Known/Chosen Vendor Files
+We use the following Front End Development centric utilities and vendors to help render our UI:
+
 * [Bourbon](http://bourbon.io/) ([docs](http://bourbon.io/docs/)) - A set of utilities for writing SCSS
 * [Neat](http://neat.bourbon.io/) ([docs](http://thoughtbot.github.io/neat-docs/latest/)) - A responsive-friendly grid framework based upon Bourbon.
 * [normalize](http://necolas.github.io/normalize.css/) - A common and basic CSS reset that makes cross-browser/agent rendering more consistent.
 * [JQuery](http://jquery.com/) - Basic utility for DOM manipulation and UI behavior
 * [Font Awesome](http://fontawesome.io/) - Vector-based icon font library
+
+Other Front End Centric vendor packages used currently in the edx-platorm include: 
+
+* [JQuery UI](http://jqueryui.com/) - Used for existing platform features (drag and drop, calendar/date pickers)
+* [AnnotatorJS](http://annotatorjs.org/) - Used for LMS Student Notes
 
 - - -
 
