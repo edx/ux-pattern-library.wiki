@@ -105,7 +105,7 @@ A boolean attribute is one that needs no declared value. XHTML required you to d
 <!-- Example: Yep -->
 <button type="submit" disabled></button>
 
-<input type="checkbox" value="1" checked>
+<input type="checkbox" value="1" checked />
 
 <select>
     <option value="1" selected>1</option>
