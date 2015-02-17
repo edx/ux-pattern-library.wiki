@@ -1,6 +1,123 @@
 ## General
+This document is meant to be referenced alongside the following styleguides:
+
+* [General Front End Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-General)
+* [HTML Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-HTML)
+* [Sass & CSS Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Sass-&-CSS)
 
 - - -
+
+## A few ground rules
+In order to make our applications as inclusive as possible, be sure to:
+
+* *use the HTML 5 Doctype*
+   This helps to enforce standards mode and provide consistent rendering;
+* *use native HTML elements in their natural habitat*
+   For example, use a button for a button, rather than a link styled to be a button;
+* *maintain tab order*
+   Avoid prescribing tab order other than `0` or `-1` and create a natural flow through the page;
+* *embrace the focus ring*
+   Keyboard-only users will thank you;
+* *use what's necessary, don't over-engineer*
+   There's no need to add a role of button to a button; it already knows its roll.
+
+---
+
+## Recipes and Snippets
+
+### HTML5 Doctype
+```
+<!DOCTYPE html>
+```
+
+- - -
+
+### Landmarks and Roles
+Landmarks and roles provide meaningful, semantic keys to specific sections of the page. This allows 
+users of assistive technology to quickly jump to designated sections. These can also act as 
+supplementary "skip navigation" mechanisms.
+
+#### Header and Banner
+```
+<header role="banner">
+    ...
+</header>
+```
+
+#### Navigation
+```
+<nav role="navigation">
+    ...
+</nav>
+```
+
+#### Main
+```
+<main role="main">
+    ...
+</main>
+```
+
+#### Search
+```
+<div role="search">
+    ...
+</div>
+```
+
+#### Complimentary
+```
+<aside role="complementary">
+    ...
+</aside>
+```
+
+#### Footer, contentinfo
+```
+<footer role="contentinfo">
+    ...
+</footer>
+```
+
+- - -
+
+### Native HTML5 elements
+It's important to understand the native roles of elements and use them accordingly. Adding an ARIA 
+role that isn't native to the element will override the elements' role and cause confusion for both 
+users and applications.
+
+#### Buttons and Links
+Do this:
+```
+<button>I'll do something</button>
+```
+
+Not this:
+```
+<button role="button">I'll do something</button>
+```
+
+Or this:
+```
+<a href="#" role="button" class="button">Link that looks like a button</a>
+```
+
+#### 
+
+
+
+
+---
+---
+---
+---
+
+
+## General
+
+- - -
+
+## Guidelines
 
 ## Accessibility Recipes
 * [Tab order and focus outlines](#tab-order)
