@@ -232,7 +232,7 @@ We adhere to the following (with the assumption that we are working in a Django 
 |   └── view-login.html               // login view
 |   └── view-register.html            // register view
 └── themes
-|   └── [theme-name]                 // individual theme
+|   └── [theme-name]                  // individual theme
 |   |   └── templates                
 |   |    ...                
 ```
