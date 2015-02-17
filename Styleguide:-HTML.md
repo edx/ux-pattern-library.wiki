@@ -213,7 +213,29 @@ Avoid writing closing tag comments, like ``<!-- /.element -->``. This just adds 
 - - -
 
 ## File Organization
-We adhere to the following:
+We adhere to the following (with the assumption that we are working in a Django environment with Django templates):
+
+```
+[application-name]
+...
+├── static
+└── templates
+|   └── base.html                     // base template
+|   └── _meta-head.html               // meta - head
+|   └── _meta-resources-pre.html      // meta - resources (pre HTML render)
+|   └── _meta-resources-post.html     // meta - resources (post HTML render)
+|   └── layout-default.html           // default layout
+|   └── layout-detail.html            // detail/atomic page layout
+|   └── layout-index.html             // main landing/index layout
+|   └── ...
+|   └── view-dashboard.html           // logged in user dashboard view
+|   └── view-login.html               // login view
+|   └── view-register.html            // register view
+└── themes
+|   └── [theme-name]                 // individual theme
+|   |   └── templates                
+|   |    ...                
+```
 
 ### File Naming
 We adhere to the following conventions when naming:
