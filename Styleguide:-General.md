@@ -18,12 +18,66 @@ In general, edX styling should adhere to:
 
 ## File Organization
 
+Per application, we adhere to the following Front-End directory structure, with the assumption that we are working in a Django environment with Django templates and with Sass):
+
+**Note**: Certain directories not pertaining to the scope of this Front End Development guide have been omitted for legibility.
+
+```
+[application-name]
+...
+├── static
+|   └── vendor                       // vendor packages
+|   └── vendor-extensions            // customizations to vendor packages
+|   └── css
+|   |   └── main.css                 // compiled css
+|   ...
+|   └── images
+|   |   └── *.*                      // rendered in DOM/content images
+|   |   └── bg-*.*                   // style-based background images
+|   |   └── logo-*.*                 // logos/branding/official images
+|   |   └── ico-*.*                  // style-based icon-based images
+|   ...
+|   └── js
+|   ...
+|   └── sass
+|   |   └── base                     // set up, variables, and reset
+|   |   └── components               // atomic, elemental, and molecular-level UI
+|   |   └── layouts                  // grid, canned layouts, layout-based rules
+|   |   └── shame                    // browser/UI hacks, and poorly-scoped overrides
+|   |   └── utilities                // utilities
+|   |   └── views                    // page/view specifics
+|   |   └── main.scss                // main application compile
+└── templates
+|   └── ...                          // individual theme
+└── themes
+|   └── [theme-name]                 // individual theme
+|   |   └── static
+|   |   └── templates
+|   |    ...
+```
+
+### File Naming
+We adhere to the following conventions when naming:
+
+* files should be named in all lowercase with ``-`` separating legible words (e.g. ``main-rtl.scss`` or ``_header-primary.html``);
+* all theme-based assets are contained within a [theme-name] directory who's static and template structure mirrors the major directories within the application;
+* images that are not used directly in the content should be prefixed with their appropriate purpose (bg = background, ico = icon/symbol, logo = brand/logo)
+
+- - -
+
 ### Vendor Files
 When possible, **we do not**:
 
 * edit a vendor file directly or change a vendor's source code
 * change a vendor file's name
 * split specific vendor files that are bundled together (this means customizing folder paths when referencing vendor files)
+
+##### Known/Chosen Vendor Files
+* [Bourbon](http://bourbon.io/) ([docs](http://bourbon.io/docs/)) - A set of utilities for writing SCSS
+* [Neat](http://neat.bourbon.io/) ([docs](http://thoughtbot.github.io/neat-docs/latest/)) - A responsive-friendly grid framework based upon Bourbon.
+* [normalize](http://necolas.github.io/normalize.css/) - A common and basic CSS reset that makes cross-browser/agent rendering more consistent.
+* [JQuery](http://jquery.com/) - Basic utility for DOM manipulation and UI behavior
+* [Font Awesome](http://fontawesome.io/) - Vector-based icon font library
 
 - - -
 
