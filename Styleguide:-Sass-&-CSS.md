@@ -725,8 +725,8 @@ The naming convention we follow is based off of hyphen (-) delimited strings:
 
 For larger, more interrelated pieces of UI that require a number of classes, we use a [BEM](http://csswizardry.com/2013/01/mindbemding-getting-your-head-round-bem-syntax/)-like naming convention in philosophy, but not in execution (i.e. no underscores or double-hyphens). This means when naming elements via class atrributes, we separate our classes into three groups:
 
-* The sole root/purpose of the component.
-* A child/part of the component.
+* The sole root/purpose of the component;
+* A child/part of the component;
 * A variant or extension of the component.
 
 Example of the syntax using the human anatomy: 
