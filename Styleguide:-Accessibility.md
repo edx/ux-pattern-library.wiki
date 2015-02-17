@@ -82,6 +82,8 @@ role that isn't native to the element will override the elements' role and cause
 users and applications.
 
 #### Buttons and Links
+A good rule of thumb is: Buttons do something; links go somewhere.
+
 Do this:
 ```
 <button>I'll do something</button>
@@ -97,7 +99,77 @@ Or this:
 <a href="#" role="button" class="button">Link that looks like a button</a>
 ```
 
-#### 
+#### Sections and Articles
+You may, and are advised to use headers, asides, and footers within sections, as this helps improve 
+semantics.
+
+You may do this:
+```
+<section>
+    <h2>This is a list of articles</h2>
+    <header>
+        <nav aria-label="Section">
+            ...
+        </nav>
+    </header>
+    <article>
+        <h3>Article title</h3>
+    </article>
+    ...
+    <footer>
+        ...
+    </footer>
+</section>
+```
+
+- - -
+
+### Taborder and Focus
+We always want to maintain proper tab order so those who rely on keyboards can navigate the page or 
+site without interruption.
+
+#### When opening a modal, send focus to it
+
+HTML:
+```
+<div class="modal" tabindex="-1" aria-hidden="true">
+    ...
+</div>
+```
+
+Script:
+```
+var initiator = document.activeElement;
+$('.modal').show().focus().attr('aria-hidden', 'false');
+```
+
+#### When closing a modal, return focus to the initiator
+
+HTML:
+```
+<button class="close">Close</button>
+```
+
+Script:
+```
+$('.modal').on('click', '.close', function() {
+    $('.modal').hide().attr('aria-hidden', 'true');
+    initiator.focus();
+});
+```
+
+### Over-engineering
+It's best to use only what you need and nothing more.
+
+Do something like this:
+```
+<button>This is a button</button>
+```
+
+And not this, because the role here is unnecessary:
+```
+<button role="button">This is a button</button>
+```
 
 
 
