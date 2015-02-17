@@ -1329,6 +1329,8 @@ Example of double-chaining:
 .notes-copy.notes-copy { ... }
 ```
 
+`Do we really need browser-specific styles? (CR)`
+
 ### Browser Specific Styles
 We encourage troubleshooting and building code that will work in all browsers without special modifications.
 
@@ -1336,6 +1338,8 @@ While we do not have to support less than modern browsers (including < IE9) with
 
 * with an eye towards [progressive enhancement](http://blog.teamtreehouse.com/progressive-enhancement-past-present-future);
 * conditional IE comments for IE-specific display issues/adjustments (see below).
+
+`Do we really need to include older versions of IE? (CR)`
 
 #### Targeting less than modern versions of IE
 If using IE comments, class the html tag with the appropriate version of IE and scope/include any rules in the ``shame/_overrides.scss`` or ``shame/_hacks.scss``.
