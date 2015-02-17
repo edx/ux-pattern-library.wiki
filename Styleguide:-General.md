@@ -59,7 +59,8 @@ Per application, we adhere to the following Front-End directory structure, with 
 ### File Naming
 We adhere to the following conventions when naming:
 
-* files should be named in all lowercase with ``-`` separating legible words (e.g. ``main-rtl.scss`` or ``_header-primary.html``);
+* files should be named in all lowercase with ``-`` separating legible words (e.g. ``main-rtl.scss`` or ``view-courseware-notes.html``);
+* all files that are not called/rendered direcly should be prefixed with an underscore for easier understanding (e.g. ``_header-primary.html``)
 * all theme-based assets are contained within a [theme-name] directory who's static and template structure mirrors the major directories within the application;
 * images that are not used directly in the content should be prefixed with their appropriate purpose (bg = background, ico = icon/symbol, logo = brand/logo)
 
