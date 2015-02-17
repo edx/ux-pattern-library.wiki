@@ -681,16 +681,16 @@ Example ``main.scss`` compile:
 ...
 
 // ------------------------------
+// #SHAME
+// ------------------------------
+@import 'utilities/developers';
+@import 'shame/hacks';
+@import 'shame/overrides';
+
+// ------------------------------
 // #THEME - advanced
 // ------------------------------
 @import 'themes/[theme-name]/overrides.scss';
-
-// ------------------------------
-// #SHAME
-// ------------------------------
-@import 'utils/developers';
-@import 'shame/hacks';
-@import 'shame/overrides';
 ```
 
 - - -
