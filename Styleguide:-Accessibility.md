@@ -84,9 +84,35 @@ supplementary "skip navigation" mechanisms.
 - - -
 
 ### <a name="native-html5-elements"></a> Native HTML5 elements
-It's important to understand the native roles of elements and use them accordingly. Adding an ARIA 
-role that isn't native to the element will override the elements' role and cause confusion for both 
-users and applications.
+It's important to understand the native roles of elements and use them accordingly.
+
+#### Form fields
+Some of the more common input types that are useful to know are `text`, `email`, `tel`, and `date`.
+While these new types offer improved functionality for desktops, they really shine on mobile.
+
+```
+<input type="text">
+```
+* Desktop: standard input field
+* Mobile: normal keyboard
+
+```
+<input type="email">
+```
+* Desktop: standard input field
+* Mobile: keyboard tailored for easy email typing, including the `@` symbol
+
+```
+<input type="tel">
+```
+* Desktop: standard input field
+* Mobile: number pad keyboard suited for entering phone numbers
+
+```
+<input type="date">
+```
+* Desktop: most newer browsers display a built-in datepicker
+* Mobile: usually a date spinner is presented for easy date picking
 
 #### Buttons and Links
 A good rule of thumb is: Buttons do something; links go somewhere.
