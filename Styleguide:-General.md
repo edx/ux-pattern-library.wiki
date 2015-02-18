@@ -44,15 +44,21 @@ Per application, we adhere to the following Front-End directory structure, with 
 |   |   └── components               // atomic, elemental, and molecular-level UI
 |   |   └── layouts                  // grid, canned layouts, layout-based rules
 |   |   └── shame                    // browser/UI hacks, and poorly-scoped overrides
-|   |   └── utilities                // utilities
+|   |   └── utilities                // variables, helpers, shame + developer-based overrides
 |   |   └── views                    // page/view specifics
 |   |   └── main.scss                // main application compile
 └── templates
-|   └── ...                          // individual theme
+|   └── ...                          // HTML-based templates
 └── themes
 |   └── [theme-name]                 // individual theme
-|   |   └── static
-|   |   └── templates
+|   |   └── static                   // individual theme overrides to static files
+|   |   |   └── css
+|   |   |   └── images
+|   |   |   └── js
+|   |   |   └── sass
+|   |   |   └── vendor
+|   |   |   └── vendor-extensions
+|   |   └── templates                // individual theme overrides to template files
 |   |    ...
 ```
 
