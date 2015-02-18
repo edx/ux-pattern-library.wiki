@@ -19,15 +19,20 @@ In order to make our applications as inclusive as possible, be sure to:
 ---
 
 ## Recipes and Snippets
+* [HTML5 Doctype](#html5-doctype)
+* [Landmarks and Roles](#landmarks-roles)
+* [Native HTML5 Elements](#native-html5-elements)
+* [Tab Order and Focus](#tab-order-focus)
+* [Using Icon Fonts](#using-icon-fonts)
 
-### HTML5 Doctype
+### <a name="html5-doctype"></a>  HTML5 Doctype
 ```
 <!DOCTYPE html>
 ```
 
 - - -
 
-### Landmarks and Roles
+### <a name="landmarks-roles"></a> Landmarks and Roles
 Landmarks and roles provide meaningful, semantic keys to specific sections of the page. This allows 
 users of assistive technology to quickly jump to designated sections. These can also act as 
 supplementary "skip navigation" mechanisms.
@@ -76,7 +81,7 @@ supplementary "skip navigation" mechanisms.
 
 - - -
 
-### Native HTML5 elements
+### <a name="native-html5-elements"></a> Native HTML5 elements
 It's important to understand the native roles of elements and use them accordingly. Adding an ARIA 
 role that isn't native to the element will override the elements' role and cause confusion for both 
 users and applications.
@@ -124,7 +129,7 @@ You may do this:
 
 - - -
 
-### Taborder and Focus
+### <a name="taborder-focus"></a> Taborder and Focus
 We always want to maintain proper tab order so those who rely on keyboards can navigate the page or 
 site without interruption.
 
@@ -158,6 +163,27 @@ $('.modal').on('click', '.close', function() {
 });
 ```
 
+---
+
+### <a name="using-icon-fonts"></a> Using Icon Fonts
+When using icon fonts, it's important to remember to:
+* use off-screen text if the icon is displayed by itself
+* hide the icon from audible output
+* never use an icon without accompanying text
+
+#### Icons with visible labels
+```
+<a href="#"><i class="icon fa-question-mark" aria-hidden="true"></i> Get help</a>
+```
+
+#### Icons by themselves, without a visible label
+```
+<a href="#"><i class="icon fa-close" aria-hidden="true"></i> <span class="sr">Close</span></a>
+```
+
+#### `aria-hidden`
+Make sure to include `aria-hidden="true"` with all icons. Otherwise screen readers will try to 
+announce the icon which could confuse users.
 
 
 
