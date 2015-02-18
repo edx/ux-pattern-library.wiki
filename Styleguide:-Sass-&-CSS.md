@@ -576,11 +576,11 @@ We adhere to the [7-1 Pattern](http://sass-guidelin.es/#the-7-1-pattern) when or
 |   └── css
 |   |   └── main.css                 // compiled css
 |   └── sass
-|   |   └── base                     // set up, variables, and reset
+|   |   └── base                     // set up, and reset
 |   |   └── components               // atomic, elemental, and molecular-level UI
 |   |   └── layouts                  // grid, canned layouts, layout-based rules
 |   |   └── shame                    // browser/UI hacks, and poorly-scoped overrides
-|   |   └── utilities                // utilities
+|   |   └── utilities                // variables, helpers, shame + developer-based overrides
 |   |   └── views                    // page/view specifics
 |   |   └── main.scss                // main application compile
 ...
@@ -588,8 +588,12 @@ We adhere to the [7-1 Pattern](http://sass-guidelin.es/#the-7-1-pattern) when or
 |   └── [theme-name]                 // individual theme
 |   |   └── static
 |   |   |   └── sass
-|   |   |   |   └── _variables.scss  // variable/settings overrides (beginner)
-|   |   |   |   └── _overrides.scss  // overrides to other Sass/CSS (advanced)
+|   |   |   |   └── base.scss        // base overrides/additions
+|   |   |   |   └── components.scss  // components overrides/additions
+|   |   |   |   └── layouts.scss     // layouts overrides/additions
+|   |   |   |   └── views.scss       // views overrides/additions
+|   |   |   |   └── overrides.scss   // ultimate overrides/additions
+|   |   |   |   └── utilities.scss   // utilities overrides/additions
 |   |   |   ...
 ```
 
@@ -659,7 +663,7 @@ Example ``main.scss`` compile:
 @import 'base/reset';
 @import 'base/typography';
 ...
-@import 'themes/[theme-name]/base.scss';
+@import 'themes/[theme-name]/static/sass/base.scss';
 
 // ------------------------------
 // #COMPONENTS
@@ -669,7 +673,7 @@ Example ``main.scss`` compile:
 @import 'components/cover';
 @import 'components/dropdown';
 ...
-@import 'themes/[theme-name]/components.scss';
+@import 'themes/[theme-name]/static/sass/components.scss';
 
 // ------------------------------
 // #LAYOUTS
@@ -681,7 +685,7 @@ Example ``main.scss`` compile:
 @import 'layouts/sidebar';
 @import 'layouts/forms';
 ...
-@import 'themes/[theme-name]/layouts.scss';
+@import 'themes/[theme-name]/static/sass/layouts.scss';
 
 // ------------------------------
 // #VIEWS
@@ -691,14 +695,14 @@ Example ``main.scss`` compile:
 @import 'views/login';
 @import 'views/register';
 ...
-@import 'themes/[theme-name]/views.scss';
+@import 'themes/[theme-name]/static/sass/views.scss';
 
 // ------------------------------
 // #SHAME
 // ------------------------------
 @import 'utilities/developers';
 @import 'utilities/shame';
-@import 'themes/[theme-name]/overrides.scss';
+@import 'themes/[theme-name]/static/sass/overrides.scss';
 ```
 
 - - -
