@@ -228,7 +228,8 @@ We adhere to the following (with the assumption that we are working in a Django 
 |   └── view-register.html            // register view
 └── themes
 |   └── [theme-name]                  // individual theme
-|   |   └── templates                
+|   |    ...    
+|   |   └── templates                 // individual theme overrides to template files
 |   |    ...                
 ```
 
