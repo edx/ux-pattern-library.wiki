@@ -86,7 +86,8 @@ Adding to those CSS-related guidelines, we want to pay attention to:
 Example:
 
 ```scss
-.foo, .foo-bar,
+.foo, 
+.foo-bar,
 .baz {
     $length: 50rem;
 
@@ -97,7 +98,8 @@ Example:
     margin: 0 auto;
     
     // STATE: hover and focus
-    &:hover, &:focus {
+    &:hover, 
+    &:focus {
         color: red;
     }
 
@@ -451,7 +453,8 @@ Example:
     color: blue;
   
     // STATE: hover and focus
-    &:hover, &:focus {
+    &:hover, 
+    &:focus {
       color: teal;
     }
   
