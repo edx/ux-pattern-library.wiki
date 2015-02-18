@@ -260,10 +260,12 @@ The HSL representation is not only the easiest one for the human brain to compre
 
 When using HSL or RGB notation, always add a single space after a comma (,) and no space between parentheses ((, )) and content.
 
+When needing to communicate transparency or alpha within a color, please use the ``hsla()`` or ``rgba()`` formatting.
+
 ```scss
 // Example: Yep
 .foo {
-    color: rgba(0, 0, 0, 0.1);
+    color: hsla(0%, 0%, 0%, 1.0);
     background: hsl(300, 100%, 100%);
 }
 
@@ -296,10 +298,18 @@ $action-color: hsla(54%, 80%, 44%, 1.0);
 
 $action-primary-color: $action-color;
 $action-secondary-color: tint($action-color, 25%);    // hsla(52%, 72%, 50%, 1.0)
-$action-tertiary-color: shade($action-color, 25%);   // hsla(53%, 42%, 30%, 1.0)
+$action-tertiary-color: shade($action-color, 25%);    // hsla(53%, 42%, 30%, 1.0)
 ```
 
+For common or global color values, please either provide a description of the color's hue/value in either A) the Sass variable name where appropriate or B) in an inline comment when the color is defined.
 
+```scss
+// Example: Yep
+$edx-blue: hsl(54%, 80%, 44%);
+
+// Example: Yep
+$branding-color-secondary: hsl(16%, 50%, 43%); // edX Pink
+```
 
 ### Alignment
 Attempt to align common and related identical strings in declarations, such as variable values, for example:
