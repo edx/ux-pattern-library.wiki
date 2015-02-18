@@ -231,10 +231,25 @@ Example:
 ---
 
 ### <a name="figures"></a> Figures
-For semantics, wrap your images in `figures` and use `figcaption` for captions.
+For semantics, wrap your images in `figures`. You can have more than one `img` within a `figure`. 
+Using a `figcaption` is optional but if used, should add clarity to the `figure` whether it's a 
+single image or a collection of images.
+
+A single image with a caption:
 ```
 <figure>
     <img src="path/to/image.png" alt="Puppies playing in a field">
-    <figcaption>Puppies playing in a field</figcaption>
+    <figcaption>Samwise Gamgee enjoys watching his puppies play in the green grass</figcaption>
 </figure>
 ```
+
+Multiple images, or charts, with a collective caption:
+```
+<figure>
+    <img src="chart-01-apples.png" alt="46% apples" aria-describedby="chart-caption">
+    <img src="chart-01-oranges.png" alt="54% oranges" aria-describedby="chart-caption">
+    <figcaption id="chart-caption">Ratios and percentages comparing apples to oranges</figcaption>
+</figure>
+```
+
+_Note the use of `aria-described` here, tying the image to the caption_
