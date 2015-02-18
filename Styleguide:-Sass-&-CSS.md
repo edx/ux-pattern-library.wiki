@@ -365,7 +365,7 @@ For instance, the following Sass nesting:
 
 ```css
 .foo {
-    &-bar {
+    &.bar {
       color: red;
     }
 }
