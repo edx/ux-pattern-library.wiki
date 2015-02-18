@@ -527,9 +527,6 @@ Example Table of Contents:
 // Messages:                  Actions in messages and alerts.
 // States:                    Disabled, loading, processing, etc.
 // Buttons:                   Button elements.
-
-// #TRUMPS
-// Hacks:                     IE9 and Display fixes.
 // ------------------------------
 
 // ------------------------------
@@ -554,11 +551,6 @@ Example Table of Contents:
 
 // ------------------------------
 // #CONTEXTS
-// ------------------------------
-// sections content goes here...
-
-// ------------------------------
-// #TRUMPS
 // ------------------------------
 // sections content goes here...
 
@@ -592,7 +584,6 @@ We adhere to the [7-1 Pattern](http://sass-guidelin.es/#the-7-1-pattern) when or
 |   |   └── base                     // set up, and reset
 |   |   └── components               // atomic, elemental, and molecular-level UI
 |   |   └── layouts                  // grid, canned layouts, layout-based rules
-|   |   └── shame                    // browser/UI hacks, and poorly-scoped overrides
 |   |   └── utilities                // variables, helpers, shame + developer-based overrides
 |   |   └── views                    // page/view specifics
 |   |   └── main.scss                // main application compile
@@ -1375,7 +1366,7 @@ While we do not have to support less than modern browsers (including < IE9) with
 * conditional IE comments for IE-specific display issues/adjustments (see below).
 
 #### Targeting less than modern versions of IE
-If using IE comments, class the html tag with the appropriate version of IE and scope/include any rules in the ``shame/_overrides.scss`` or ``shame/_hacks.scss``.
+If using IE comments, class the html tag with the appropriate version of IE and scope/include any rules in the ``utilities/_shame.scss``.
 
 ##### HTML
 ```html
