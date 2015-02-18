@@ -331,11 +331,11 @@ Example:
     
     @extend %bar;
 
-    width: 10rem;
-    height: 10rem;
     position: absolute;
     right: 0;
     bottom: 0;
+    width: 10rem;
+    height: 10rem;
     background: black;
     overflow: hidden;
     color: $foo-color;
