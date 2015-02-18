@@ -208,6 +208,8 @@ When sizing type, we prefer to use rems as our unit of measurement. Rems allow u
 
 When we use rems, we always set a base scale (usually 62.5% on the body DOM element, which converts a base 16px browser default size to ~10px for easier font-sizing properties with a scale based on 10).
 
+When we define the ``font-weight`` property with **numeric values**. Also, these values should match up with the font-weights formally supported by the typefaces being used (e.g Open Sans supports weights of 300, 400, 600, 800).
+
 #### Line Heights
 When setting line-heights of our type, we define numbers that are unitless. This, [borrowed from Eric Meyer](http://meyerweb.com/eric/thoughts/2006/02/08/unitless-line-heights/), allows the unitless value to be used by the current element and by descendent elements as a scaling factor.
 
@@ -339,7 +341,7 @@ Example:
     background: black;
     overflow: hidden;
     color: $foo-color;
-    font-weight: bold;
+    font-weight: 400;
     font-size: 1.5rem;
 }
 ```
