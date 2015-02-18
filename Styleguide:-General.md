@@ -86,9 +86,6 @@ We use the following Front End Development centric utilities and vendors to help
 * [Neat](http://neat.bourbon.io/) ([docs](http://thoughtbot.github.io/neat-docs/latest/)) - A responsive-friendly grid framework based upon Bourbon.
 * [normalize](http://necolas.github.io/normalize.css/) - A common and basic CSS reset that makes cross-browser/agent rendering more consistent.
 * [JQuery](http://jquery.com/) - Basic utility for DOM manipulation and UI behavior
-* [Font Awesome](http://fontawesome.io/) - Vector-based icon font library
-
-`I don't recommend Font Awesome as a permanent solution to our vendor library as it contains hundreds of icons we don't and likely never will use. This takes up space. Instead, I propose we create a custom font with only the icons we need (that's manageable via a .json file) to save weight and load times. I've done this before with fontello.com (CR)`
 
 Other Front End Centric vendor packages used currently in the edx-platorm include: 
 
