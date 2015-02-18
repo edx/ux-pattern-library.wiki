@@ -25,6 +25,7 @@ In order to make our applications as inclusive as possible, be sure to:
 * [Tab Order and Focus](#tab-order-focus)
 * [Using Icon Fonts](#using-icon-fonts)
 * [Form field helper text](#form-field-helper-text)
+* [Figures](#figures)
 
 ### <a name="html5-doctype"></a>  HTML5 Doctype
 ```
@@ -199,4 +200,15 @@ Example:
     <input type="email" name="email-address" id="email-address" aria-describedby="helper-email-address">
     <span id="helper-email-address">Must be a valid email address. Example: user@domain.com</span>
 </form>
+```
+
+---
+
+### <a name="figures"></a> Figures
+For semantics, wrap your images in `figures` and use `figcaption` for captions.
+```
+<figure>
+    <img src="path/to/image.png" alt="Puppies playing in a field">
+    <figcaption>Puppies playing in a field</figcaption>
+</figure>
 ```
