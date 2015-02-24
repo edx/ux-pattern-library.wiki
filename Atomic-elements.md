@@ -112,6 +112,7 @@ Types:
 * `list-bulleted`     // When used on ordered lists, displays numbers
 * `list-plain`
 * `list-inline`       // Displays items inline-block, rather than block
+* `list-tabs`         // Displays items like tabs
 
 ### Unordered Lists `<ul>`
 
@@ -122,6 +123,7 @@ Types:
 * `list-bulleted`     // When used on unordered lists, displays filled disc / hollow disc (nested)
 * `list-plain`
 * `list-inline`
+* `list-tabs`
 
 ### Data Lists `<dl>`
 
