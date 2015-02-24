@@ -7,8 +7,8 @@ These definitions may be defined globally and assigned to various elements.
 * `is-disabled`       // Simple definition of borders, backgrounds, etc.
 
 Additionally, we are using certain prefixes for certain things. For example:
-* `has-` and `is-` are used to denote a state, for example "this has something" or "this is insome state".
-* `[element]-` is used for visual appearance only, for example, "a horizontal form".
+* `has-` and `is-` are used to denote a state, for example "this has something" or "this is in some state" (Example: has-tip or is-active)
+* `[element]-` is used for visual appearance only, for example, "a horizontal form" (Example: form-inline)
 
 ## Forms
 
@@ -96,7 +96,7 @@ Required class:
 * `form`
 
 Types:
-* `form-horizontal`  // Defaults items to display: inline-block
+* `form-horizontal`  // Defaults items to display: inline-block (label - field)
 * `form-vertical`    // Defaults items to display: block
 
 - - -
@@ -111,6 +111,7 @@ Required class:
 Types:
 * `list-bulleted`     // When used on ordered lists, displays numbers
 * `list-plain`
+* `list-inline`       // Displays items inline-block, rather than block
 
 ### Unordered Lists `<ul>`
 
@@ -120,6 +121,7 @@ Required class:
 Types:
 * `list-bulleted`     // When used on unordered lists, displays filled disc / hollow disc (nested)
 * `list-plain`
+* `list-inline`
 
 ### Data Lists `<dl>`
 
@@ -127,7 +129,8 @@ Required class:
 * `list`
 
 Types:
-* `list-stacked`     // Overrides the default tiered styling
+* `list-stacked`     // Overrides the default indented styling
+* `list-inline`
 
 ### Blockquote `<blockquote>`
 
@@ -148,4 +151,4 @@ Required class:
 
 Types:
 * `table-comfortable` // Lots o' padding; more than normal
-* `table-compact`     // Minimal padding; less than normal
+* `table-cozy`        // Minimal padding; less than normal
