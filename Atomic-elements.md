@@ -102,6 +102,7 @@ Types:
 - - -
 
 ## Content and Text
+_A note on lists: Once we describe the list type (ordered, unordered, etc.) there's no need to describe the individual items (`li`) on a base level since a list item is assumed and proper valid syntax. You may, however, add classes to extend styling to the individual items._
 
 ### Ordered Lists `<ol>`
 
