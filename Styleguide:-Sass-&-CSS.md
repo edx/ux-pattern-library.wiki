@@ -40,7 +40,7 @@ In general, edX styling should adhere to:
 * properly written multi-line CSS rules (one rule per line);
 * meaningful use of whitespace (breaking up sections/ different definitions, legibility of comments, etc.);
 * multiple selectors display related selectors on the same line; unrelated selectors on new lines;
-* a space before any opening brace ({);
+* a space before any opening brace (``{``);
 * properties and values on the same line;
 * limit use of shorthand declarations to instances where you must explicitly set all the available values.
 * detailed comments to help readers;
@@ -78,10 +78,10 @@ In general, edX styling should adhere to:
 Adding to those CSS-related guidelines, we want to pay attention to:
 
 * local variables being declared before any declarations, then spaced from declarations by a new line;
-* mixin calls with no @content coming before any declaration;
+* mixin calls with no ``@content`` coming before any declaration;
 * nested selectors always coming after a new line;
-* mixin calls with @content coming after any nested selector;
-* no new line before a closing brace (});
+* mixin calls with ``@content`` coming after any nested selector;
+* no new line before a closing brace (``}``);
 
 Example:
 
