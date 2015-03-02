@@ -39,7 +39,7 @@ In general, edX styling should adhere to:
 * ideally, 100-characters wide lines;
 * properly written multi-line CSS rules (one rule per line);
 * meaningful use of whitespace (breaking up sections/ different definitions, legibility of comments, etc.);
-* mulitple selectors displayrelated selectors on the same line; unrelated selectors on new lines;
+* multiple selectors display related selectors on the same line; unrelated selectors on new lines;
 * a space before any opening brace ({);
 * properties and values on the same line;
 * limit use of shorthand declarations to instances where you must explicitly set all the available values.
