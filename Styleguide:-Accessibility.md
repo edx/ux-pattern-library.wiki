@@ -12,9 +12,9 @@ In order to make our applications as inclusive as possible, be sure to:
 
 * use the HTML 5 Doctype
 * use native HTML elements in their natural habitat
-* maintain tab order
-* embrace the focus ring
-* use what's necessary and don't over-engineer
+* maintain tab order _(BT: provide link to what's tab order)_
+* embrace the focus ring _(BT: What does this mean? Don't fuck with native focus styling?)_
+* use what's necessary and don't over-engineer _(BT: Can you provide a good, but simple UI example here?)_
 
 ---
 
@@ -45,6 +45,7 @@ supplementary "skip navigation" mechanisms.
     ...
 </header>
 ```
+_(BT: should a banner role be only ever placed on a header elem or can it be placed on others?)_
 
 #### Navigation
 ```
@@ -52,6 +53,7 @@ supplementary "skip navigation" mechanisms.
     ...
 </nav>
 ```
+_(BT: what are forms of navigation and what aren't that warrant a both this elem and this role?)_
 
 #### Main
 ```
@@ -59,6 +61,7 @@ supplementary "skip navigation" mechanisms.
     ...
 </main>
 ```
+_(BT: should a main role be only ever placed on a main elem or can it be placed on others?)_
 
 #### Search
 ```
@@ -73,6 +76,7 @@ supplementary "skip navigation" mechanisms.
     ...
 </aside>
 ```
+_(BT: what content belongs inside of a complementary item?)_
 
 #### Footer, contentinfo
 ```
@@ -127,6 +131,9 @@ Not this (the role here isn't necessary):
 <button role="button">I'll do something</button>
 ```
 
+_(BT: Should a button always belong inside of a ``<form>`` element of some sort?)_
+_(BT: Should a button always have a ``type`` attribute?)_
+
 Or this:
 ```
 <a href="#" role="button" class="button">Link that looks like a button</a>
@@ -161,6 +168,8 @@ You may do this:
 We always want to maintain proper tab order so those who rely on keyboards can navigate the page or 
 site without interruption.
 
+_(BT: What is "proper tab order"?)_
+
 #### When opening a modal, send focus to it
 
 HTML:
@@ -177,6 +186,8 @@ $('.modal').show().focus().attr('aria-hidden', 'false');
 ```
 
 #### When closing a modal, return focus to the initiator
+
+_(BT: What is the initiator? Perhaps explain the scenario below some and define it for that case.)_
 
 HTML:
 ```
@@ -253,3 +264,9 @@ Multiple images, or charts, with a collective caption:
 ```
 
 _Note the use of `aria-described` here, tying the image to the caption_
+
+- - -
+
+_(BT: What are the rules for using ``aria-hidden`` with elements?.)_
+_(BT: How can I hide elements visually but not semantically in my views/pages?.)_
+_(BT: What visual content should I put in the DOM vs. in my CSS?)_
