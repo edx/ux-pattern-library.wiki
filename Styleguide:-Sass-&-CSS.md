@@ -38,7 +38,7 @@ In general, edX styling should adhere to:
 * four (4) spaces indents, no tabs;
 * ideally, 100-characters wide lines;
 * properly written multi-line CSS rules (one rule per line);
-* meaningful use of whitespace;
+* meaningful use of whitespace (breaking up sections/ different definitions, legibility of comments, etc.);
 * mulitple selectors displayrelated selectors on the same line; unrelated selectors on new lines;
 * a space before any opening brace ({);
 * properties and values on the same line;
