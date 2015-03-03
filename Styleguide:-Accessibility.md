@@ -138,7 +138,12 @@ It's important to understand the native roles of elements and use them according
 Some of the more common input types that are useful to know are `text`, `email`, `tel`, and `date`.
 While these new types offer improved functionality for desktops, they really shine on mobile.
 
-*(BT: Should form fields always have particular attributes for a11y purposes? id? name? ``<label>``)*
+When adding form fields:
+* Always use a `label` that identifies the field (i.e., `<label for="name">Name:</label><input id="name" />`)
+* If your `label` wraps the `input`, a `for` attribute isn't necessary (e.g., `<label><input /></label>`)
+* Establish a meaningful connection between a `label` and an `input` by pointing the `for` to the `id` respectively
+* The `name` attribute isn't required, but it is helpful for normal form submissions that don't leverage JavaScript
+* Using `aria-labelledby` will override the DOM `label` so use it cautiously
 
 ```html
 <input type="text">
@@ -311,28 +316,28 @@ _Note the use of `aria-described` here, tying the image to the caption_
 ## <a name="hiding-content"></a> Hiding content
 There are several mechanisms that can be used for hiding content. It's important that a technique be implemented that results in the desired outcome and accessibility.
 
-_(BT: We should pick one technique we think is best for each case - A) hiding from everything; B) hiding visually, but not from SR; and C_ hiding from SR, but not visually)_
-
-### `visibility: hidden` and/or `display: none`
+### Hiding content visually and aurally
 These styles will hide text from all users. The text is removed from the visual flow of the page and is ignored by screen readers. Do not use this CSS if you want the content to be read by a screen reader. But DO use it for content you don't want read by screen readers.
+```css
+visibility: hidden
+```
+and/or
+```css
+display: none
+```
+**Useful when:**
+* Programmatically hiding or showing content that is in the DOM but not relevant to the current task
+* Loading a modal and its content
+* Loading tabbed content
 
-_(BT: My vote for A would be this)_
-_(BT: My vote for C would not be this - why not used ``aria-hidden``)_
-
-### `width: 0px, height: 0px` or other `0` pixel sizing techniques
-As above, because an element with no height or width is removed from the flow of the page, most screen readers will ignore this content. HTML width and height may give the same result. Do not size content to `0` pixels if you want the content to be read by a screen reader. Content styled with font-size: 0px or line-height: 0 may work, though the elements would still take horizontal space on the screen. All of these techniques may result in search engine penalties as they may interpreted to be malicious.
-
-### `text-indent: -10000px`
-This approach moves the content to the left `10000` pixels - thus off the visible screen. The actual value matters little, so long as it is positioned off-screen. Screen readers will still read text with this style. However, if a link or form element is given this style, it may result in a focus indicator (the dotted lines or 'marching ants' that surround a focused link) that extends from where the element should be located in the page to the place it is actually located (way to the left). This is not very pretty. This approach also causes issues in right-to-left languages. As such, this approach may be a viable option if the element does not contain navigable elements, though better techniques are available.
-
-### CSS clip
+### Hiding content visually
+A fairly modern technique of using CSS to hide or clip content that does not fit into a `1` pixel visible area will essentially hide the content visibly, but still allow it to be read by modern screen readers.
 ```css
 position: absolute;
 clip: rect(1px, 1px, 1px, 1px);
 ```
-A fairly modern technique of using CSS to hide or clip content that does not fit into a `1` pixel visible area will essentially hide the content visibly, but still allow it to be read by modern screen readers.
-
-_(BT: My vote for B) hiding visually, but not from SR - we already use this elsewhere and in [the PL site UI](https://github.com/edx/ux-pattern-library/pull/5/files#diff-6e9f56ec8bd75c3d0af49b2125590370R281))_
+**Useful when:**
+* Wanting to include additional/supporting/contextual information for screen readers, but hide it visually
 
 ### Absolutely positioning content off-screen
 Using CSS to move hidden elements to a position off-screen is generally accepted as the most useful and accessible method of hiding content visually.
