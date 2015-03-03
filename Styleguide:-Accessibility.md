@@ -308,14 +308,16 @@ _Note the use of `aria-described` here, tying the image to the caption_
 ### <a name="hiding-content"></a> Hiding content
 There are several mechanisms that can be used for hiding content. It's important that a technique be implemented that results in the desired outcome and accessibility.
 
-#### Hide it entirely
 **`visibility: hidden` and/or `display: none`**
+
 These styles will hide text from all users. The text is removed from the visual flow of the page and is ignored by screen readers. Do not use this CSS if you want the content to be read by a screen reader. But DO use it for content you don't want read by screen readers.
 
 **`width: 0px, height: 0px` or other `0` pixel sizing techniques**
+
 As above, because an element with no height or width is removed from the flow of the page, most screen readers will ignore this content. HTML width and height may give the same result. Do not size content to `0` pixels if you want the content to be read by a screen reader. Content styled with font-size: 0px or line-height: 0 may work, though the elements would still take horizontal space on the screen. All of these techniques may result in search engine penalties as they may interpreted to be malicious.
 
 **`text-indent: -10000px`**
+
 This approach moves the content to the left `10000` pixels - thus off the visible screen. The actual value matters little, so long as it is positioned off-screen. Screen readers will still read text with this style. However, if a link or form element is given this style, it may result in a focus indicator (the dotted lines or 'marching ants' that surround a focused link) that extends from where the element should be located in the page to the place it is actually located (way to the left). This is not very pretty. This approach also causes issues in right-to-left languages. As such, this approach may be a viable option if the element does not contain navigable elements, though better techniques are available.
 
 **CSS clip**
@@ -326,6 +328,7 @@ clip: rect(1px, 1px, 1px, 1px);
 A fairly modern technique of using CSS to hide or clip content that does not fit into a `1` pixel visible area will essentially hide the content visibly, but still allow it to be read by modern screen readers.
 
 **Absolutely positioning content off-screen**
+
 Using CSS to move hidden elements to a position off-screen is generally accepted as the most useful and accessible method of hiding content visually.
 ```
 .hidden { // We sometimes use the .sr class instead
