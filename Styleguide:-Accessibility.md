@@ -12,7 +12,7 @@ In order to make our applications as inclusive as possible, be sure to:
 
 * use the HTML 5 Doctype
 * use native HTML elements in their natural habitat
-* maintain tab order _(BT: provide link to what's tab order)_
+* maintain tab order _(BT: provide link to tab order details)_
 * embrace the focus ring _(BT: What does this mean? Don't fuck with native focus styling?)_
 * use what's necessary and don't over-engineer _(BT: Can you provide a good, but simple UI example here?)_
 
@@ -37,7 +37,7 @@ In order to make our applications as inclusive as possible, be sure to:
 ---
 
 ### <a name="html5-doctype"></a>  HTML5 Doctype
-```
+```html
 <!DOCTYPE html>
 ```
 
@@ -50,13 +50,13 @@ supplementary "skip navigation" mechanisms.
 
 #### Header and Banner
 The `header` element specifies a header for a document or section.
-```
+```html
 <header>
     // Stuff here
 </header>
 ```
 The ARIA `role="banner"` is used to indicate mostly site-oriented content rather than page-specific content.
-```
+```html
 <div role="banner">
     // Page header
 </div>
@@ -71,11 +71,12 @@ The ARIA `role="banner"` is used to indicate mostly site-oriented content rather
 The `nav` element represents a section of a page that links to other pages or to parts within the page: a section with navigation links. It represents its parent element (e.g., if placed within a `header`, it would represent navigation for the `header`).
 
 The ARIA `role="navigation"` is used to indicate a collection of links to navigate the document or related documents.
-```
+```html
 <nav role="navigation" aria-label="Site">
-    // Screen readers would announce this as "Site navigation"
+    <!-- Screen readers would announce this as "Site navigation" -->
     <ul>
-        // List items with links
+        <!-- List items with links -->
+        ...
     </ul>
 </nav>
 ```
@@ -129,7 +130,8 @@ The ARIA `role="contentinfo"` indicates a region that contains information about
 </footer>
 
 <div role="contentinfo">
-    // Copyright, privacy, terms, etc.
+    <!-- Copyright, privacy, terms, etc. -->
+    ...
 </div>
 ```
 * Much like `header`, you may use multiple `footer` elements per page
@@ -145,25 +147,27 @@ It's important to understand the native roles of elements and use them according
 Some of the more common input types that are useful to know are `text`, `email`, `tel`, and `date`.
 While these new types offer improved functionality for desktops, they really shine on mobile.
 
-```
+*(BT: Should form fields always have particular attributes for a11y purposes? id? name? ``<label>``)*
+
+```html
 <input type="text">
 ```
 * Desktop: standard input field
 * Mobile: normal keyboard
 
-```
+```html
 <input type="email">
 ```
 * Desktop: standard input field
 * Mobile: keyboard tailored for easy email typing, including the `@` symbol
 
-```
+```html
 <input type="tel">
 ```
 * Desktop: standard input field
 * Mobile: number pad keyboard suited for entering phone numbers
 
-```
+```html
 <input type="date">
 ```
 * Desktop: most newer browsers display a built-in datepicker
@@ -173,17 +177,17 @@ While these new types offer improved functionality for desktops, they really shi
 A good rule of thumb is: Buttons do something; links go somewhere.
 
 Do this:
-```
+```html
 <button>I'll do something</button>
 ```
 
 Not this (the role here isn't necessary):
-```
+```html
 <button role="button">I'll do something</button>
 ```
 
 Or this:
-```
+```html
 <a href="#" role="button" class="button">Link that looks like a button</a>
 ```
 * `button`'s are not required to appear within a `form`. Using the `form` element only aids with graceful degradation in instances where JavaScript isn't available.
@@ -194,7 +198,7 @@ Or this:
 
 #### Sections and Articles
 The `section` element defines a section in a document. It should contain a `heading`. It should _not_ be used as a stylistic wrapper as it has meaning.
-```
+```html
 <section>
     <h2>This is a list of articles</h2>
     <header>
@@ -220,7 +224,7 @@ Tab order is the order in which focus is moved throughout the document when navi
 #### When opening a modal, send focus to it
 
 HTML:
-```
+```html
 <div class="modal" tabindex="-1" aria-hidden="true">
     ...
 </div>
@@ -236,7 +240,7 @@ $('.modal').show().focus().attr('aria-hidden', 'false');
 By sending focus back to the initiating control, we help maintain a natural, semantic page flow.
 
 HTML:
-```
+```html
 <button class="close">Close</button>
 ```
 
@@ -257,12 +261,12 @@ When using icon fonts, it's important to remember to:
 * never use an icon without accompanying text
 
 #### Icons with visible labels
-```
+```html
 <a href="#"><i class="icon fa-question-mark" aria-hidden="true"></i> Get help</a>
 ```
 
 #### Icons by themselves, without a visible label
-```
+```html
 <a href="#"><i class="icon fa-close" aria-hidden="true"></i> <span class="sr">Close</span></a>
 ```
 
@@ -277,7 +281,7 @@ Sometimes it's necessary to include helper text for a form field that's displaye
 Since screen readers read through the DOM linearly we need to ensure the helper text is announced. 
 
 Example:
-```
+```html
 <form>
     <label for="email-address">Email address:</label>
     <input type="email" name="email-address" id="email-address" aria-describedby="helper-email-address">
@@ -293,7 +297,7 @@ Using a `figcaption` is optional but if used, should add clarity to the `figure`
 single image or a collection of images.
 
 A single image with a caption:
-```
+```html
 <figure>
     <img src="path/to/image.png" alt="Puppies playing in a field">
     <figcaption>Samwise Gamgee enjoys watching his puppies play in the green grass</figcaption>
@@ -301,7 +305,7 @@ A single image with a caption:
 ```
 
 Multiple images, or charts, with a collective caption:
-```
+```html
 <figure>
     <img src="chart-01-apples.png" alt="46% apples" aria-describedby="chart-caption">
     <img src="chart-01-oranges.png" alt="54% oranges" aria-describedby="chart-caption">
@@ -316,8 +320,13 @@ _Note the use of `aria-described` here, tying the image to the caption_
 ## <a name="hiding-content"></a> Hiding content
 There are several mechanisms that can be used for hiding content. It's important that a technique be implemented that results in the desired outcome and accessibility.
 
+_(BT: We should pick one technique we think is best for each case - A) hiding from everything; B) hiding visually, but not from SR; and C_ hiding from SR, but not visually)_
+
 ### `visibility: hidden` and/or `display: none`
 These styles will hide text from all users. The text is removed from the visual flow of the page and is ignored by screen readers. Do not use this CSS if you want the content to be read by a screen reader. But DO use it for content you don't want read by screen readers.
+
+_(BT: My vote for A would be this)_
+_(BT: My vote for C would not be this - why not used ``aria-hidden``)_
 
 ### `width: 0px, height: 0px` or other `0` pixel sizing techniques
 As above, because an element with no height or width is removed from the flow of the page, most screen readers will ignore this content. HTML width and height may give the same result. Do not size content to `0` pixels if you want the content to be read by a screen reader. Content styled with font-size: 0px or line-height: 0 may work, though the elements would still take horizontal space on the screen. All of these techniques may result in search engine penalties as they may interpreted to be malicious.
@@ -326,15 +335,17 @@ As above, because an element with no height or width is removed from the flow of
 This approach moves the content to the left `10000` pixels - thus off the visible screen. The actual value matters little, so long as it is positioned off-screen. Screen readers will still read text with this style. However, if a link or form element is given this style, it may result in a focus indicator (the dotted lines or 'marching ants' that surround a focused link) that extends from where the element should be located in the page to the place it is actually located (way to the left). This is not very pretty. This approach also causes issues in right-to-left languages. As such, this approach may be a viable option if the element does not contain navigable elements, though better techniques are available.
 
 ### CSS clip
-```
+```css
 position: absolute;
 clip: rect(1px, 1px, 1px, 1px);
 ```
 A fairly modern technique of using CSS to hide or clip content that does not fit into a `1` pixel visible area will essentially hide the content visibly, but still allow it to be read by modern screen readers.
 
+_(BT: My vote for B) hiding visually, but not from SR - we already use this elsewhere and in [the PL site UI](https://github.com/edx/ux-pattern-library/pull/5/files#diff-6e9f56ec8bd75c3d0af49b2125590370R281))_
+
 ### Absolutely positioning content off-screen
 Using CSS to move hidden elements to a position off-screen is generally accepted as the most useful and accessible method of hiding content visually.
-```
+```css
 .hidden { // We sometimes use the .sr class instead
     position: absolute;
     left: -10000px;
