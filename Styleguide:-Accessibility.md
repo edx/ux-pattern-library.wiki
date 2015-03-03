@@ -381,4 +381,16 @@ We recommend leaving the styles alone and letting the browsers determine how the
 - - -
 
 ## <a href="#overoveroverengineered"></a> Don't over-engineer
-asdf
+When building your site, take care not to overdo the engineering. Going overboard with ARIA can actually make your application less accessible. Understand the native roles of the elements you're using. Consider the following:
+```html
+<button role="button">Button</button>
+```
+The `role` above isn't necessary because a `button` already has that role.
+
+Similarly...
+```html
+<a role="button">Link-tton</a>
+```
+Using `role` above changes the native role of the link. In this case, just use a `button`.
+
+_**Mark, can you think of any other examples of over-engineering?**_
