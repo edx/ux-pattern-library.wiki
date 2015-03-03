@@ -40,12 +40,35 @@ users of assistive technology to quickly jump to designated sections. These can 
 supplementary "skip navigation" mechanisms.
 
 #### Header and Banner
+The `header` element tells assistive technology that the content contained within "heads up" following content.
 ```
 <header role="banner">
     ...
 </header>
 ```
-_(BT: should a banner role be only ever placed on a header elem or can it be placed on others?)_
+`header`'s may be used more than once where semantic. For example, consider the following:
+```
+<section>
+    <h2>Collection of articles</h2>
+    <article>
+        <header>
+            <h3>Title of this article</h3>
+            ...
+        </header>
+        ...
+    </article>
+    <article>
+        <header>
+            <h3>Another article title</h3>
+            ...
+        </header>
+        ...
+    </article>
+</section>
+```
+In short,
+* You may use any number of `header` elements in your document,
+* you may only use a single `role="banner"` and it must be used on a `header` element.
 
 #### Navigation
 ```
