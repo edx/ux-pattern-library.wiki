@@ -115,11 +115,16 @@ The ARIA `role="complementary"` is used to indicate content that is complementar
 #### Footer, contentinfo
 The ARIA `role="contentinfo"` indicates a region that contains information about the parent document. It often contains information like copyright and privacy statements and usually attached to the `footer`.
 ```
-<footer role="contentinfo">
-    // Copyright, privacy, terms, etc.
+<footer>
+    ...
 </footer>
+
+<div role="contentinfo">
+    // Copyright, privacy, terms, etc.
+</div>
 ```
-* You should use the `role="contentinfo"` only once per page
+* Much like `header`, you may use multiple `footer` elements per page
+* You should use the `role="contentinfo"` on only one, and only once per page
 * It is permissible to not include an `aria-labelledby` attribute (for this role or for any other role) if there is no visual label for a region and you have used one of the standard ARIA roles to identify the role of the region.
 
 ---
@@ -168,24 +173,23 @@ Not this (the role here isn't necessary):
 <button role="button">I'll do something</button>
 ```
 
-_(BT: Should a button always belong inside of a ``<form>`` element of some sort?)_
-_(BT: Should a button always have a ``type`` attribute?)_
-
 Or this:
 ```
 <a href="#" role="button" class="button">Link that looks like a button</a>
 ```
+* `button`'s are not required to appear within a `form`. Using the `form` element only aids with graceful degradation in instances where JavaScript isn't available.
+* It is recommended that you supply a `type`. The available types are:
+    * `submit`: The button submits the form data to the server. This is the default if the attribute is not specified, or if the attribute is dynamically changed to an empty or invalid value.
+    * `reset`: The button resets all the controls to their initial values.
+    * `button`: The button has no default behavior. It can have client-side scripts associated with the element's events, which are triggered when the events occur.
 
 #### Sections and Articles
-You may, and are advised to use headers, asides, and footers within sections, as this helps improve 
-semantics.
-
-You may do this:
+The `section` element defines a section in a document. It should contain a `heading`. It should _not_ be used as a stylistic wrapper as it has meaning.
 ```
 <section>
     <h2>This is a list of articles</h2>
     <header>
-        <nav aria-label="Section">
+        <nav role="navigation" aria-label="Section">
             ...
         </nav>
     </header>
@@ -202,10 +206,7 @@ You may do this:
 - - -
 
 ### <a name="taborder-focus"></a> Taborder and Focus
-We always want to maintain proper tab order so those who rely on keyboards can navigate the page or 
-site without interruption.
-
-_(BT: What is "proper tab order"?)_
+Tab order is the order in which focus is moved throughout the document when navigating using the `Tab` key. Tab order follows the DOM and moves from the top of the DOM to the bottom. It is important to maintain proper tab order so those who rely on keyboards can navigate the page or site without interruption.
 
 #### When opening a modal, send focus to it
 
@@ -222,9 +223,8 @@ var initiator = document.activeElement;
 $('.modal').show().focus().attr('aria-hidden', 'false');
 ```
 
-#### When closing a modal, return focus to the initiator
-
-_(BT: What is the initiator? Perhaps explain the scenario below some and define it for that case.)_
+#### When closing a modal, return focus to the element that triggered it (initiator)
+By sending focus back to the initiating control, we help maintain a natural, semantic page flow.
 
 HTML:
 ```
@@ -258,7 +258,7 @@ When using icon fonts, it's important to remember to:
 ```
 
 #### Using `aria-hidden`
-Make sure to include `aria-hidden="true"` with all icons. Otherwise screen readers will try to 
+Make sure to include `aria-hidden="true"` with _all_ icons. Otherwise screen readers will try to 
 announce the icon which could confuse users.
 
 ---
