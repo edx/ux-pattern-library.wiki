@@ -56,7 +56,7 @@ The ARIA `role="banner"` is used to indicate mostly site-oriented content rather
 * You can have several `header` elements in one document
 * You may only use a single `role="banner"` and it must be used on a `header` element.
 
----
+- - -
 
 #### Navigation
 The `nav` element represents a section of a page that links to other pages or to parts within the page: a section with navigation links. It represents its parent element (e.g., if placed within a `header`, it would represent navigation for the `header`).
@@ -75,7 +75,7 @@ Typical forms of navigation include site navigation, section navigation, page na
 * Always use `role="navigation"`
 * It is recommended to include an `aria-label` that describes the navigation, but don't use the word "navigation" itself as it'll be announced twice.
 
----
+- - -
 
 #### Main
 The `main` element is used to indicate the content that relates directly to the central topic of the document.
@@ -88,7 +88,7 @@ Authors are advised to use ARIA `role="main"` attribute on the main element unti
 * There should only be one `main` element
 * As a result, there should also be only a single instance of `role="main"`
 
----
+- - -
 
 #### Search
 The ARIA `role="search"` is used to define a region where search functionality is located.
@@ -99,7 +99,7 @@ The ARIA `role="search"` is used to define a region where search functionality i
 ```
 * Add the attribute `aria-labelledby` to the wrapper to explicitly say what the `heading` is for this section.
 
----
+- - -
 
 #### Complementary
 The ARIA `role="complementary"` is used to indicate content that is complementary to the main content, yet has meaning when separated from the main content.
@@ -110,7 +110,7 @@ The ARIA `role="complementary"` is used to indicate content that is complementar
 ```
 * Add the attribute `aria-labelledby` to the wrapper to explicitly say what the `heading` is for this section.
 
----
+- - -
 
 #### Footer, contentinfo
 The ARIA `role="contentinfo"` indicates a region that contains information about the parent document. It often contains information like copyright and privacy statements and usually attached to the `footer`.
@@ -122,7 +122,7 @@ The ARIA `role="contentinfo"` indicates a region that contains information about
 * You should use the `role="contentinfo"` only once per page
 * It is permissible to not include an `aria-labelledby` attribute (for this role or for any other role) if there is no visual label for a region and you have used one of the standard ARIA roles to identify the role of the region.
 
-- - -
+---
 
 ### <a name="native-html5-elements"></a> Native HTML5 elements
 It's important to understand the native roles of elements and use them accordingly.
