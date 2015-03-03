@@ -70,21 +70,32 @@ In short,
 * You may use any number of `header` elements in your document,
 * you may only use a single `role="banner"` and it must be used on a `header` element.
 
+
 #### Navigation
+The `nav` element represents a section of a page that links to other pages or to parts within the page: a section with navigation links. It represents its parent element (e.g., if placed within a `header`, it would represent navigation for the `header`).
+
+The following will be announced as "Site navigation".
 ```
-<nav role="navigation">
-    ...
+<nav role="navigation" aria-label="Site">
+    <ul>
+        ...
+    </ul>
 </nav>
 ```
-_(BT: what are forms of navigation and what aren't that warrant a both this elem and this role?)_
+Typical forms of navigation include site navigation, section navigation, page navigation, utility navigation, and footer navigation. The `nav` element usually wraps, but isn't limited to, a `list` element.
+* You may use any number of `nav` elements. They represent their parent element.
+* Always use `role="navigation"`
+* It is recommended to include an `aria-label` that describes the navigation, but don't use the word "navigation" itself as it'll be announced twice.
 
 #### Main
+The main content of the body of a document or application. The main content area consists of content that is directly related to or expands upon the central topic of a document or central functionality of an application.
 ```
 <main role="main">
     ...
 </main>
 ```
-_(BT: should a main role be only ever placed on a main elem or can it be placed on others?)_
+Authors are advised to use ARIA `role="main"` attribute on the main element until user agents implement the required role mapping.
+* There should only be one `main` element.
 
 #### Search
 ```
