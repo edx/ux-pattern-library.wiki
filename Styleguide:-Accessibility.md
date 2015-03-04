@@ -344,7 +344,8 @@ clip: rect(1px, 1px, 1px, 1px);
 ### Absolutely positioning content off-screen
 Using CSS to move hidden elements to a position off-screen is generally accepted as the most useful and accessible method of hiding content visually.
 ```css
-.hidden { // We sometimes use the .sr class instead
+// example: we sometimes use the .sr class instead
+.hidden {
     position: absolute;
     left: -10000px;
     top: auto;
