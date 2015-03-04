@@ -369,15 +369,17 @@ The focus ring (the blue glow or dotted line that appears on buttons, links, or 
 We recommend leaving the styles alone and letting the browsers determine how they are displayed. If you feel strongly against the blue glow, you may re-style the focus, but in no circumstances are you to remove it.
 ```css
 :focus {
-    outline: none; // Not cool
+    // example: nope
+    outline: none;
 }
 
 :focus {
-    outline: 2px solid yellow; // OK
+    // example: yep (but with consistent application outlines in mind)
+    outline: 2px solid yellow;
 }
 
 :focus {
-    // Love it like it is
+    // example: yep (use the browser default)
 }
 ```
 - - -
