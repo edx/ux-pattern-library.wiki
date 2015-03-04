@@ -43,13 +43,15 @@ supplementary "skip navigation" mechanisms.
 The `header` element specifies a header for a document or section.  It typically contains a heading (Level 1 to 6) for the document or section, but can also contain a table of contents, navigation, or a search field.
 ```html
 <header>
-    // Stuff here
+    <!-- Stuff here -->
+    ...
 </header>
 ```
 The ARIA `role="banner"` is used to indicate mostly site-oriented content rather than page-specific content.
 ```html
 <header role="banner">
-    // Page header
+    <!-- Page header -->
+    ...
 </header>
 ```
 * The `header` element should be used as a container for introductory content
