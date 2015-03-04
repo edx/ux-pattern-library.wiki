@@ -367,19 +367,19 @@ If the images are purely decorative, they should be shown using CSS.
 The focus ring (the blue glow or dotted line that appears on buttons, links, or anything that has focus) is extremely important to people who rely on the keyboard to navigate. It indicates where focus is! Many designers disable or downplay the focus indicator, but this severely limits the ability to use a keyboard effectively and hurts the overall user experience.
 
 We recommend leaving the styles alone and letting the browsers determine how they are displayed. If you feel strongly against the blue glow, you may re-style the focus, but in no circumstances are you to remove it.
-```css
+```scss
+// example: nope
 :focus {
-    // example: nope
     outline: none;
 }
 
+// example: yep (but with consistent application outlines in mind)
 :focus {
-    // example: yep (but with consistent application outlines in mind)
     outline: 2px solid yellow;
 }
 
+// example: yep (use the browser default)
 :focus {
-    // example: yep (use the browser default)
 }
 ```
 - - -
