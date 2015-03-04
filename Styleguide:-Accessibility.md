@@ -321,7 +321,7 @@ _Note the use of `aria-described` here, tying the image to the caption_ _(MS: I 
 There are several mechanisms that can be used for hiding content. It's important that a technique be implemented that results in the desired outcome and accessibility.
 
 ### Hiding content visually and aurally
-These styles will hide text from all users. The text is removed from the visual flow of the page and is ignored by screen readers. Do not use this CSS if you want the content to be read by a screen reader. But DO use it for content you don't want read by screen readers.
+These styles will hide text from all users. The text is removed from the visual flow of the page and is ignored by screen readers. Do not use this CSS if you want the content to be read by a screen reader. But DO use it for content you don't want read by screen readers. _(MS: or perceived visually. I think simply display:none; is all we want to recommend here.)_
 ```css
 visibility: hidden
 ```
@@ -356,20 +356,20 @@ Using CSS to move hidden elements to a position off-screen is generally accepted
     overflow: hidden;
 }
 ```
-
+_(MS: I don't think there is ever a reason to use these individually.  just recommend using our SR class and show its definitions here.)_
 - - -
 
 ## <a href="#css-dom-images"></a> Using images: DOM or CSS?
 When it comes to using and including images in your document, where's the best place to put them? The easy answer is: **If the image provides context or meaning, it should be in the DOM.** A good example of this is the edX unit navigation which lets students navigate between sections within a course. The icons provide context as to which type of content to expect (video, assignment, problem, etc.) and should be included in the DOM (and therefore announced to screen readers).
 
-If the images are purely decorative, they should be shown using CSS.
+If the images are purely decorative, they should be shown using CSS. _(MS: I would say "can" here. its cool to put them in the DOM with an empty alt attribute)_
 
 - - - 
 
 ## <a href="#focus-indicator"></a> Embrace the focus ring
 The focus ring (the blue glow or dotted line that appears on buttons, links, or anything that has focus) is extremely important to people who rely on the keyboard to navigate. It indicates where focus is! Many designers disable or downplay the focus indicator, but this severely limits the ability to use a keyboard effectively and hurts the overall user experience.
 
-We recommend leaving the styles alone and letting the browsers determine how they are displayed. If you feel strongly against the blue glow, you may re-style the focus, but in no circumstances are you to remove it.
+We recommend leaving the styles alone and letting the browsers determine how they are displayed. If you feel strongly against the blue glow, you may re-style the focus, but in _(MS: under)_ no circumstances are you to remove it.
 ```scss
 // example: nope
 :focus {
@@ -400,4 +400,4 @@ Similarly...
 ```
 Using `role` above changes the native role of the link. In this case, just use a `button`.
 
-_**Mark, can you think of any other examples of over-engineering?**_
+_**See mark's email for other examples**_
