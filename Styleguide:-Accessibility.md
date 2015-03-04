@@ -54,7 +54,7 @@ The ARIA `role="banner"` is used to indicate mostly site-oriented content rather
 ```
 * The `header` element should be used as a container for introductory content
 * You can have several `header` elements in one document
-* You may only use a single `role="banner"` and it must be used on a `header` element.  _(MS: It's unlikely that a developer would be adding a role=banner anywhere unless they are creating a brand new page template and not reusing code from our standard page header.  If you agree with that, I question including header in this guide at all since only one with a role=banner is going to add any benefit to SR users and edX page templates already include a header with role=banner.)_
+* You may only use a single `role="banner"` and it must be used on a `header` element.  _(MS: It's unlikely that a developer would be adding a role=banner anywhere unless they are creating a brand new page template and not reusing code from our standard page header.  If you agree with that, I question including header in this guide at all since only one with a role=banner is going to add any benefit to SR users and edX page templates already include a header with role=banner.  Personally, I almost always recommend using an aria-label on landmark regions so they can be differentiated when viewed in a list.  In this case, since it is a the Page, or Main banner, I would add aria-label="Main" to the code example above.)_
 
 - - -
 
