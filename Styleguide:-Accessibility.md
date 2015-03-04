@@ -61,9 +61,9 @@ The ARIA `role="banner"` is used to indicate mostly site-oriented content rather
 - - -
 
 #### Navigation
-The `nav` element represents a section of a page that links to other pages or to parts within the page: a section with navigation links. It represents its parent element (e.g., if placed within a `header`, it would represent navigation for the `header`).
+The `nav` element represents a section of a page that links to other pages or to parts within the page: a section with navigation links. It represents its parent element (e.g., if placed within a `header`, it would represent navigation for the `header`)._(MS: I don't think this last part is necessarily true.  There are plenty of use cases where a nav element would have nothing to do with its parent.)_
 
-The ARIA `role="navigation"` is used to indicate a collection of links to navigate the document or related documents.
+The ARIA `role="navigation"` is used to indicate a collection of links to navigate the document or related documents. _(MS: as we discussed earlier, the role of navigation is implied, so it should not be mentioned here or in the code sample below. What is important to mention here is the importance of the aria-label here. IMHO, nav should never occur without an aria-label or labelledby. )_
 ```html
 <nav role="navigation" aria-label="Site">
     <!-- Screen readers would announce this as "Site navigation" -->
@@ -73,23 +73,23 @@ The ARIA `role="navigation"` is used to indicate a collection of links to naviga
     </ul>
 </nav>
 ```
-Typical forms of navigation include site navigation, section navigation, page navigation, utility navigation, and footer navigation. The `nav` element usually wraps, but isn't limited to, a `list` element.
+Typical forms of navigation include site navigation, section navigation, page navigation, utility navigation, and footer navigation. The `nav` element usually wraps, but isn't limited to, a `list` element. _(MS: I think this should be 
 * You may use any number of `nav` elements. They represent their parent element.
-* Always use `role="navigation"`
-* It is recommended to include an `aria-label` that describes the navigation, but don't use the word "navigation" itself as it'll be announced twice.
+* Always use `role="navigation"` _(MS: remove this)_
+* It is recommended to include an `aria-label` that describes the navigation, but don't use the word "navigation" itself as it'll be announced twice. _(MS: This should be a MUST requirement, not a recommendation. Might help to explain why it would be announced i.e. "...as screen readers will include this information when the role is announced" instead of "...itself as it'll be announced twice")_
 
 - - -
 
 #### Main
-The `main` element is used to indicate the content that relates directly to the central topic of the document.
+The `main` element is used to indicate the content that relates directly to the central topic of the document. 
 ```
-<main role="main">
+<main role="main"> _(MS: again, the role is implied, so explicitly defining it here is unnecessary)_
     ...
 </main>
 ```
-Authors are advised to use ARIA `role="main"` attribute on the main element until user agents implement the required role mapping.
+Authors are advised to use ARIA `role="main"` attribute on the main element until user agents implement the required role mapping. _(MS: Remove this)_
 * There should only be one `main` element
-* As a result, there should also be only a single instance of `role="main"`
+* As a result, there should also be only a single instance of `role="main"` _(MS: change this to "there should only be one main element.  I also like to add an aria-label of "Content" as the screen reader will announce it and list it as Main Content.)_
 
 - - -
 
@@ -100,7 +100,7 @@ The ARIA `role="search"` is used to define a region where search functionality i
     ...
 </div>
 ```
-* Add the attribute `aria-labelledby` to the wrapper to explicitly say what the `heading` is for this section.
+* Add the attribute `aria-labelledby` to the wrapper to explicitly say what the `heading` is for this section. _(MS: the div may not contain any text to be referenced by the aria-labelled by and/or a `heading`.  I recommend an aria-label that describes the scope of the search ie. site, product, notes, etc.  Add this to the code example above.)_
 
 - - -
 
@@ -111,12 +111,12 @@ The ARIA `role="complementary"` is used to indicate content that is complementar
     ...
 </div>
 ```
-* Add the attribute `aria-labelledby` to the wrapper to explicitly say what the `heading` is for this section.
+* Add the attribute `aria-labelledby` to the wrapper to explicitly say what the `heading` is for this section. _(MS: again, I prefer aria-label because we can't rely on every complementary region having a heading that properly identifies it, although is more likely here than in the examples above.  If we are going to recommend aria-labelledby, we should give an example of how to use it i.e. IDref. I think we she explain the benefit of doing this i.e. it makes it easier for screen reader users to navigate directly to the region or browse a list of available regions on the page)_
 
 - - -
 
 #### Footer, contentinfo
-The ARIA `role="contentinfo"` indicates a region that contains information about the parent document. It often contains information like copyright and privacy statements and usually attached to the `footer`.
+The ARIA `role="contentinfo"` indicates a region that contains information about the parent document. It often contains information like copyright and privacy statements and usually attached to the `footer`. _(MS: should add that the role is automatically implied when the footer element is used.)_
 ```
 <footer>
     ...
@@ -128,8 +128,8 @@ The ARIA `role="contentinfo"` indicates a region that contains information about
 </div>
 ```
 * Much like `header`, you may use multiple `footer` elements per page
-* You should use the `role="contentinfo"` on only one, and only once per page
-* It is permissible to not include an `aria-labelledby` attribute (for this role or for any other role) if there is no visual label for a region and you have used one of the standard ARIA roles to identify the role of the region.
+* You should use the `role="contentinfo"` on only one, and only once per page _(MS: This seems duplicative. I don't think we need to specify using it on only one footer and only once per page.)_
+* It is permissible to not include an `aria-labelledby` attribute (for this role or for any other role) _(MS: I disagree here. All landmark elements should have either an aria-label or aria-labelledby. When you do not use an explicit label of some sort, landmark roles do not contain enough info to be of much use.  We had this situation on our site recently where we had 4 nav elements with no labels and they were just listed as nav, nav, nav, nav. Which nav does the screen reader user choose if they want to access the Sequence navigation?)_ if there is no visual label for a region and you have used one of the standard ARIA roles to identify the role of the region.
 
 ---
 
@@ -142,10 +142,10 @@ While these new types offer improved functionality for desktops, they really shi
 
 When adding form fields:
 * Always use a `label` that identifies the field (i.e., `<label for="name">Name:</label><input id="name" />`)
-* If your `label` wraps the `input`, a `for` attribute isn't necessary (e.g., `<label><input /></label>`)
-* Establish a meaningful connection between a `label` and an `input` by pointing the `for` to the `id` respectively
+* If your `label` wraps the `input`, a `for` attribute isn't necessary (e.g., `<label><input /></label>`)_(MS: Include a text label in this example. As it is, this is not accessible)_
+* Establish a meaningful connection between a `label` and an `input` by pointing the `for` to the `id` respectively _(MS: I think we want to use the word "programmatic" or "explicit" here instead of "meaningful")_
 * The `name` attribute isn't required, but it is helpful for normal form submissions that don't leverage JavaScript
-* Using `aria-labelledby` will override the DOM `label` so use it cautiously
+* Using `aria-labelledby` will override the DOM `label` so use it cautiously _(MS: I don't think we should even say this as we are not recommending that aria-labelledby be used on form inputs.  I do think we should talk about using aria-describedby to reference (by ID) any help text that is not contained within a label element.)_
 
 ```html
 <input type="text">
@@ -186,7 +186,7 @@ Not this (the role here isn't necessary):
 
 Or this:
 ```html
-<a href="#" role="button" class="button">Link that looks like a button</a>
+<a href="#" role="button" class="button">Link that looks like a button</a> _(MS: actually, this would announce itself to a screen reader user as a button. The only problem with this is that the default keys for links and buttons are slightly different. IDeally, you would have JS that makes the link only activate using the same Enter key, like a button)_
 ```
 * `button`'s are not required to appear within a `form`. Using the `form` element only aids with graceful degradation in instances where JavaScript isn't available.
 * It is recommended that you supply a `type`. The available types are:
