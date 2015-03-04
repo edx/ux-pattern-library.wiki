@@ -40,7 +40,7 @@ users of assistive technology to quickly jump to designated sections. These can 
 supplementary "skip navigation" mechanisms.
 
 #### Header and Banner
-The `header` element specifies a header for a document or section.
+The `header` element specifies a header for a document or section.  It typically contains a heading (Level 1 to 6) for the document or section, but can also contain a table of contents, navigation, or a search field.
 ```html
 <header>
     // Stuff here
@@ -48,13 +48,13 @@ The `header` element specifies a header for a document or section.
 ```
 The ARIA `role="banner"` is used to indicate mostly site-oriented content rather than page-specific content.
 ```html
-<div role="banner">
+<header role="banner">
     // Page header
-</div>
+</header>
 ```
 * The `header` element should be used as a container for introductory content
 * You can have several `header` elements in one document
-* You may only use a single `role="banner"` and it must be used on a `header` element.
+* You may only use a single `role="banner"` and it must be used on a `header` element.  _(MS: It's unlikely that a developer would be adding a role=banner anywhere unless they are creating a brand new page template and not reusing code from our standard page header.  If you agree with that, I question including header in this guide at all since only one with a role=banner is going to add any benefit to SR users and edX page templates already include a header with role=banner.)_
 
 - - -
 
