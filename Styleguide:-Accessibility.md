@@ -73,8 +73,8 @@ The ARIA `role="navigation"` is used to indicate a collection of links to naviga
     </ul>
 </nav>
 ```
-Typical forms of navigation include site navigation, section navigation, page navigation, utility navigation, and footer navigation. The `nav` element usually wraps, but isn't limited to, a `list` element. _(MS: I think this should be 
-* You may use any number of `nav` elements. They represent their parent element.
+Typical forms of navigation include site navigation, section navigation, page navigation, utility navigation, and footer navigation. The `nav` element usually wraps, but isn't limited to, a `list` element. _(MS: I think this should be "...wraps an unordered list, but doesn't have to.)_
+* You may use any number of `nav` elements. They represent their parent element. _(MS: not necessarily true, recommend taking out.)_
 * Always use `role="navigation"` _(MS: remove this)_
 * It is recommended to include an `aria-label` that describes the navigation, but don't use the word "navigation" itself as it'll be announced twice. _(MS: This should be a MUST requirement, not a recommendation. Might help to explain why it would be announced i.e. "...as screen readers will include this information when the role is announced" instead of "...itself as it'll be announced twice")_
 
@@ -195,12 +195,12 @@ Or this:
     * `button`: The button has no default behavior. It can have client-side scripts associated with the element's events, which are triggered when the events occur.
 
 #### Sections and Articles
-The `section` element defines a section in a document. It should contain a `heading`. It should _not_ be used as a stylistic wrapper as it has meaning.
+The `section` element defines a section in a document. It should contain a `heading`. It should _not_ be used as a stylistic wrapper as it has meaning. 
 ```html
 <section>
     <h2>This is a list of articles</h2>
     <header>
-        <nav role="navigation" aria-label="Section">
+        <nav role="navigation" aria-label="Section"> _(MS: I think it's confusing to use "Section" here on the topic of the section element as the context for each is different.  It makes the example confusing.)_
             ...
         </nav>
     </header>
@@ -217,7 +217,7 @@ The `section` element defines a section in a document. It should contain a `head
 - - -
 
 ### <a name="taborder-focus"></a> Taborder and Focus
-Tab order is the order in which focus is moved throughout the document when navigating using the `Tab` key. Tab order follows the DOM and moves from the top of the DOM to the bottom. It is important to maintain proper tab order so those who rely on keyboards can navigate the page or site without interruption.
+Tab order is the order in which focus is moved throughout the document when navigating using the `Tab` key. Tab order follows the DOM and moves from the top of the DOM to the bottom. It is important to maintain proper tab order so those who rely on keyboards can navigate the page or site without interruption. _(MS: i think "maintain" and "proper" are not the right words to use here.  The DOM maintains the order.  Also, I think "logical" is more appropriate than "proper". What we should consider saying instead is "It is important ensure that the default tab order of your page presents elements in a logical order, even when manipulating the DOM with javascript. I also think it would be helpful to introduce two key techniques for controlling tab order i.e. tabindex=-1 for elements you plan on focusing on with script, and tabindex=0 for elements that are not natively focusable, focusable.)_
 
 #### When opening a modal, send focus to it
 
@@ -235,7 +235,7 @@ $('.modal').show().focus().attr('aria-hidden', 'false');
 ```
 
 #### When closing a modal, return focus to the element that triggered it (initiator)
-By sending focus back to the initiating control, we help maintain a natural, semantic page flow.
+By sending focus back to the initiating control, we help maintain a natural, semantic page flow. _(MS: change semantic to logical)_
 
 HTML:
 ```html
@@ -250,13 +250,15 @@ $('.modal').on('click', '.close', function() {
 });
 ```
 
+_(MS: It's important to note that when a modal dialog is open, subsequent tab presses should trap focus within the dialog box, and that pressing the ESC key should perform the same action as pressing the close button.)_
+
 ---
 
 ### <a name="using-icon-fonts"></a> Using Icon Fonts
 When using icon fonts, it's important to remember to:
 * use off-screen text if the icon is displayed by itself
-* hide the icon from audible output
-* never use an icon without accompanying text
+* hide the icon from audible output _(MS: with aria-hidden=true)_
+* never use an icon without accompanying text _(MS: equivalent text is better than accompanying text)_
 
 #### Icons with visible labels
 ```html
@@ -270,7 +272,7 @@ When using icon fonts, it's important to remember to:
 
 #### Using `aria-hidden`
 Make sure to include `aria-hidden="true"` with _all_ icons. Otherwise screen readers will try to 
-announce the icon which could confuse users.
+announce the icon which could confuse users. _(MS: i would say "may" not "will" here.  Its actually very rare that they will be announced, its better to eliminate all doubt. Personally, I do this so that the icon is not displayed by visual screen readers for users with cognitive disabilities.)_
 
 ---
 
@@ -311,7 +313,7 @@ Multiple images, or charts, with a collective caption:
 </figure>
 ```
 
-_Note the use of `aria-described` here, tying the image to the caption_
+_Note the use of `aria-described` here, tying the image to the caption_ _(MS: I like using the word "programmatically linking" instead of "typing" here.
 
 - - -
 
