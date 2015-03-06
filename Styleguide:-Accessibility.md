@@ -62,9 +62,7 @@ The ARIA `role="banner"` is used to indicate mostly site-oriented content rather
 - - -
 
 #### Navigation
-The `nav` element represents a section of a page that links to other pages or to parts within the page: a section with navigation links. It represents its parent element (e.g., if placed within a `header`, it would represent navigation for the `header`)._(MS: I don't think this last part is necessarily true.  There are plenty of use cases where a nav element would have nothing to do with its parent.)_
-
-The ARIA `role="navigation"` is used to indicate a collection of links to navigate the document or related documents.
+The `nav` element represents a section of a page that links to other pages or to parts within the page: a section with navigation links. The ARIA `role="navigation"` is used to indicate a collection of links to navigate the document or related documents.
 
 ```html
 <nav aria-label="Site">
@@ -129,6 +127,7 @@ The ARIA `role="contentinfo"` indicates a region that contains information about
 ```
 * Much like `header`, you may use multiple `footer` elements per page
 * Be sure to include a relevant and descriptive `aria-label`
+* You may use `role="contentinfo"` only once and it should be on the page footer
 
 ---
 
@@ -215,7 +214,7 @@ The `section` element defines a section in a document. It should contain a `head
 - - -
 
 ### <a name="taborder-focus"></a> Taborder and Focus
-Tab order is the order in which focus is moved throughout the document when navigating using the `Tab` key. Tab order follows the DOM and moves from the top of the DOM to the bottom. It is important ensure that the default tab order of your page presents elements in a logical order, even when manipulating the DOM with JavaScript. It is best to let the DOM handle the tab order.
+Tab order is the order in which focus is moved throughout the document when navigating using the `Tab` key. Tab order follows the DOM and moves from the top of the DOM to the bottom. It is important ensure that the default tab order of your page presents elements in a logical order, even when manipulating the DOM with JavaScript.
 
 If tab order must be set, there are two ways to do it:
 # `taborder="0"` allows an otherwise unfocusable element to be focused in the normal tab flow
