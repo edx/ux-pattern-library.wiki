@@ -342,6 +342,19 @@ clip: rect(1px, 1px, 1px, 1px);
 
 Note: edX provides an `.sr` class that can be applied to any element or content that will automatically perform the above. We recommend using it.
 
+### Hiding content aurally
+Sometimes we need to hide content from screen readers only, but have it shown to sighted users. This is primarily the case for icon fonts or other decorative stuff. Rather than using CSS to control this, we use HTML. You'd place the following in your markup:
+```html
+aria-hidden="true"
+```
+
+An example of this would be:
+```
+<i class="icon-font icon-angle" aria-hidden="true"></i>
+```
+
+This would display the icon visually, but not announce it to screen readers. Since icon fonts often precede actual text, the text would still be announced and the action would still be clear. Hiding the icon only helps add clarity.
+
 - - -
 
 ## <a href="#css-dom-images"></a> Using images: DOM or CSS?
