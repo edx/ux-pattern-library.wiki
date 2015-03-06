@@ -355,6 +355,9 @@ An example of this would be:
 
 This would display the icon visually, but not announce it to screen readers. Since icon fonts often precede actual text, the text would still be announced and the action would still be clear. Hiding the icon only helps add clarity.
 
+**Useful when:**
+* Wanting to hide certain decorative elements such as icons from assistive technology, but show them visually
+
 - - -
 
 ## <a href="#css-dom-images"></a> Using images: DOM or CSS?
