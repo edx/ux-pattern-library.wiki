@@ -11,7 +11,7 @@ This document is meant to be referenced alongside the following more detailed st
 - - -
 
 ## Syntax & Formatting
-In general, edX styling should adhere to:
+In general, edX styling should adhere to *(DJ: it might be nice to link to a sass/css linter config file here if we have one)*:
 
 * four (4) spaces indents, no tabs;
 * nested elements should be indented once;
@@ -23,6 +23,8 @@ In general, edX styling should adhere to:
 * detailed comments to help readers.
 
 We use the the HTML 5 Doctype to enforce standards mode and more consistent rendering in every browser possible with this simple doctype at the beginning of every HTML page.
+
+*(DJ: I initially found the "Example: Yep" confusing. It might have just been my state of mind, but perhaps "This is a comment" might be clearer than "Yep.")*
 
 ```html
 <!-- Example: Yep -->
@@ -134,10 +136,10 @@ Per HTML5 spec, typically there is no need to specify a type when including CSS 
 <script src="main.min.js"></script>
 ```
 
-Its important to also:
+It's important to also *(DJ: It would be more compelling if it were stated why this is important. Performance?)*:
 
-* load style and javascript assets directly needed for the page/view to render in the ``<head>`` 
-* load supplemental javascript assets for the page/view before the close of the ``<body>`` element (i.e. ``</body>``).
+* load style and javascript assets directly needed for the page/view to render in the ``<head>`` *(DJ: perhaps call out that JS assets in the critical path for the page should be loaded here)*
+* load supplemental javascript assets for the page/view before the close of the ``<body>`` element (i.e. ``</body>``). *(DJ: It would also be possible to achieve this using asynch and it gets the download started sooner)*
 * compress and reduce the filesize of production-ready assets as much as possible (with some communication of the compression in their name - ".min."). 
 
 ```html
@@ -182,7 +184,7 @@ Markup can be tricky and to some of our earlier principles, we strive to be clea
 
 * the structure and/or role of a file;
 * the goal of a ruleset;
-* the idea behind a magic number;
+* the idea behind a magic number; *(DJ: I know this is listed later in the documentation, but I found it a bit ambiguous here without context)*
 * the reason for a CSS declaration;
 * the order of CSS declarations;
 * the thought process behind a way of doing things.
@@ -247,7 +249,7 @@ Almost all HTML elements carry an inherent meaning and should be used appropriat
 * Paragraphs of text should always be placed in a ``<p>`` tag. Never use multiple ``<br>`` tags.
 * Items in list form should always be in ``<ul>``, ``<ol>``, or ``<dl>``. Never use a set of ``<div>`` or ``<p>``.
 * Every form input that has text attached should utilize a ``<label>`` tag. Especially radio or checkbox elements.
-* Even though quotes around attributes is optional, always put quotes around attributes for readability.
+* Even though quotes around attributes is optional, always put quotes *(DJ: Are single or double preferred?)* around attributes for readability.
 * Don't set tabindex manually—rely on the browser to set the order.
 * Do not use the size attribute on your inputs The size attribute is relative to the font-size of the text inside the input. Instead use css width.
 * Do not use the size attribute on your images. Instead use css width/height.
@@ -325,7 +327,7 @@ With very few exceptions, a section should not be used if there is no natural se
 The ``<nav>`` element represents navigation for a document. It is also section containing links to other documents or to parts within the current document. Possible uses include:
 
 * **Main Site/Application Navigation**
-* **Table of Contents** – it is primary navigation for that particularly content
+* **Table of Contents** – it is primary navigation for that particularly content *(DJ: this sentence is a bit awkward)* 
 * **Previous/next buttons (or pagination)** - important to the overall structure and hierarchy of the blog/site
 * **Search form** -  a search form is hugely important to the navigation of a site, particularly large sites which rely almost solely on their search engine.
 * **Breadcrumbs** - although breadcrumbs are not always necessary and can be used when not applicable, on large sites a breadcrumb trail can be an important navigation aid.
