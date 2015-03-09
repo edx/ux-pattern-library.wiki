@@ -114,12 +114,12 @@ Example:
 ```
 
 ### Strings in Sass
-Strings should always be wrapped with single quotes in Sass (single being easier to type than double on qwerty keyboards). Besides consistency with other languages, including CSS' cousin JavaScript, there are several reasons for this choice:
+Strings should always be wrapped with single quotes in Sass (single being easier to type than double on qwerty keyboards) *(DJ: Why is double quotes recommended in the HTML section?)* . Besides consistency with other languages, including CSS' cousin JavaScript, there are several reasons for this choice:
 
 * color names are treated as colors when unquoted, which can lead to serious issues;
 * most syntax highlighters will choke on unquoted strings;
 * it helps general readability (within editors and syntax-sensitive;
-* there is no valid reason not to quote strings.
+* there is no valid reason not to quote strings. *(DJ: I'm not sure that this bullet point is necessary)* 
 
 ```scss
 // Example: Yep
@@ -174,7 +174,7 @@ $length: 0rem;
 ```
 
 ### Calculations
-Top-level numeric calculations should always be wrapped in parentheses. Not only does this requirement dramatically improve readability, it also prevents some edge cases by forcing Sass to evaluate the contents of the parentheses.
+Top-level numeric calculations should always be wrapped in parentheses. Not only does this requirement dramatically improve readability, it also prevents some edge cases by forcing Sass to evaluate the contents of the parentheses. *(DJ: I didn't realize that this doesn't happen.  What is that case?)* 
 
 ```scss
 // Example: Yep
@@ -896,7 +896,7 @@ The first name of each of the two examples above is tied to a very specific use 
 // Example: Yep
 // Nicely abstracted, very portable, doesn’t risk becoming out of date.
 .highlight-color {
-    color: blue;
+    color: blue; *(DJ: it might be more consistent with the style guide to use an rgba value instead)* 
 }
 
 // Example: Nope
@@ -1209,7 +1209,7 @@ Example:
 ```
 
 ```HTML
-<button class="btn  btn-delete">Delete</button>
+<button class="btn  btn-delete">Delete</button> *(DJ: is "btn" supposed to be "button" instead?)* 
 ```
 
 We prefer the multiple-class approach over using a Sass ``@extend``: using multiple classes in your markup, as opposed to wrapping the classes up into one using a preprocessor:
