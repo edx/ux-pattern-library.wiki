@@ -11,7 +11,7 @@ Welcome to the edX General Front End Styleguide. This document is meant to be re
 In general, edX styling should adhere to:
 
 * four (4) spaces indents, no tabs;
-* files should be named in all lowercase with ``-`` separating legible words (e.g. ``footer-global.html``)
+* files should be named in all lowercase with ``-`` separating legible words (e.g. ``footer-global.html``) *(DJ: the django way seems to prefer underscores)*
 * prefix any partial or included file (a file that should not render on its own) with an underscore (e.g. ``_system-alerts.scss``).
 
 - - -
@@ -21,6 +21,8 @@ In general, edX styling should adhere to:
 Per application, we adhere to the following Front-End directory structure, with the assumption that we are working in a Django environment with Django templates and with Sass):
 
 **Note**: Certain directories not pertaining to the scope of this Front End Development guide have been omitted for legibility.
+
+*(DJ: it might be worth it to note that the css directory is compiled and not checked in to the repo)*
 
 ```
 [application-name]
