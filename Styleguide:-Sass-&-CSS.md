@@ -220,13 +220,17 @@ $something: rem(16); // 16 here is the size in pixels
 #### Capitalization
 If you need to capitalize text, say in buttons or in navigation, do so using CSS rather than in the markup. For example:
 ```html
+<!-- Example: Yep -->
 <span class="capitalize">I'm in all caps!</span>
-```
 
 ```css
 .capitalize {
     text-transform: uppercase;
 }
+```
+```html
+<!-- Example: Nope -->
+<span>FOR MORE INFORMATION, SEE OUR FAQS!</span>
 ```
 
 #### Line Heights
