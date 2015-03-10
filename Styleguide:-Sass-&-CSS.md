@@ -212,6 +212,23 @@ When we use rems, we always set a base scale (usually 62.5% on the body DOM elem
 
 When we define the ``font-weight`` property with **numeric values**. Also, these values should match up with the font-weights formally supported by the typefaces being used (e.g Open Sans supports weights of 300, 400, 600, 800).
 
+To make things easier, Bourbon has a nifty function that automatically does this for you:
+```css
+$something: rem(16); // 16 here is the size in pixels
+```
+
+#### Capitalization
+If you need to capitalize text, say in buttons or in navigation, do so using CSS rather than in the markup. For example:
+```html
+<span class="capitalize">I'm in all caps!</span>
+```
+
+```css
+.capitalize {
+    text-transform: uppercase;
+}
+```
+
 #### Line Heights
 When setting line-heights of our type, we define numbers that are unitless. This, [borrowed from Eric Meyer](http://meyerweb.com/eric/thoughts/2006/02/08/unitless-line-heights/), allows the unitless value to be used by the current element and by descendent elements as a scaling factor.
 
