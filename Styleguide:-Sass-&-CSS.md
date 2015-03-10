@@ -222,12 +222,14 @@ If you need to capitalize text, say in buttons or in navigation, do so using CSS
 ```html
 <!-- Example: Yep -->
 <span class="capitalize">I'm in all caps!</span>
+```
 
 ```css
 .capitalize {
     text-transform: uppercase;
 }
 ```
+
 ```html
 <!-- Example: Nope -->
 <span>FOR MORE INFORMATION, SEE OUR FAQS!</span>
