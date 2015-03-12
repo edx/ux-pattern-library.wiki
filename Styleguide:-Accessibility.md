@@ -32,6 +32,8 @@ This document is meant to be referenced alongside the following styleguides:
 <!DOCTYPE html>
 ```
 
+_(BT: What does the doctype do for us? Should we list any brief reason why this is needed (I'm assuming for easier rendering and support of native elements.))_
+
 - - -
 
 ### <a name="landmarks-roles"></a> Landmarks and Roles
@@ -217,8 +219,8 @@ The `section` element defines a section in a document. It should contain a `head
 Tab order is the order in which focus is moved throughout the document when navigating using the `Tab` key. Tab order follows the DOM and moves from the top of the DOM to the bottom. It is important ensure that the default tab order of your page presents elements in a logical order, even when manipulating the DOM with JavaScript.
 
 If tab order must be set, there are two ways to do it:
-# `taborder="0"` allows an otherwise unfocusable element to be focused in the normal tab flow
-# `taborder="-1"` allows programmatic focus to be sent to an element through scripting
+1.`taborder="0"` allows an otherwise unfocusable element to be focused in the normal tab flow
+2. `taborder="-1"` allows programmatic focus to be sent to an element through scripting
 
 #### When opening a modal, send focus to it
 
@@ -370,7 +372,7 @@ If the images are purely decorative, they can be shown using CSS. If a decorativ
 ## <a href="#focus-indicator"></a> Embrace the focus ring
 The focus ring (the blue glow or dotted line that appears on buttons, links, or anything that has focus) is extremely important to people who rely on the keyboard to navigate. It indicates where focus is! Many designers disable or downplay the focus indicator, but this severely limits the ability to use a keyboard effectively and hurts the overall user experience.
 
-We recommend leaving the styles alone and letting the browsers determine how they are displayed. If you feel strongly against the blue glow, you may re-style the focus, but under no circumstances are you to remove it.
+We recommend leaving the styles alone and letting the browsers determine how they are displayed. If you feel strongly against the native browser styling of the outline and a focused state, you may re-style the focus (keeping in mind existing application focus style standards and options), but under no circumstances are you to remove it.
 ```scss
 // Example: nope
 :focus {
