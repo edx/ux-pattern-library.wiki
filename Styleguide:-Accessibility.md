@@ -28,32 +28,26 @@ This document is meant to be referenced alongside the following styleguides:
 ---
 
 ### <a name="html5-doctype"></a>  HTML5 Doctype
+HTML5 provides a variety of new semantic elements and attributes, many of which trickle down to the Accessibility API. That means by using HTML5, we get more accessibility 'for free' and setting the right DOCTYPE is a great place to get started.
 ```html
 <!DOCTYPE html>
 ```
 
-_(BT: What does the doctype do for us? Should we list any brief reason why this is needed (I'm assuming for easier rendering and support of native elements.))_
-
-_(MS: I agree with Brian here.  We need a little context.  Perhaps we can say something like "HTML5 provides a variety of new semantic elements and attributes, many of which trickle down to the Accessibility API.  That means by using HTML5, we get more accessibility 'for free' and setting the right DOCTYPE is a great place to get started." )_
-
 - - -
 
 ### <a name="landmarks-roles"></a> Landmarks and Roles
-Landmarks and roles provide meaningful, semantic keys to specific sections of the page. This allows 
-users of assistive technology to quickly jump to designated sections. These can also act as 
-supplementary "skip navigation" mechanisms.
-
-_(MS: Not sure we should use the word "keys" here as it can be confused with keys on a keyboard.  How about "provide richer semantics to how a page is structured." also "users of *some* assistive technology..."  consider "quickly *navigate* to..." I'm a little uncomfortable with referencing "skip navigation" since the standard is "skip to main content".  We may want to consider the technical description for this, which is "Bypass Blocks" (WCAG 2.4.1), and link to the actual WCAG document )_
+Landmarks and roles provide richer semantics to how a page is structured. This allows 
+users some of assistive technology to quickly navigate to designated sections. These can also act as 
+supplementary ["bypass blocks"](http://www.w3.org/TR/UNDERSTANDING-WCAG20/navigation-mechanisms-skip.html), allowing users to bypass repetitive elements of the page such as the header and navigation and get right to the content.
 
 #### Header and Banner
 The `header` element specifies a header for a document or section.  It typically contains a heading (Level 1 to 6) for the document or section, but can also contain a table of contents, navigation, or a search field.
 ```html
-<header aria-label="Purpose of header">
+<header>
     <!-- Stuff here -->
     ...
 </header>
 ```
-_(MS: I actually do not recommend adding an aria-label to simple header elements, especially if the header includes a child heading element. Screen readers do not provide direct navigation or browsing of header elements, except for the one with role=banner, which is why I *DO* recommend aria-label on that one.  To be honest, there is no accessibility benefit to using the simple header nested inside an article as above, only the banner one below.)_
 
 The ARIA `role="banner"` is used to indicate mostly site-oriented content rather than page-specific content.
 ```html
@@ -65,15 +59,12 @@ The ARIA `role="banner"` is used to indicate mostly site-oriented content rather
 * The `header` element should be used as a container for introductory content
 * You can have several `header` elements in one document
 * You may only use a single `role="banner"` and it must be used on a `header` element.
-* Always use an `aria-label` that describes (concisely) the purpose of the `header`. For example: "main" or "page".
-_(MS: We should probably be explicit on that last bullet point that this is only on the header with role=banner)_
+* Always use an `aria-label` that describes (concisely) the purpose of the `header` on the `header` that contains the `role="banner"`. For example: "main" or "page".
 
 - - -
 
 #### Navigation
-The `nav` element represents a section of a page that links to other pages or to parts within the page: a section with navigation links. The ARIA `role="navigation"` is used to indicate a collection of links to navigate the document or related documents.
-
-_(MS: We are not using a role="navigation" in our example, so its confusing to reference it above.  It's fair to point out that the nav element has an implicit aria role of navigation. )_
+The `nav` element represents a section of a page that links to other pages or to parts within the page: a section with navigation links. The `nav` element has an implicit ARIA `role="navigation"`, which is used to indicate a collection of links to navigate the document or related documents.
 
 ```html
 <nav aria-label="Site">
@@ -93,14 +84,12 @@ Typical forms of navigation include site navigation, section navigation, page na
 #### Main
 The `main` element is used to indicate the content that relates directly to the central topic of the document. 
 ```
-<main>
+<main aria-label="Content">
     ...
 </main>
 ```
 * There should only be one `main` element
 * Be sure to include `aria-label="Content"` so screen readers announce this as the "main content".
-
-_(MS: add last bullet point to code example?)_
 
 - - -
 
@@ -129,7 +118,7 @@ The ARIA `role="complementary"` is used to indicate content that is complementar
 #### Footer, contentinfo
 The ARIA `role="contentinfo"` indicates a region that contains information about the parent document. It often contains information like copyright and privacy statements and usually attached to the `footer`. This role is automatically implied when the `footer` element is used.
 ```
-<footer aria-label="Article meta">
+<footer>
     ...
 </footer>
 
@@ -140,9 +129,7 @@ The ARIA `role="contentinfo"` indicates a region that contains information about
 ```
 * Much like `header`, you may use multiple `footer` elements per page
 * Be sure to include a relevant and descriptive `aria-label`
-* You may use `role="contentinfo"` only once and it should be on the page footer
-
-_(MS: Footer follows the same pattern as header above.  Only the footer that is a child of the body element or has a role=contentinfo has any accessibility benefit.  I do not recommend adding an aria-label to *other* footer elements on the page, so we should make that clear in bullet 2.)_
+* You may use `role="contentinfo"` only once and it should be on the page or body footer. Don't use it on any other `footer` elements.
 
 ---
 
@@ -157,9 +144,7 @@ When adding form fields:
 * Always use a `label` that identifies the field (i.e., `<label for="name">Name:</label><input id="name" />`)
 * Establish a explicit connect between a `label` and an `input` by pointing the `for` to the `id` respectively
 * The `name` attribute isn't required, but it is helpful for normal form submissions that don't leverage JavaScript
-* Using `aria-describedby` and referencing an `id` will aid with help text that isn't contained within the label element. This comes in handy for help text or additional information about the data to be entered.
-
-_(MS: Bullet #3 isn't accessibility related and can be removed IMHO.  I think we should be more explicit about the why in Bullet #4 "...data to be entered since screen reader users are unlikely to be exposed to this important information while in "forms processing mode".)_
+* Using `aria-describedby` and referencing an `id` will aid with help text that isn't contained within the label element. This comes in handy for help text or additional information about the data to be entered since screen reader users are unlikely to be exposed to this important information while in "forms processing mode".
 
 ```html
 <input type="text">
@@ -204,11 +189,9 @@ Or this:
 ```
 * `button`'s are not required to appear within a `form`. Using the `form` element only aids with graceful degradation in instances where JavaScript isn't available.
 * It is recommended that you supply a `type`. The available types are:
-    * `submit`: The button submits the form data to the server. This is the default if the attribute is not specified, or if the attribute is dynamically changed to an empty or invalid value.
+    * `submit`: The button submits the form data to the server. This is the default if the attribute is not specified, if the attribute is dynamically changed to an empty or invalid value, or if no `role` is specified.
     * `reset`: The button resets all the controls to their initial values.
     * `button`: The button has no default behavior. It can have client-side scripts associated with the element's events, which are triggered when the events occur.
-
-_(MS: type=submit is implied on a button element with no explicit role)_
 
 #### Sections and Articles
 The `section` element defines a section in a document. It should contain a `heading`. It should _not_ be used as a stylistic wrapper as it has meaning. 
@@ -235,17 +218,13 @@ The `section` element defines a section in a document. It should contain a `head
 ### <a name="tab-order-focus"></a> Taborder and Focus
 Tab order is the order in which focus is moved throughout the document when navigating using the `Tab` key. Tab order follows the DOM and moves from the top of the DOM to the bottom. It is important ensure that the default tab order of your page presents elements in a logical order, even when manipulating the DOM with JavaScript.
 
-If tab order must be set, there are two ways to do it:
-
-_(MS: consider "If manipulating the default order is necessary to provide a logical tab order (like when displaying a modal dialog box), or when building custom Javascript widgets, there are two ways to do it: )_
+If manipulating the default order is necessary to provide a logical tab order (like when displaying a modal dialog box), or when building custom Javascript widgets, there are two ways to do it:
 
 #####`taborder="0"` 
-allows an otherwise unfocusable element to be focused in the normal tab flow
+Allows an otherwise unfocusable element to be focused in the normal tab flow
 
 #####`taborder="-1"` 
-allows programmatic focus to be sent to an element through scripting
-
-_(MS: It might be fair to note that this is only required when attempting to make things that are not natively focusable, focusable.)_
+Allows programmatic focus to be sent to an element through scripting, and is only required when attempting to make things that are not natively focusable, focusable.
 
 #### When opening a modal, send focus to it
 
@@ -320,11 +299,7 @@ Example:
 ---
 
 ### <a name="figures"></a> Figures
-For semantics, wrap your images in `figures`. You can have more than one `img` within a `figure`. 
-Using a `figcaption` is optional but if used, should add clarity to the `figure` whether it's a 
-single image or a collection of images.
-
-_(MS: This is a useful technique, but the way it is included here seems to imply that this should always be used.  The vast majority of the time a simple img with alt is all that is required.)_
+When groups of images, charts, or graphs are to be used, or when the `alt` attribute text is different from the visual caption, use the `figure` element and include all of the media within it. The `alt` attribute values of the included media should still be defined. You may use `figcaption` to summarize the group in its entirety.
 
 A single image with a caption:
 ```html
@@ -347,24 +322,10 @@ _Note the use of `aria-described` here, programmatically linking the image to th
 
 - - -
 
-## <a name="hiding-content"></a> Hiding content
+## <a name="hiding-content"></a> Targeting content for specific audiences
 There are several mechanisms that can be used for hiding content. It's important that a technique be implemented that results in the desired outcome and accessibility.
 
-_(MS: I'm not sure this is the right title for this section.  Some developers don't even know why they would want to hide content.  And since this is specifically for accessibility, perhaps we can put it in that context.  Suggestion: "Targeting content for specific audiences". I also think you should put the primary technique, which is Hiding content visually, first in the order. And Hiding content visually and aurally last, if at all since its not explicitly accessibility related.)_
-
-### Hiding content visually and aurally
-These styles will hide text from all users. The text is removed from the visual flow of the page and is ignored by screen readers. Do not use this CSS if you want the content to be read by a screen reader. But DO use it for content you don't want read by screen readers or perceived visually.
-```css
-display: none
-```
-**Useful when:**
-* Programmatically hiding or showing content that is in the DOM but not relevant to the current task
-* Loading a modal and its content
-* Loading tabbed content
-
-_(MS: Suggest title "Hiding content from everyone".  If you do include it, add accessibility guidance, like "Make sure you move focus to it when it is displayed" )_
-
-### Hiding content visually
+### Content just for screen reader users
 A fairly modern technique of using CSS to hide or clip content that does not fit into a `1` pixel visible area will essentially hide the content visibly, but still allow it to be read by modern screen readers.
 ```css
 position: absolute;
@@ -373,21 +334,13 @@ clip: rect(1px, 1px, 1px, 1px);
 **Useful when:**
 * Wanting to include additional/supporting/contextual information for screen readers, but hide it visually
 
-_(MS: Suggest title: "Content just for screen reader users")_
-
 Note: edX provides an `.sr` class that can be applied to any element or content that will automatically perform the above. We recommend using it.
 
-_(MS: A code sample here would be good.  Perhaps the one used on our user menu for dashboard is good:
+Example:
 ```
-<!-- The icon conveys Home or Dashboard visually but is not accessible to a screen reader user -->
-  <i class="icon fa fa-home" aria-hidden="true"></i>
-<!-- The user name by itself does not contain enough context to describe the destination of the link -->
-<!-- Include additional context for the link that is not displayed visually using class "sr" -->
-  <span class="sr">Dashboard for:</span>
-  John Smith
-<!-- A screen reader user hears "Dashboard for: John Smith" while a sighted user sees a home icon and their user name -->
+<i class="icon fa fa-home" aria-hidden="true"></i>
+<span class="sr">Dashboard for:</span> John Smith
 ```
-)_
 
 ### Hiding content aurally
 Sometimes we need to hide content from screen readers only, but have it shown to sighted users. This is primarily the case for icon fonts or other decorative stuff. Rather than using CSS to control this, we use HTML. You'd place the following in your markup:
@@ -404,6 +357,16 @@ This would display the icon visually, but not announce it to screen readers. Sin
 
 **Useful when:**
 * Wanting to hide certain decorative elements such as icons from assistive technology, but show them visually
+
+### Hiding content from everyone
+These styles will hide text from all users. The text is removed from the visual flow of the page and is ignored by screen readers. Do not use this CSS if you want the content to be read by a screen reader. But DO use it for content you don't want read by screen readers or perceived visually. If you do include this mechanism, make sure you move focus to the element when it is displayed!
+```css
+display: none
+```
+**Useful when:**
+* Programmatically hiding or showing content that is in the DOM but not relevant to the current task
+* Loading a modal and its content
+* Loading tabbed content
 
 - - -
 
