@@ -350,6 +350,8 @@ _Note the use of `aria-described` here, programmatically linking the image to th
 ## <a name="hiding-content"></a> Hiding content
 There are several mechanisms that can be used for hiding content. It's important that a technique be implemented that results in the desired outcome and accessibility.
 
+_(MS: I'm not sure this is the right title for this section.  Some developers don't even know why they would want to hide content.  And since this is specifically for accessibility, perhaps we can put it in that context.  Suggestion: "Targeting content for specific audiences". I also think you should put the primary technique, which is Hiding content visually, first in the order. And Hiding content visually and aurally last, if at all since its not explicitly accessibility related.)_
+
 ### Hiding content visually and aurally
 These styles will hide text from all users. The text is removed from the visual flow of the page and is ignored by screen readers. Do not use this CSS if you want the content to be read by a screen reader. But DO use it for content you don't want read by screen readers or perceived visually.
 ```css
@@ -360,6 +362,8 @@ display: none
 * Loading a modal and its content
 * Loading tabbed content
 
+_(MS: Suggest title "Hiding content from everyone".  If you do include it, add accessibility guidance, like "Make sure you move focus to it when it is displayed" )_
+
 ### Hiding content visually
 A fairly modern technique of using CSS to hide or clip content that does not fit into a `1` pixel visible area will essentially hide the content visibly, but still allow it to be read by modern screen readers.
 ```css
@@ -369,7 +373,21 @@ clip: rect(1px, 1px, 1px, 1px);
 **Useful when:**
 * Wanting to include additional/supporting/contextual information for screen readers, but hide it visually
 
+_(MS: Suggest title: "Content just for screen reader users")_
+
 Note: edX provides an `.sr` class that can be applied to any element or content that will automatically perform the above. We recommend using it.
+
+_(MS: A code sample here would be good.  Perhaps the one used on our user menu for dashboard is good:
+```
+<!-- The icon conveys Home or Dashboard visually but is not accessible to a screen reader user -->
+  <i class="icon fa fa-home" aria-hidden="true"></i>
+<!-- The user name by itself does not contain enough context to describe the destination of the link -->
+<!-- Include additional context for the link that is not displayed visually using class "sr" -->
+  <span class="sr">Dashboard for:</span>
+  John Smith
+<!-- A screen reader user hears "Dashboard for: John Smith" while a sighted user sees a home icon and their user name -->
+```
+)_
 
 ### Hiding content aurally
 Sometimes we need to hide content from screen readers only, but have it shown to sighted users. This is primarily the case for icon fonts or other decorative stuff. Rather than using CSS to control this, we use HTML. You'd place the following in your markup:
