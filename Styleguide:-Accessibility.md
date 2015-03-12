@@ -215,12 +215,16 @@ The `section` element defines a section in a document. It should contain a `head
 
 - - -
 
-### <a name="taborder-focus"></a> Taborder and Focus
+### <a name="tab-order-focus"></a> Taborder and Focus
 Tab order is the order in which focus is moved throughout the document when navigating using the `Tab` key. Tab order follows the DOM and moves from the top of the DOM to the bottom. It is important ensure that the default tab order of your page presents elements in a logical order, even when manipulating the DOM with JavaScript.
 
 If tab order must be set, there are two ways to do it:
-1.`taborder="0"` allows an otherwise unfocusable element to be focused in the normal tab flow
-2. `taborder="-1"` allows programmatic focus to be sent to an element through scripting
+
+#####`taborder="0"` 
+allows an otherwise unfocusable element to be focused in the normal tab flow
+
+#####`taborder="-1"` 
+allows programmatic focus to be sent to an element through scripting
 
 #### When opening a modal, send focus to it
 
