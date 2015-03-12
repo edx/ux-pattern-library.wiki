@@ -34,12 +34,16 @@ This document is meant to be referenced alongside the following styleguides:
 
 _(BT: What does the doctype do for us? Should we list any brief reason why this is needed (I'm assuming for easier rendering and support of native elements.))_
 
+_(MS: I agree with Brian here.  We need a little context.  Perhaps we can say something like "HTML5 provides a variety of new semantic elements and attributes, many of which trickle down to the Accessibility API.  That means by using HTML5, we get more accessibility 'for free' and setting the right DOCTYPE is a great place to get started." )_
+
 - - -
 
 ### <a name="landmarks-roles"></a> Landmarks and Roles
 Landmarks and roles provide meaningful, semantic keys to specific sections of the page. This allows 
 users of assistive technology to quickly jump to designated sections. These can also act as 
 supplementary "skip navigation" mechanisms.
+
+_(MS: Not sure we should use the word "keys" here as it can be confused with keys on a keyboard.  How about "provide richer semantics to how a page is structured." also "users of *some* assistive technology..."  consider "quickly *navigate* to..." I'm a little uncomfortable with referencing "skip navigation" since the standard is "skip to main content".  We may want to consider the technical description for this, which is "Bypass Blocks" (WCAG 2.4.1), and link to the actual WCAG document )_
 
 #### Header and Banner
 The `header` element specifies a header for a document or section.  It typically contains a heading (Level 1 to 6) for the document or section, but can also contain a table of contents, navigation, or a search field.
@@ -49,6 +53,8 @@ The `header` element specifies a header for a document or section.  It typically
     ...
 </header>
 ```
+_(MS: I actually do not recommend adding an aria-label to simple header elements, especially if the header includes a child heading element. Screen readers do not provide direct navigation or browsing of header elements, except for the one with role=banner, which is why I *DO* recommend aria-label on that one.  To be honest, there is no accessibility benefit to using the simple header nested inside an article as above, only the banner one below.)_
+
 The ARIA `role="banner"` is used to indicate mostly site-oriented content rather than page-specific content.
 ```html
 <header role="banner" aria-label="Purpose of header">
@@ -60,11 +66,14 @@ The ARIA `role="banner"` is used to indicate mostly site-oriented content rather
 * You can have several `header` elements in one document
 * You may only use a single `role="banner"` and it must be used on a `header` element.
 * Always use an `aria-label` that describes (concisely) the purpose of the `header`. For example: "main" or "page".
+_(MS: We should probably be explicit on that last bullet point that this is only on the header with role=banner)_
 
 - - -
 
 #### Navigation
 The `nav` element represents a section of a page that links to other pages or to parts within the page: a section with navigation links. The ARIA `role="navigation"` is used to indicate a collection of links to navigate the document or related documents.
+
+_(MS: We are not using a role="navigation" in our example, so its confusing to reference it above.  It's fair to point out that the nav element has an implicit aria role of navigation. )_
 
 ```html
 <nav aria-label="Site">
@@ -90,6 +99,8 @@ The `main` element is used to indicate the content that relates directly to the 
 ```
 * There should only be one `main` element
 * Be sure to include `aria-label="Content"` so screen readers announce this as the "main content".
+
+_(MS: add last bullet point to code example?)_
 
 - - -
 
@@ -131,6 +142,8 @@ The ARIA `role="contentinfo"` indicates a region that contains information about
 * Be sure to include a relevant and descriptive `aria-label`
 * You may use `role="contentinfo"` only once and it should be on the page footer
 
+_(MS: Footer follows the same pattern as header above.  Only the footer that is a child of the body element or has a role=contentinfo has any accessibility benefit.  I do not recommend adding an aria-label to *other* footer elements on the page, so we should make that clear in bullet 2.)_
+
 ---
 
 ### <a name="native-html5-elements"></a> Native HTML5 elements
@@ -145,6 +158,8 @@ When adding form fields:
 * Establish a explicit connect between a `label` and an `input` by pointing the `for` to the `id` respectively
 * The `name` attribute isn't required, but it is helpful for normal form submissions that don't leverage JavaScript
 * Using `aria-describedby` and referencing an `id` will aid with help text that isn't contained within the label element. This comes in handy for help text or additional information about the data to be entered.
+
+_(MS: Bullet #3 isn't accessibility related and can be removed IMHO.  I think we should be more explicit about the why in Bullet #4 "...data to be entered since screen reader users are unlikely to be exposed to this important information while in "forms processing mode".)_
 
 ```html
 <input type="text">
@@ -193,6 +208,8 @@ Or this:
     * `reset`: The button resets all the controls to their initial values.
     * `button`: The button has no default behavior. It can have client-side scripts associated with the element's events, which are triggered when the events occur.
 
+_(MS: type=submit is implied on a button element with no explicit role)_
+
 #### Sections and Articles
 The `section` element defines a section in a document. It should contain a `heading`. It should _not_ be used as a stylistic wrapper as it has meaning. 
 ```html
@@ -220,11 +237,15 @@ Tab order is the order in which focus is moved throughout the document when navi
 
 If tab order must be set, there are two ways to do it:
 
+_(MS: consider "If manipulating the default order is necessary to provide a logical tab order (like when displaying a modal dialog box), or when building custom Javascript widgets, there are two ways to do it: )_
+
 #####`taborder="0"` 
 allows an otherwise unfocusable element to be focused in the normal tab flow
 
 #####`taborder="-1"` 
 allows programmatic focus to be sent to an element through scripting
+
+_(MS: It might be fair to note that this is only required when attempting to make things that are not natively focusable, focusable.)_
 
 #### When opening a modal, send focus to it
 
@@ -257,7 +278,7 @@ $('.modal').on('click', '.close', function() {
 });
 ```
 
-Note: When a modal or dialog box is opened, subsequent `Tab` presses should trap focus within the modal. Additionally, by pressing the `ESC` key should perform the same action as pressing the close button.
+Note: When a modal or dialog box is opened, subsequent `Tab` presses should trap focus within the modal. Additionally, pressing the `ESC` key should perform the same action as pressing the close button.
 
 ---
 
@@ -302,6 +323,8 @@ Example:
 For semantics, wrap your images in `figures`. You can have more than one `img` within a `figure`. 
 Using a `figcaption` is optional but if used, should add clarity to the `figure` whether it's a 
 single image or a collection of images.
+
+_(MS: This is a useful technique, but the way it is included here seems to imply that this should always be used.  The vast majority of the time a simple img with alt is all that is required.)_
 
 A single image with a caption:
 ```html
