@@ -114,19 +114,18 @@ Example:
 ```
 
 ### Strings in Sass
-Strings should always be wrapped with single quotes in Sass (single being easier to type than double on qwerty keyboards) *(DJ: Why is double quotes recommended in the HTML section?)* . Besides consistency with other languages, including CSS' cousin JavaScript, there are several reasons for this choice:
+Strings should always be wrapped with double quotes in Sass (single being easier to type than double on qwerty keyboards). Besides consistency with other languages, including CSS' cousin JavaScript, there are several reasons for this choice:
 
 * color names are treated as colors when unquoted, which can lead to serious issues;
 * most syntax highlighters will choke on unquoted strings;
 * it helps general readability (within editors and syntax-sensitive;
-* there is no valid reason not to quote strings. *(DJ: I'm not sure that this bullet point is necessary)* 
 
 ```scss
 // Example: Yep
-$font-stack: 'Open Sans', 'Helvetica', 'Arial', sans-serif;
+$font-stack: "Open Sans", "Helvetica", "Arial", sans-serif;
 
 // Example: Nope
-$font-stack: "Open Sans", "Helvetica", "Arial", sans-serif;
+$font-stack: 'Open Sans', 'Helvetica', 'Arial', sans-serif;
 
 // Example: Nope
 $font-stack: Open Sans, Helvetica, Arial, sans-serif;
@@ -137,7 +136,7 @@ URLs should be quoted as well, for the same reasons as above:
 ```scss
 // Example: Yep
 .foo {
-    background-image: url('/images/logo-edx.jpg');
+    background-image: url("/images/logo-edx.jpg");
 }
 
 // Example: Nope
@@ -174,7 +173,7 @@ $length: 0rem;
 ```
 
 ### Calculations
-Top-level numeric calculations should always be wrapped in parentheses. Not only does this requirement dramatically improve readability, it also prevents some edge cases by forcing Sass to evaluate the contents of the parentheses. *(DJ: I didn't realize that this doesn't happen.  What is that case?)* 
+Top-level numeric calculations should always be wrapped in parentheses. Not only does this requirement dramatically improve readability, it also prevents some edge cases by forcing Sass to evaluate the contents of the parentheses when creating complex values or using variables.
 
 ```scss
 // Example: Yep
@@ -287,8 +286,8 @@ When needing to communicate transparency or alpha within a color, please use the
 ```scss
 // Example: Yep
 .foo {
-    color: hsla(0%, 0%, 0%, 1.0);
-    background: hsl(300, 100%, 100%);
+    color: rgba(0, 0, 0, 0.75);
+    background: rgb(255, 255, 255);
 }
 
 // Example: Nope
@@ -303,7 +302,7 @@ When using a color more than once, store it in a variable with a meaningful name
 
 ```scss
 // Example: Yep
-$action-primary-color: hsla(0%, 0%, 26%, 1.0);
+$action-primary-color: rgb(0, 180, 255);
 
 // Example: Nope
 $sass-pink: blue;
@@ -314,23 +313,23 @@ When using Sass to calculate derivative color values, also include the actual va
 
 ```scss
 
-$action-color: hsla(54%, 80%, 44%, 1.0);
+$action-color: rgb(25, 25, 25);
 
 ...
 
 $action-primary-color: $action-color;
-$action-secondary-color: tint($action-color, 25%);    // hsla(52%, 72%, 50%, 1.0)
-$action-tertiary-color: shade($action-color, 25%);    // hsla(53%, 42%, 30%, 1.0)
+$action-secondary-color: tint($action-color,10%);    // rgb(50, 50, 50)
+$action-tertiary-color: shade($action-color, 10%);   // rgb(0, 0, 0)
 ```
 
 For common or global color values, please either provide a description of the color's hue/value in either A) the Sass variable name where appropriate or B) in an inline comment when the color is defined.
 
 ```scss
 // Example: Yep
-$edx-blue: hsl(54%, 80%, 44%);
+$edx-blue: rgb(0, 162, 227);
 
 // Example: Yep
-$branding-color-secondary: hsl(16%, 50%, 43%); // edX Pink
+$branding-color-secondary: rgb(183, 37, 103); // edX Pink
 ```
 
 ### Alignment
@@ -358,7 +357,7 @@ Example:
 
 ```scss
 .foo {
-    $foo-color: hsla(58%, 73%, 76%, 1.0);
+    $foo-color: rgb(178, 6, 16);
 
     @include margin(0 20rem);
     @include clearfix();
@@ -512,7 +511,7 @@ A table of contents for each Sass file/partial should contain:
 
 * App Name + Sass file/partial name;
 * General summary of the scope of the file;
-* Sections of rules/stlying (with an anchor for easy finding in the file)
+* Sections of rules/styling (with an anchor for easy finding in the file)
 * Summary of sections with brief descriptions
 
 Example Table of Contents:
@@ -916,7 +915,7 @@ The first name of each of the two examples above is tied to a very specific use 
 // Example: Yep
 // Nicely abstracted, very portable, doesn’t risk becoming out of date.
 .highlight-color {
-    color: blue; *(DJ: it might be more consistent with the style guide to use an rgba value instead)* 
+    color: rgb(37, 184, 90);
 }
 
 // Example: Nope
@@ -1229,7 +1228,7 @@ Example:
 ```
 
 ```HTML
-<button class="btn  btn-delete">Delete</button> *(DJ: is "btn" supposed to be "button" instead?)* 
+<button class="button  button-delete">Delete</button>
 ```
 
 We prefer the multiple-class approach over using a Sass ``@extend``: using multiple classes in your markup, as opposed to wrapping the classes up into one using a preprocessor:
