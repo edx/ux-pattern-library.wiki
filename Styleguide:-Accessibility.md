@@ -220,10 +220,10 @@ Tab order is the order in which focus is moved throughout the document when navi
 
 If manipulating the default order is necessary to provide a logical tab order (like when displaying a modal dialog box), or when building custom Javascript widgets, there are two ways to do it:
 
-#####`taborder="0"` 
+#####`tabindex="0"` 
 Allows an otherwise unfocusable element to be focused in the normal tab flow
 
-#####`taborder="-1"` 
+#####`tabindex="-1"` 
 Allows programmatic focus to be sent to an element through scripting, and is only required when attempting to make things that are not natively focusable, focusable.
 
 #### When opening a modal, send focus to it
