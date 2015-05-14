@@ -620,6 +620,56 @@ We adhere to the [7-1 Pattern](http://sass-guidelin.es/#the-7-1-pattern) when or
 |   |   |   ...
 ```
 
+### UX Pattern Library Files + Application Files
+When using the edX UX Pattern Library alongside an application the Pattern Library files should be:
+
+1. compiled before any overrides or extensions (on a grouping/directory level)
+2. centrally managed per instance or application
+
+Here's an example:
+
+```
+[edx-pl]
+├── static
+|   └── vendor                       // vendor packages
+|   └── vendor-extensions            // customizations to vendor packages
+|   └── css
+|   |   └── main.css                 // compiled css
+|   └── sass
+|   |   └── base                     // set up, and reset
+|   |   └── components               // atomic, elemental, and molecular-level UI
+|   |   └── layouts                  // grid, canned layouts, layout-based rules
+|   |   └── utilities                // variables, helpers, shame + developer-based overrides
+|   |   └── views                    // page/view specifics
+[application-name]
+├── static
+|   └── vendor                       // vendor packages
+|   └── vendor-extensions            // customizations to vendor packages
+|   └── css
+|   |   └── main.css                 // compiled css
+|   └── sass
+|   |   └── base                     // set up, and reset
+|   |   └── components               // atomic, elemental, and molecular-level UI
+|   |   └── layouts                  // grid, canned layouts, layout-based rules
+|   |   └── utilities                // variables, helpers, shame + developer-based overrides
+|   |   └── views                    // page/view specifics
+|   |   └── main.scss                // main application compile
+...
+└── themes                           // canned/formal themes for application 
+|   └── [theme-name]                 // individual theme
+|   |   └── static
+|   |   |   └── sass
+|   |   |   |   └── base.scss        // base overrides/additions
+|   |   |   |   └── components.scss  // components overrides/additions
+|   |   |   |   └── layouts.scss     // layouts overrides/additions
+|   |   |   |   └── views.scss       // views overrides/additions
+|   |   |   |   └── overrides.scss   // ultimate overrides/additions
+|   |   |   |   └── utilities.scss   // utilities overrides/additions
+|   |   |   ...
+```
+
+See the [main style compile section]() for an example of how the edX UX Pattern Library is referenced during a Sass compilation.
+
 ### File Naming
 We adhere to the following conventions when naming:
 
@@ -726,6 +776,72 @@ Example ``main.scss`` compile:
 @import 'utilities/developers';
 @import 'utilities/shame';
 @import 'themes/[theme-name]/static/sass/overrides.scss';
+```
+
+#### Compiling Sass using edX UX Pattern Library
+Example Application ``main.scss`` compile (using edX UX Pattern Library): 
+
+```scss
+// ------------------------------
+// edX [application-name]: Main Style Compile
+
+// About: Sass compile for the edX [application-name]. This does not contain styles for other edX products/experiences (e.g. account/onboarding).
+
+// ------------------------------
+// #UTILITIES
+// ------------------------------
+@import '{path to edX UX PL}/edx-pl/sass/utilities/variables';
+@import '{path to edX UX PL}/edx-pl/sass/utilities/functions';
+@import '{path to edX UX PL}/edx-pl/sass/utilities/mixins';
+@import '{path to edX UX PL}/edx-pl/sass/utilities/helpers';
+
+@import 'utilities.scss';
+
+// ------------------------------
+// #VENDOR
+// ------------------------------
+// specific vendor resources for [application-name]
+
+// ------------------------------
+// #BASE
+// ------------------------------
+@import '{path to edX UX PL}/edx-pl/sass/base/normalize';
+@import '{path to edX UX PL}/edx-pl/sass/base/reset';
+@import '{path to edX UX PL}/edx-pl/sass/base/typography';
+
+@import 'base.scss';
+
+// ------------------------------
+// #COMPONENTS
+// ------------------------------
+@import '{path to edX UX PL}/edx-pl/sass/components/colors';
+@import '{path to edX UX PL}/edx-pl/sass/components/buttons';
+@import '{path to edX UX PL}/edx-pl/sass/components/headings';
+@import '{path to edX UX PL}/edx-pl/sass/components/copy';
+...
+@import 'components.scss';
+
+// ------------------------------
+// #LAYOUTS
+// ------------------------------
+@import '{path to edX UX PL}/layouts/grid';
+@import '{path to edX UX PL}/layouts/navigation';
+@import '{path to edX UX PL}/layouts/header';
+@import '{path to edX UX PL}/layouts/footer';
+@import '{path to edX UX PL}/layouts/sidebar';
+@import '{path to edX UX PL}/layouts/forms';
+...
+@import 'layouts';
+
+// ------------------------------
+// #VIEWS
+// ------------------------------
+@import 'views';
+
+// ------------------------------
+// #SHAME
+// ------------------------------
+@import 'overrides';
 ```
 
 - - -
