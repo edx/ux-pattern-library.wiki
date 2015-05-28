@@ -844,6 +844,27 @@ Example Application ``main.scss`` compile (using edX UX Pattern Library):
 @import 'overrides';
 ```
 
+#### Compiling a Theme on Top of an Application's Sass
+Example ``themes/[theme-name]/[application-name]-main.scss`` compile (overriding application-main.css): 
+
+```scss
+// ------------------------------
+// edX [application-name]: Main Style Compile
+
+// About: Sass compile for the edX [application-name]. This does not contain styles for other edX products/experiences (e.g. account/onboarding).
+
+// ------------------------------
+// #THEME
+// ------------------------------
+@import 'config.scss'; // variable and utility configuration
+@import 'overrides.scss'; // specific overrides
+
+// ------------------------------
+// #CORE APPLICATION
+// ------------------------------
+// [path to application-name]/[application-name]-main;
+```
+
 - - -
 
 ## UI Naming Conventions
