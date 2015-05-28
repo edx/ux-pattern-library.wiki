@@ -862,7 +862,7 @@ Example ``themes/[theme-name]/[application-name]-main.scss`` compile (overriding
 // ------------------------------
 // #CORE APPLICATION
 // ------------------------------
-// [path to application-name]/[application-name]-main;
+@import '[path to application-name]/[application-name]-main'; // application's main Sass (with configuration set with !default flags)
 ```
 
 - - -
