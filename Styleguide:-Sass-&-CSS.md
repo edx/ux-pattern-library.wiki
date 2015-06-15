@@ -622,7 +622,8 @@ themes                               // canned/formal themes for application
 |   ...
 ```
 
-***NOTE*
+**NOTE**: Theming overrides and customization are currently being architected to be outside of our core application repos. 
+
 
 ### UX Pattern Library Files + Application Files
 When using the edX UX Pattern Library alongside an application the Pattern Library files should be:
@@ -708,7 +709,8 @@ More advanced Sass/CSS overrides to particular parts of the styling/compilation 
 ### Main Style Compile
 The main file (usually labelled ``main.scss``) should be the only Sass file from the whole code base not to begin with an underscore. This file should not contain anything but ``@import`` and comments.
 
-Example ``main.scss`` compile: 
+Example ``main-ltr.scss`` compile (using edX UX Pattern Library): 
+
 
 ```scss
 // ------------------------------
@@ -716,124 +718,72 @@ Example ``main.scss`` compile:
 
 // About: Sass compile for the edX [application-name]. This does not contain styles for other edX products/experiences (e.g. account/onboarding).
 
+// NOTE: This is the left to right (LTR) configured style compile. It should mirror main-rtl w/ the exception of bi-app references.
+
 // ------------------------------
 // #VENDOR
 // ------------------------------
-@import '../vendor/bourbon/bourbon';
-@import '../vendor/neat/neat';
-@import '../vendor/jquery-ui';
-@import '../vendor/bi-app/bi-app-ltr';    // LTR support
-@import '../vendor-extensions/jquery-ui';
-...
+@import '../../../../static/vendor/bourbon/bourbon';
+@import '../../../../static/vendor/susy/susy';
+@import '../../../../static/vendor/breakpoint/breakpoint';
+@import '../../../../static/vendor/bi-app/bi-app-ltr';   // LTR support
 
 // ------------------------------
 // #UTILITIES
 // ------------------------------
-@import 'utilities/variables';
-@import 'utilities/functions';
-@import 'utilities/mixins';
-@import 'utilities/helpers';
-...
-
-@import 'themes/[theme-name]/utilities.scss';
+@import '{path to edX UX PL}/sass/utilities/variables-ltr';
 
 // ------------------------------
-// #BASE
+// #BUILD
 // ------------------------------
-@import 'base/reset';
-@import 'base/typography';
-...
-@import 'themes/[theme-name]/static/sass/base.scss';
-
-// ------------------------------
-// #COMPONENTS
-// ------------------------------
-@import 'components/buttons';
-@import 'components/carousel';
-@import 'components/cover';
-@import 'components/dropdown';
-...
-@import 'themes/[theme-name]/static/sass/components.scss';
-
-// ------------------------------
-// #LAYOUTS
-// ------------------------------
-@import 'layouts/grid';
-@import 'layouts/navigation';
-@import 'layouts/header';
-@import 'layouts/footer';
-@import 'layouts/sidebar';
-@import 'layouts/forms';
-...
-@import 'themes/[theme-name]/static/sass/layouts.scss';
-
-// ------------------------------
-// #VIEWS
-// ------------------------------
-@import 'views/admin';
-@import 'views/home';
-@import 'views/login';
-@import 'views/register';
-...
-@import 'themes/[theme-name]/static/sass/views.scss';
-
-// ------------------------------
-// #SHAME
-// ------------------------------
-@import 'utilities/developers';
-@import 'utilities/shame';
-@import 'themes/[theme-name]/static/sass/overrides.scss';
+@import 'build';                                         // shared compile/build order for both LTR and RTL UI
 ```
 
-#### Compiling Sass using edX UX Pattern Library
-Example Application ``main.scss`` compile (using edX UX Pattern Library): 
-
+#### Example _build.scss Partial
 ```scss
 // ------------------------------
-// edX [application-name]: Main Style Compile
+// edX [application-name]: Shared Build Compile
 
-// About: Sass compile for the edX [application-name]. This does not contain styles for other edX products/experiences (e.g. account/onboarding).
+// About: About: Sass compile for [application-name] elements that are shared between LTR and RTL UI. Configuration and vendor specific imports happen before this shared set of imports are compiled in the main-*.scss files.
 
 // ------------------------------
 // #UTILITIES
 // ------------------------------
-@import '{path to edX UX PL}/edx-pl/sass/utilities/variables';
-@import '{path to edX UX PL}/edx-pl/sass/utilities/functions';
-@import '{path to edX UX PL}/edx-pl/sass/utilities/mixins';
-@import '{path to edX UX PL}/edx-pl/sass/utilities/helpers';
+@import '{path to edX UX PL}/sass/utilities/functions';
+@import '{path to edX UX PL}/sass/utilities/variables';
+@import '{path to edX UX PL}/sass/utilities/mixins';
+@import '{path to edX UX PL}/sass/utilities/helpers';
 
-@import 'utilities.scss';
-
-// ------------------------------
-// #VENDOR
-// ------------------------------
-// specific vendor resources for [application-name]
+@import 'utilities';
 
 // ------------------------------
 // #BASE
 // ------------------------------
-@import '{path to edX UX PL}/edx-pl/sass/base/normalize';
-@import '{path to edX UX PL}/edx-pl/sass/base/reset';
-@import '{path to edX UX PL}/edx-pl/sass/base/typography';
+@import '{path to edX UX PL}/sass/base/normalize';
+@import '{path to edX UX PL}/sass/base/reset';
+@import '{path to edX UX PL}/sass/base/typography';
 
-@import 'base.scss';
+@import 'base';
 
 // ------------------------------
 // #COMPONENTS
 // ------------------------------
-@import '{path to edX UX PL}/edx-pl/sass/components/colors';
-@import '{path to edX UX PL}/edx-pl/sass/components/buttons';
-@import '{path to edX UX PL}/edx-pl/sass/components/headings';
-@import '{path to edX UX PL}/edx-pl/sass/components/copy';
+@import '{path to edX UX PL}/sass/components/colors';
+@import '{path to edX UX PL}/sass/components/buttons';
+@import '{path to edX UX PL}/sass/components/headings';
+@import '{path to edX UX PL}/sass/components/copy';
+@import '{path to edX UX PL}/components/carousel';
+@import '{path to edX UX PL}/components/cover';
+@import '{path to edX UX PL}/components/dropdown';
 ...
-@import 'components.scss';
+@import 'components';
 
 // ------------------------------
 // #LAYOUTS
 // ------------------------------
-@import '{path to edX UX PL}/layouts/grid';
-@import '{path to edX UX PL}/layouts/navigation';
-@import '{path to edX UX PL}/layouts/header';
+@import '{path to edX UX PL}/pattern-library/layouts/grid';
+@import '{path to edX UX PL}/pattern-library/layouts/navigation';
+@import '{path to edX UX PL}/pattern-library/layouts/header';
 @import '{path to edX UX PL}/layouts/footer';
 @import '{path to edX UX PL}/layouts/sidebar';
 @import '{path to edX UX PL}/layouts/forms';
@@ -843,16 +793,28 @@ Example Application ``main.scss`` compile (using edX UX Pattern Library):
 // ------------------------------
 // #VIEWS
 // ------------------------------
+@import '{path to edX UX PL}/views/admin';
+@import '{path to edX UX PL}/views/home';
+@import '{path to edX UX PL}/views/login';
+@import '{path to edX UX PL}/views/register';
+...
 @import 'views';
+
+// ------------------------------
+// #CONTEXTS
+// ------------------------------
+@import 'print';
 
 // ------------------------------
 // #SHAME
 // ------------------------------
+@import 'utilities/developers';
+@import 'utilities/shame';
 @import 'overrides';
 ```
 
 #### Compiling a Theme on Top of an Application's Sass
-Example ``themes/[theme-name]/[application-name]-main.scss`` compile (overriding application-main.css): 
+Example ``themes/[theme-name]/[application-name]-main-ltr.scss`` compile (overriding application-main.css): 
 
 ```scss
 // ------------------------------
@@ -863,13 +825,17 @@ Example ``themes/[theme-name]/[application-name]-main.scss`` compile (overriding
 // ------------------------------
 // #THEME
 // ------------------------------
-@import 'config.scss'; // variable and utility configuration
-@import 'overrides.scss'; // specific overrides
+@import 'utilities'; // variable and utility configuration
+@import 'base';
+@import 'components';
+@import 'layouts';
+@import 'views';
+@import 'overrides'; // specific overrides
 
 // ------------------------------
 // #CORE APPLICATION
 // ------------------------------
-@import '[path to application-name]/[application-name]-main'; // application's main Sass (with configuration set with !default flags)
+@import '[path to application-name]/[application-name]-main-ltr'; // application's main Sass (with configuration set with !default flags)
 ```
 
 - - -
