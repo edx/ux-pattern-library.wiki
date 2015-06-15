@@ -56,9 +56,9 @@ Per application, we adhere to the following Front-End directory structure, with 
 |   └── ...                          // HTML-based templates
 ...
 |
-[themes
+themes
 ...
-|   └── [theme-name]                 // individual theme
+├── [theme-name]                 // individual theme
 |   |   └── static                   // individual theme overrides to static files
 |   |   |   └── css
 |   |   |   └── images
