@@ -247,12 +247,13 @@ Almost all HTML elements carry an inherent meaning and should be used appropriat
 * Be sparing when using extra tags for visual effects (icons, wrappers, etc). * Ideally, every semantic tag on your page should have a specific, non-visual meaning.
 * Prefer to use JS to add any non-semantic tags needed for a JS feature.
 
-#### Form fields, groups, and field sets
+### Form fields, groups, and field sets
 Our form markup should follow the following standards and vocabulary:
 
 * group sections of forms (i.e., personal information, optional information, other) via `div` or `fieldset` with the `.form-group` class
 * wrap groups of radio buttons and checkboxes in a `fieldset` with the `.field-group` class
 * for `legend`'s, use `.form-group-hd` or `.field-group-hd` respectively depending on the above scenario
+* we use one form field to one form field wrapper (`.field`)
 * we recommend wrapping radio buttons or checkboxes in its respective `label` element, but it is not required; you may display them unwrapped and side-by-side
 
 #### Form field helper text
@@ -263,6 +264,8 @@ We provide a nice way to provide additional context for form fields via helper t
 <input type="text" class="form-input input-text" name="first-name" id="first-name" aria-describedby="helper-first-name">
 <div class="helper-text" id="helper-first-name">How we're refer to you within the application</div>
 ```
+
+Note how the `id` of the helper text is referenced by the `aria-describedby` of the text field.
 
 #### Using enhanced form fields
 While our default form fields have been styled to look sleek, modern, and friendly, we do provide a few enhancements for a handful of types. The input types we've created optional enhanced styles for, are:
