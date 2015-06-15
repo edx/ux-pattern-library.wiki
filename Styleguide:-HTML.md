@@ -260,8 +260,31 @@ We provide a nice way to provide additional context for form fields via helper t
 
 ```
 <label for="first-name" class="form-label">First name</label>
-<input type="text" class="form-input input-text" name="first-name" id="first-name" __aria-describedby="helper-first-name"__>
-<div class="helper-text" __id="helper-first-name"__>How we're refer to you within the application</div>
+<input type="text" class="form-input input-text" name="first-name" id="first-name" aria-describedby="helper-first-name">
+<div class="helper-text" id="helper-first-name">How we're refer to you within the application</div>
+```
+
+#### Using enhanced form fields
+While our default form fields have been styled to look sleek, modern, and friendly, we do provide a few enhancements for a handful of types. The input types we've created optional enhanced styles for, are:
+* radio buttons
+* checkboxes
+* select menus
+
+To take advantage of the enhanced input type, simple provide an additional class to each input. For example, to use an enhanced radio button, one may:
+```
+<input type="radio" class="replace-radio">
+```
+
+Similarly for a checkbox, one may:
+```
+<input type="checkbox" class="replace-checkbox">
+```
+
+And for a select menu, one may:
+```
+<select class="replace-select">
+ ...
+</select>
 ```
 
 ### Class and ID Attributes
