@@ -277,7 +277,7 @@ To take advantage of the enhanced input type, simple provide an additional class
 
 | Form field    | Replace class       |
 |---------------|---------------------|
-| Select menus  | `.replace-select    |
+| Select menus  | `.replace-select`   |
 | Checkboxes    | `.replace-checkbox` |
 | Radio buttons | `.replace-radio`    |
 
