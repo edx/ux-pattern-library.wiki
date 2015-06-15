@@ -247,6 +247,23 @@ Almost all HTML elements carry an inherent meaning and should be used appropriat
 * Be sparing when using extra tags for visual effects (icons, wrappers, etc). * Ideally, every semantic tag on your page should have a specific, non-visual meaning.
 * Prefer to use JS to add any non-semantic tags needed for a JS feature.
 
+#### Form fields, groups, and field sets
+Our form markup should follow the following standards and vocabulary:
+
+* group sections of forms (i.e., personal information, optional information, other) via `div` or `fieldset` with the `.form-group` class
+* wrap groups of radio buttons and checkboxes in a `fieldset` with the `.field-group` class
+* for `legend`'s, use `.form-group-hd` or `.field-group-hd` respectively depending on the above scenario
+* we recommend wrapping radio buttons or checkboxes in its respective `label` element, but it is not required; you may display them unwrapped and side-by-side
+
+#### Form field helper text
+We provide a nice way to provide additional context for form fields via helper text. When using helper text, make sure and  include the proper ARIA markup to connect the helper text to the input field. An example of this might be:
+
+```
+<label for="first-name" class="form-label">First name</label>
+<input type="text" class="form-input input-text" name="first-name" id="first-name" __aria-describedby="helper-first-name"__>
+<div class="helper-text" __id="helper-first-name"__>How we're refer to you within the application</div>
+```
+
 ### Class and ID Attributes
 IDs and Classes should be specific and meaningful. IDs should be avoided where possible, due to their difficulty to override or reuse.
 
