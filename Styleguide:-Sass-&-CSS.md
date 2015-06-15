@@ -504,7 +504,7 @@ Example comment block from a mixin partial:
 #### Table of Contents
 A table of contents of major sections of a Sass file should be included and updated. The only exceptions to this rule are:
 
-* Sass Compilation files (e.g. main.scss, app.scss)
+* Sass Compilation files (e.g. main-ltr/rtl.scss)
 * Vendor Sass/CSS files (which should retain their original syntax for maintenance/updating purposes)
 
 A table of contents for each Sass file/partial should contain:
@@ -580,7 +580,7 @@ Begin every new major section of a CSS project with a title:
 #### Global Sass Elements Documentation
 Every variable, function, mixin and placeholder that is intended to be reused all over the codebase should be documented as part of the global API using [SassDoc](http://sassdoc.com/).
 
-Exmaple: 
+Example: 
 ```scss
 /// Vertical rhythm baseline used all over the code base.
 /// @type Length
@@ -606,19 +606,23 @@ We adhere to the [7-1 Pattern](http://sass-guidelin.es/#the-7-1-pattern) when or
 |   |   └── utilities                // variables, helpers, shame + developer-based overrides
 |   |   └── views                    // page/view specifics
 |   |   └── main.scss                // main application compile
+
 ...
-└── themes                           // canned/formal themes for application 
-|   └── [theme-name]                 // individual theme
-|   |   └── static
-|   |   |   └── sass
-|   |   |   |   └── base.scss        // base overrides/additions
-|   |   |   |   └── components.scss  // components overrides/additions
-|   |   |   |   └── layouts.scss     // layouts overrides/additions
-|   |   |   |   └── views.scss       // views overrides/additions
-|   |   |   |   └── overrides.scss   // ultimate overrides/additions
-|   |   |   |   └── utilities.scss   // utilities overrides/additions
-|   |   |   ...
+themes                               // canned/formal themes for application 
+└── [theme-name]                     // individual theme
+|   └── static
+|   |   └── sass
+|   |   |   └── base.scss            // base overrides/additions
+|   |   |   └── components.scss      // components overrides/additions
+|   |   |   └── layouts.scss         // layouts overrides/additions
+|   |   |   └── views.scss           // views overrides/additions
+|   |   |   └── overrides.scss       // ultimate overrides/additions
+|   |   |   └── utilities.scss       // utilities overrides/additions
+|   |   ...
+|   ...
 ```
+
+***NOTE*
 
 ### UX Pattern Library Files + Application Files
 When using the edX UX Pattern Library alongside an application the Pattern Library files should be:
@@ -629,24 +633,24 @@ When using the edX UX Pattern Library alongside an application the Pattern Libra
 Here's an example:
 
 ```
-[edx-pl]
+[pattern-library]
 ├── static
 |   └── vendor                       // vendor packages
 |   └── vendor-extensions            // customizations to vendor packages
-|   └── css
-|   |   └── main.css                 // compiled css
 |   └── sass
 |   |   └── base                     // set up, and reset
 |   |   └── components               // atomic, elemental, and molecular-level UI
 |   |   └── layouts                  // grid, canned layouts, layout-based rules
 |   |   └── utilities                // variables, helpers, shame + developer-based overrides
 |   |   └── views                    // page/view specifics
+...
 [application-name]
 ├── static
 |   └── vendor                       // vendor packages
 |   └── vendor-extensions            // customizations to vendor packages
 |   └── css
-|   |   └── main.css                 // compiled css
+|   |   └── main-ltr.css             // compiled LTR css
+|   |   └── main-rtl.css             // compiled RTL css
 |   └── sass
 |   |   └── base                     // set up, and reset
 |   |   └── components               // atomic, elemental, and molecular-level UI
@@ -655,20 +659,23 @@ Here's an example:
 |   |   └── views                    // page/view specifics
 |   |   └── main.scss                // main application compile
 ...
-└── themes                           // canned/formal themes for application 
-|   └── [theme-name]                 // individual theme
-|   |   └── static
-|   |   |   └── sass
-|   |   |   |   └── base.scss        // base overrides/additions
-|   |   |   |   └── components.scss  // components overrides/additions
-|   |   |   |   └── layouts.scss     // layouts overrides/additions
-|   |   |   |   └── views.scss       // views overrides/additions
-|   |   |   |   └── overrides.scss   // ultimate overrides/additions
-|   |   |   |   └── utilities.scss   // utilities overrides/additions
-|   |   |   ...
+themes                               // canned/formal themes for application 
+└── [theme-name]                     // individual theme
+|   └── static
+|   |   └── css
+|   |   |   └── main-ltr.css         // compiled LTR css
+|   |   |   └── main-rtl.css         // compiled RTL css
+|   |   └── sass
+|   |   |   └── base.scss            // base overrides/additions
+|   |   |   └── components.scss      // components overrides/additions
+|   |   |   └── layouts.scss         // layouts overrides/additions
+|   |   |   └── views.scss           // views overrides/additions
+|   |   |   └── overrides.scss       // ultimate overrides/additions
+|   |   |   └── utilities.scss       // utilities overrides/additions
+|   |   ...
 ```
 
-See the [main style compile section]() for an example of how the edX UX Pattern Library is referenced during a Sass compilation.
+See the [main style compile section](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Sass-&-CSS#main-style-compile) for an example of how the edX UX Pattern Library is referenced during a Sass compilation.
 
 ### File Naming
 We adhere to the following conventions when naming:
