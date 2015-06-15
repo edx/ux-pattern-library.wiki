@@ -723,10 +723,10 @@ Example ``main-ltr.scss`` compile (using edX UX Pattern Library):
 // ------------------------------
 // #VENDOR
 // ------------------------------
-@import '../../../../static/vendor/bourbon/bourbon';
-@import '../../../../static/vendor/susy/susy';
-@import '../../../../static/vendor/breakpoint/breakpoint';
-@import '../../../../static/vendor/bi-app/bi-app-ltr';   // LTR support
+@import '{path to static vendor packages}/bourbon/bourbon';
+@import '{path to static vendor packages}/susy/susy';
+@import '{path to static vendor packages}/breakpoint/breakpoint';
+@import '{path to static vendor packages}/bi-app/bi-app-ltr';   // LTR support
 
 // ------------------------------
 // #UTILITIES
