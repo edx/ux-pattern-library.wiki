@@ -25,6 +25,8 @@ Per application, we adhere to the following Front-End directory structure, with 
 
 **Note**: Currently in our edX-related Projects and Applications compiled CSS files are often not checked into git repositories and are generated at run/build time of the application.
 
+**Note**: Theming overrides and customization are currently being architected to be outside of our core application repos. While their structure needs to mimmic that of the applications they relate to, they can be managed separately and referenced from configuration.
+
 ```
 [application-name]
 ...
@@ -52,7 +54,10 @@ Per application, we adhere to the following Front-End directory structure, with 
 |   |   └── main.scss                // main application compile
 └── templates
 |   └── ...                          // HTML-based templates
-└── themes
+...
+|
+[themes
+...
 |   └── [theme-name]                 // individual theme
 |   |   └── static                   // individual theme overrides to static files
 |   |   |   └── css
@@ -86,7 +91,8 @@ When possible, **we do not**:
 We use the following Front End Development centric utilities and vendors to help render our UI:
 
 * [Bourbon](http://bourbon.io/) ([docs](http://bourbon.io/docs/)) - A set of utilities for writing SCSS
-* [Neat](http://neat.bourbon.io/) ([docs](http://thoughtbot.github.io/neat-docs/latest/)) - A responsive-friendly grid framework based upon Bourbon.
+* [Susy](susy.oddbird.net) ([docs](http://susydocs.oddbird.net/en/latest/)) - A responsive-friendly grid-math framework.
+* [Breakpoint](http://breakpoint-sass.com/) ([docs](https://github.com/at-import/breakpoint)) - A breakpoint/media query management tool.
 * [normalize](http://necolas.github.io/normalize.css/) - A common and basic CSS reset that makes cross-browser/agent rendering more consistent.
 * [JQuery](http://jquery.com/) - Basic utility for DOM manipulation and UI behavior
 
