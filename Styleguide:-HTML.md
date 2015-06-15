@@ -275,7 +275,7 @@ Well the obvious place to start would be at the beginning of your page. We we ca
 
 An important point to note is that you are not restricted to using one <header> element per site. You can use multiple headers, each of which will then become the ``<header>`` for that section of the document. 
 
-While you can have mulptiple, the ``header`` element should only be used for 1) **page/view structure** or 2) **pieces of content within the DOM that can stand out on their own without the page's semantics, such as articles, posts, notes, etc.**
+While you can have multiple, the ``header`` element should only be used for 1) **page/view structure** or 2) **pieces of content within the DOM that can stand out on their own without the page's semantics, such as articles, posts, notes, etc.**
 
 You could therefore have the following:
 
