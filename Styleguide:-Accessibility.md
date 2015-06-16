@@ -136,7 +136,7 @@ The ARIA `role="contentinfo"` indicates a region that contains information about
 ### <a name="native-html5-elements"></a> Native HTML5 elements
 It's important to understand the native roles of elements and use them accordingly.
 
-#### Form fields
+#### <a name="form-fields-inputs"></a>  Form fields
 Some of the more common input types that are useful to know are `text`, `email`, `tel`, and `date`.
 While these new types offer improved functionality for desktops, they really shine on mobile.
 
