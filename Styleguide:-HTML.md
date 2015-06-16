@@ -281,6 +281,8 @@ To take advantage of the enhanced input type, simple provide an additional class
 | Checkboxes    | `.replace-checkbox` |
 | Radio buttons | `.replace-radio`    |
 
+__Please note:__ _In order to use enhanced input types, the form label must wrap the form input._
+
 ### Class and ID Attributes
 IDs and Classes should be specific and meaningful. IDs should be avoided where possible, due to their difficulty to override or reuse.
 
