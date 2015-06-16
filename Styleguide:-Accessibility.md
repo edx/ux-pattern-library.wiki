@@ -10,7 +10,7 @@ This document is meant to be referenced alongside the following styleguides:
 ## Recipes and Snippets
 * [HTML5 Doctype](#html5-doctype)
 * [Landmarks and Roles](#landmarks-roles)
-* [Native HTML5 Elements](#native-html5-elements)
+* [Form fields and inputs](#form-fields-inputs)
 * [Tab Order and Focus](#tab-order-focus)
 * [Using Icon Fonts](#using-icon-fonts)
 * [Form field helper text](#form-field-helper-text)
@@ -143,8 +143,12 @@ While these new types offer improved functionality for desktops, they really shi
 When adding form fields:
 * Always use a `label` that identifies the field (i.e., `<label for="name">Name:</label><input id="name" />`)
 * Establish a explicit connect between a `label` and an `input` by pointing the `for` to the `id` respectively
-* The `name` attribute isn't required, but it is helpful for normal form submissions that don't leverage JavaScript
+  * Even better, wrap the `label` around the `input` for better semantics. _Note, if you do this, you don't necessarily need to use the `id` or a `for` as it becomes implied._
+* The `name` attribute isn't required, but it is helpful for normal form submissions that don't leverage JavaScript. We recommend using it for progressive enhancement.
 * Using `aria-describedby` and referencing an `id` will aid with help text that isn't contained within the label element. This comes in handy for help text or additional information about the data to be entered since screen reader users are unlikely to be exposed to this important information while in "forms processing mode".
+  * An excellent example of this usage would be using `aria-describedby` to reference nearby help text with an `id` that matches the `aria-describedby`.
+
+##### HTML5 Form Fields
 
 ```html
 <input type="text">
