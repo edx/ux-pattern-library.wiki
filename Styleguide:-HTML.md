@@ -83,9 +83,11 @@ HTML attributes should come in this particular order for easier reading of code.
 * ``class``;
 * ``id, name``;
 * ``data-*``;
-* ``src``, ``for``, ``type``, ``ref``, ``value``;
+* ``src``, ``for``, ``type``, ``ref``;
+* ``placeholder``, ``value``;
 * ``title``, ``alt``;
-* ``aria-*``, ``role`.`
+* ``aria-*``, ``role``
+* ``checked``, ``required``
 
 ### Boolean Attributes
 A boolean attribute is one that needs no declared value. XHTML required you to declare a value, but HTML5 has no such requirement. For further reading, consult the WhatWG section on boolean attributes:
