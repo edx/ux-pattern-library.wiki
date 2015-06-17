@@ -1,13 +1,28 @@
 # Forms and form elements
+Forms allow users to interact with the interface, set preferences, and enter any necessary personal information. They also form the base of individual exercises within each class. The examples below demonstrate how to use each type of form control and provides any applicable display options. Note the markup in each case to get a sense of semantics and structure.
 
-### Form control replacements
+## Form controls included in our pattern library
+We've covered all of the basics here, plus a few additional HTML5 controls. They are:
+* `input`
+  * `text`
+  * `email`
+  * `tel`
+  * `checkbox`
+  * `radio`
+  * `range`
+* `select`
+* `textarea`
+* `progress`
 
-For certain `inputs` and `selects` we're offering options to use either the default browser-rendered control or a replaced control, either rendered by JS or CSS or both. The idea for the radio buttons and checkboxes came from [Heydon Pickering and an article on Sitepoint](http://www.sitepoint.com/replacing-radio-buttons-without-replacing-radio-buttons/). The form controls with options are:
+In a few cases, we've provided alternate visual presentations for some fields, which give the control an enhanced or alternate presentation.
+
+## Form control replacements
+For certain `inputs` and `selects` we're offering options to use either the default browser-rendered control or a replaced control, either rendered by JS or CSS or both. The idea for the radio buttons and checkboxes came from [Heydon Pickering and an article on Sitepoint](http://www.sitepoint.com/replacing-radio-buttons-without-replacing-radio-buttons/). The form controls with enhanced options are:
 * `radio` buttons
 * `checkbox` buttons
 * `select` menus
 
-#### Radio buttons and checkboxes
+### Radio buttons and checkboxes
 To enable the enhanced version of a radio button or a checkbox, do the following:
 
  `<input type="radio" class="replace-radio">`
@@ -15,19 +30,14 @@ To enable the enhanced version of a radio button or a checkbox, do the following
 
 Replacing radio buttons and checkboxes uses an _accessible_ CSS-only approach that hides the default control, replacing it with a CSS rendered one. Interactions with the control still happen on the default control which maintains full accessibility and browser methods.
 
-#### Select boxes
+### Select boxes
 To enable the enhanced version of a select menu, do the following:
 
 `<select class="replace-select">`
 
 Replacing select menus uses an _accessible_ JavaScript and CSS approach. JavaScript hides the default control, replacing it with a styled wrapper using the selected value. Interaction still happens with the default control which maintains complete accessibility and compliance.
 
-### Nested styles
-
-In many cases we're using nested styles. The aim here is to slightly reduce modularity but promote a semantic structure.
-
 ### Form control heights and widths
-
 To provide a nice set of options both for us internally and the Open edX community, I've created various sizes for form controls.
 
 #### Height
@@ -43,14 +53,11 @@ Width can be set for any form control. To use a width, choose one of the followi
 * `wide`
 * `block` which fills the entire width of the parent container
 
-### Range slider and Progress bars
-
-The visual UI included a slider, but it was a hybrid of a progress bar and a range slider. Since nothing like that is available natively I created two different elements: `input type="range"` and `progress` and created styles for these as I found fit.
-
-#### Slider/Range
-
+###Slider/Range
 The slider control allows "notched" or fixed selections along a track. There is no "before/after" or "complete/incomplete" which was the discrepancy in the UI. I've included styles for this that makes the handle increase in size when it's hovered over, making the click target/control more usable.
 
-#### Progress
-
+### Progress
 Unlike slider controls, progress bars _do_ have a "before/after" or a "complete/incomplete" state. This matches the UI a little closer, but progress bars don't have drag handles.
+
+### Nested styles
+In many cases we're using nested styles. The aim here is to slightly reduce modularity but promote a semantic structure.
