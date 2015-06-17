@@ -385,6 +385,12 @@ An important point to note is that you are not restricted to use one ``<footer>`
 #### Main
 The ``<main>`` element is an exact analogue of ARIA's ``role="main"``, and is designed to show screenreaders and assistive technologies exactly where main content begins, so it can be a target for a "skip links" keyboard command, for example. It could also be used for content syndication (Instapaper-ish things); mobile browsers could zoom in on main when encountering non-responsive websites. It should therefore be used once per page. If you use something like ``<div id="main">`` (or similar, such as ``<div id="content">``), simply replace that with ``<main role="main">``.
 
+#### Other HTML5 Elements
+The above elements are more structural, but HTML5 offers several other enhancements, including form fields which help improve usability by increased semantics. For example:
+
+* `<input type="tel">` uses a text box, but renders a phone keypad on a mobile device for faster entry
+* `<input type="email">` is similar except it includes the necessary email completion keys (`@` and `.com`)
+
 - - -
 
 ## HTML Recipes
