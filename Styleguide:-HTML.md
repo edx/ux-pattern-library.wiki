@@ -81,6 +81,7 @@ Example RTL set-up:
 HTML attributes should come in this particular order for easier reading of code.
 
 * ``class``;
+* ``type``;
 * ``id, name``;
 * ``data-*``;
 * ``src``, ``for``, ``type``, ``ref``;
