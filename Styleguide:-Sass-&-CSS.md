@@ -775,6 +775,7 @@ Example ``main-ltr.scss`` compile (using edX UX Pattern Library):
 @import '{path to edX UX PL}/components/carousel';
 @import '{path to edX UX PL}/components/cover';
 @import '{path to edX UX PL}/components/dropdown';
+@import '{path to edX UX PL}/components/forms';
 ...
 @import 'components';
 
@@ -786,7 +787,6 @@ Example ``main-ltr.scss`` compile (using edX UX Pattern Library):
 @import '{path to edX UX PL}/pattern-library/layouts/header';
 @import '{path to edX UX PL}/layouts/footer';
 @import '{path to edX UX PL}/layouts/sidebar';
-@import '{path to edX UX PL}/layouts/forms';
 ...
 @import 'layouts';
 
