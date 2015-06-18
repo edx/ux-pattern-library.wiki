@@ -59,5 +59,29 @@ The slider control allows "notched" or fixed selections along a track. There is 
 ### Progress
 Unlike slider controls, progress bars _do_ have a "before/after" or a "complete/incomplete" state. This matches the UI a little closer, but progress bars don't have drag handles.
 
-### Nested styles
-In many cases we're using nested styles. The aim here is to slightly reduce modularity but promote a semantic structure.
+### Suggested structure
+In many cases we're using nested styles. The aim here is to slightly reduce modularity but promote a semantic structure. The following is an example of our suggested structure.
+
+```
+<form class="form">
+    <fieldset class="form-group">
+        <legend class="form-group-hd">Profile information</legend>
+        <div class="field">
+            <label class="field-label" for="full-name">Full name</label>
+            <input class="field-input input-text" type="text" id="full-name" name="full-name">
+        </div>
+        <div class="field">
+            <label class="field-label" for="email-address">Email address</label>
+            <input class="field-input input-text" type="email" id="email-address" name="email-address">
+        </div>
+        <div class="field">
+            <label class="field-label" for="username">Username</label>
+            <input class="field-input input-text" type="text" id="username" name="username">
+        </div>
+        <div class="form-controls">
+            <button class="btn btn-primary btn-base" type="submit">Save information</button>
+            <button class="btn btn-secondary btn-base" type="button">Cancel</button>
+        </div>
+    </fieldset>
+</form>
+```
