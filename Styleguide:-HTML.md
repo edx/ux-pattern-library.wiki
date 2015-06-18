@@ -241,10 +241,10 @@ Almost all HTML elements carry an inherent meaning and should be used appropriat
 * Paragraphs of text should always be placed in a ``<p>`` tag. Never use multiple ``<br>`` tags.
 * Items in list form should always be in ``<ul>``, ``<ol>``, or ``<dl>``. Never use a set of ``<div>`` or ``<p>``.
 * Every form input that has text attached should utilize a ``<label>`` tag. Especially radio or checkbox elements.
-* Even though doquotes around attributes is optional, always put double quotes around attributes for readability.
-* Don't set tabindex manually—rely on the browser to set the order.
-* Do not use the size attribute on your inputs The size attribute is relative to the font-size of the text inside the input. Instead use css width.
-* Do not use the size attribute on your images. Instead use css width/height.
+* Always put double quotes around attributes for readability, even though they're optional.
+* Don't set tabindex manually—rely on the browser to set the order. The only caveat to this is if you need to set the tabindex for functionality, in which case at tabindex of `-1` would be used.
+* Do not use the size attribute on your inputs The size attribute is relative to the font-size of the text inside the input. Style the width in your CSS instead.
+* Do not use the size attribute on your images. Instead use CSS.
 * Don’t use tables for layout, only for tabular data.
 * Make use of ``<thead>``, ``<tbody>``, and ``<th>`` tags (and the ``scope`` attribute) when appropriate with tabular data.
 * Be sparing when using extra tags for visual effects (icons, wrappers, etc). * Ideally, every semantic tag on your page should have a specific, non-visual meaning.
@@ -253,19 +253,20 @@ Almost all HTML elements carry an inherent meaning and should be used appropriat
 ### Form fields, groups, and field sets
 Our form markup should follow the following standards and vocabulary:
 
+* a ``form`` element should wrap all form fields and should have the `.form` class
 * group sections of forms (i.e., personal information, optional information, other) via `div` or `fieldset` with the `.form-group` class
 * wrap groups of radio buttons and checkboxes in a `fieldset` with the `.field-group` class
 * for `legend`'s, use `.form-group-hd` or `.field-group-hd` respectively depending on the above scenario
 * we use one form field to one form field wrapper (`.field`)
-* we recommend wrapping radio buttons or checkboxes in its respective `label` element, but it is not required; you may display them unwrapped and side-by-side
+* we recommend wrapping radio buttons or checkboxes in its respective `label` element, but it is not required; you may display them unwrapped and side-by-side so long as the label's `for` attribute points to the inputs `id` attribute
 
 #### Form field helper text
 We provide a nice way to provide additional context for form fields via helper text. When using helper text, make sure and  include the proper ARIA markup to connect the helper text to the input field. An example of this might be:
 
 ```
-<label for="first-name" class="form-label">First name</label>
-<input type="text" class="form-input input-text" name="first-name" id="first-name" aria-describedby="helper-first-name">
-<div class="helper-text" id="helper-first-name">How we're refer to you within the application</div>
+<label for="first-name" class="field-label">First name</label>
+<input type="text" class="field-input input-text" id="first-name" name="first-name" aria-describedby="helper-first-name">
+<div class="field-hint" id="helper-first-name">How we're refer to you within the application</div>
 ```
 
 Note how the `id` of the helper text is referenced by the `aria-describedby` of the text field.
