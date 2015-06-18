@@ -30,7 +30,7 @@ To enable the enhanced version of a radio button or a checkbox, do the following
 
 Replacing radio buttons and checkboxes uses an _accessible_ CSS-only approach that hides the default control, replacing it with a CSS rendered one. Interactions with the control still happen on the default control which maintains full accessibility and browser methods.
 
-### Select boxes
+### Select menus
 To enable the enhanced version of a select menu, do the following:
 
 `<select class="replace-select">`
