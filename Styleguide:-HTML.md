@@ -5,6 +5,7 @@ Welcome to the edX HTML Styleguide. Before continuing, you should have a general
 This document is meant to be referenced alongside the following more detailed styleguides:
 
 * [General Front End Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-General)
+  * [Forms and form elements](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Forms-and-form-elements)
 * [Sass & CSS Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Sass-&-CSS)
 * [Accessibility Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Accessibility)
 
