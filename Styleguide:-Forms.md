@@ -1,5 +1,7 @@
-# Forms and form elements
-Forms allow users to interact with the interface, set preferences, and enter any necessary personal information. They also form the base of individual exercises within each class. The examples below demonstrate how to use each type of form control and provides any applicable display options. Note the markup in each case to get a sense of semantics and structure.
+# Forms (and elements/inputs)
+Forms allow users to interact with the interface, set preferences, and enter any necessary personal information. They also form the base of individual exercises within each class. The examples below demonstrate how to use each type of form control and provides any applicable display options. 
+
+**Note the markup in each case to get a sense of semantics and structure.**
 
 ## Form controls included in our pattern library
 We've covered all of the basics here, plus a few additional HTML5 controls. They are:
@@ -38,7 +40,7 @@ To enable the enhanced version of a select menu, do the following:
 Replacing select menus uses an _accessible_ JavaScript and CSS approach. JavaScript hides the default control, replacing it with a styled wrapper using the selected value. Interaction still happens with the default control which maintains complete accessibility and compliance.
 
 ### Form control heights and widths
-To provide a nice set of options both for us internally and the Open edX community, I've created various sizes for form controls.
+To provide a nice set of options both for us internally and the Open edX community, We've created various sizes for form controls.
 
 #### Height
 Height primarily relates to `textareas`. To use a height, choose one of the following:
@@ -53,8 +55,8 @@ Width can be set for any form control. To use a width, choose one of the followi
 * `wide`
 * `block` which fills the entire width of the parent container
 
-###Slider/Range
-The slider control allows "notched" or fixed selections along a track. There is no "before/after" or "complete/incomplete" which was the discrepancy in the UI. I've included styles for this that makes the handle increase in size when it's hovered over, making the click target/control more usable.
+### Slider/Range
+The slider control allows "notched" or fixed selections along a track. There is no "before/after" or "complete/incomplete" which was the discrepancy in the UI. We've included styles for this that makes the handle increase in size when it's hovered over, making the click target/control more usable.
 
 ### Progress
 Unlike slider controls, progress bars _do_ have a "before/after" or a "complete/incomplete" state. This matches the UI a little closer, but progress bars don't have drag handles.
