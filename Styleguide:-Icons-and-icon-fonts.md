@@ -67,6 +67,8 @@ _"Link, Twitter"_
 
 This example is very similar to the previous one, except we're not hiding the icon text visually.
 
+---
+
 ## Best practices
 
 We encourage you to follow these guidelines when using icon fonts in your interfaces:
