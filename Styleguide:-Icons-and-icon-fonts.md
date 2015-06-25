@@ -34,8 +34,8 @@ Find out how to use icon fonts by selecting from the following use cases:
 ```
 ...
 <a href="http://www.twitter.com">
-    <span class="icon icon-twitter" aria-hidden="true"></span>
-    <span class="icon-text sr-only">Twitter</span>
+    <svg class="icon icon-twitter"><use xlink:href="svgdefs.svg#icon-twitter-square"></use></svg>
+    <span class="icon-text sr-only">Twitter</span
 </a>
 ...
 ```
@@ -55,7 +55,7 @@ _"Link, Twitter"_
 
 ```
 <button>
-    <span class="icon icon-edit" aria-hidden="true"></span>
+    <svg class="icon icon-pencil"><use xlink:href="svgdefs.svg#icon-pencil"></use></svg>
     <span class="icon-text">Write a review</span>
 </button>
 ```
