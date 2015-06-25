@@ -46,7 +46,7 @@ Non-sighted users won't be able to see these icons so having text in the markup 
 _"Link, Twitter"_
 
 
----
+- - -
 
 ### <a name="icons-with-text"></a> Icons with text
 
