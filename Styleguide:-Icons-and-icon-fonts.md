@@ -75,3 +75,4 @@ We encourage you to follow these guidelines when using icon fonts in your interf
 * always include accompanying text with your icon
 * use the `sr-only` class on the accompanying text if you want only the icon to be displayed
 * make sure your icon text clearly describes the visual icon and make sure it would make sense on its own
+* remove the `title` attribute from inline SVGs if one is present (we don't want to overwhelm or confuse users with icon meanings; we want to rely on our inline `icon-text` instead)
