@@ -3,7 +3,7 @@
 This document is supplemental to our main styleguides:
 * [General Front End Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-General)
 * [Accessibility Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Accessibility)
-  * __Styleguide: Icons and icon fonts__
+  * __Icons and icon fonts__
 * [HTML Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-HTML)
 * [Sass & CSS Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Sass-&-CSS)
 
