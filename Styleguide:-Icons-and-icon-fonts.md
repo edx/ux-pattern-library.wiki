@@ -25,10 +25,12 @@ Find out how to use icon fonts by selecting from the following use cases:
 
 ### <a name="icons-by-themselves"></a> Icons by themselves
 
-__Example:__
+#### Example
+
 ![edX social media icons](http://i.imgur.com/MfCa6RE.png?1)
 
-__Code:__
+#### Code
+
 ```
 ...
 <a href="http://www.twitter.com">
@@ -37,17 +39,20 @@ __Code:__
 </a>
 ...
 ```
-__Explanation:__
+#### Explanation
+
 Non-sighted users won't be able to see these icons so having text in the markup that can be read with a screen reader is needed. Provide appropriate `sr-only` text that describes the icon. It is this text that is announced in place of the visual icon. In this case, a screenreader may read:
 
 _"Link, Twitter"_
 
 ### <a name="icons-with-text"></a> Icons with text
 
-__Example:__
+#### Example
+
 ![An icon with visible text](http://i.imgur.com/wYMIEwh.png?1)
 
-__Code:__
+#### Code
+
 ```
 <button>
     <span class="icon icon-edit" aria-hidden="true"></span>
@@ -55,7 +60,8 @@ __Code:__
 </button>
 ```
 
-__Explanation:__
+#### Explanation
+
 This example is very similar to the previous one, except we're not hiding the icon text visually.
 
 ## Best practices
