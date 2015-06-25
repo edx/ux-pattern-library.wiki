@@ -26,6 +26,41 @@ Find out how to use icon fonts by selecting from the following use cases:
 ### <a name="icons-by-themselves"></a> Icons by themselves
 
 __Example:__
+![edX social media icons](http://i.imgur.com/MfCa6RE.png?1)
 
+__Code:__
+```
+...
+<a href="http://www.twitter.com">
+    <span class="icon icon-twitter" aria-hidden="true"></span>
+    <span class="icon-text sr-only">Twitter</span>
+</a>
+...
+```
+__Explanation:__
+Non-sighted users won't be able to see these icons so having text in the markup that can be read with a screen reader is needed. Provide appropriate `sr-only` text that describes the icon. It is this text that is announced in place of the visual icon. In this case, a screenreader may read:
+
+_"Link, Twitter"_
 
 ### <a name="icons-with-text"></a> Icons with text
+
+__Example:__
+![An icon with visible text](http://i.imgur.com/wYMIEwh.png?1)
+
+__Code:__
+```
+<button>
+    <span class="icon icon-edit" aria-hidden="true"></span>
+    <span class="icon-text">Write a review</span>
+</button>
+```
+
+__Explanation:__
+This example is very similar to the previous one, except we're not hiding the icon text visually.
+
+## Best practices
+
+We encourage you to follow these guidelines when using icon fonts in your interfaces:
+* always include accompanying text with your icon
+* use the `sr-only` class on the accompanying text if you want only the icon to be displayed
+* make sure your icon text clearly describes the visual icon and make sure it would make sense on its own
