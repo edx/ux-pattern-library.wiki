@@ -9,13 +9,17 @@ This document is supplemental to our main styleguides:
 
 ---
 
-## About icon fonts
+## Icon fonts in general
 
 Icons are used to make certain actions more visible at-a-glance and can sometimes reduce on-screen clutter and wordiness. Icon fonts are a relatively new method that use scalable images (very similar to fonts) instead of pixel graphics. Some advantages of icon fonts are that they use many of the same CSS styles as fonts, such as size, color, line-height, etc.
 
 When using icon fonts in your markup, consider its purpose as there are different use cases, each with different accessibility practices.
 
 Misusing icon fonts and not being mindful of users with disabilities or other impairments, may severely hurt the user experience and usability of the interface.
+
+## EdX icon fonts
+
+EdX uses a custom set of icon fonts built using the Icomoon service. Icomoon is a free service that offers various collections of free-to-use icon fonts with which you can build a customized set. In addition to creating a custom set of icons, Icomoon lets you manage them at any time. We chose Icomoon because it offers SVGs in addition to normal CSS-based icon fonts, which are more accessible.
 
 ## Using icon fonts
 
