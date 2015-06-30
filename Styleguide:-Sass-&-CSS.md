@@ -4,6 +4,17 @@ Welcome to the edX CSS/Sass Styleguide. Before continuing, you should have a gen
 
 At the end of the day, edX's styles should be kept as simple and understandable as it can be. CSS is a simple language. Sass, our pre-processor of choice and being intended to write CSS, should not get much more complex than regular CSS. The [KISS principle](http://en.wikipedia.org/wiki/KISS_principle) (Keep It Simple Stupid) is key here and may even take precedence over the [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself) principle (Don't Repeat Yourself) in some circumstances.
 
+This document is meant to be referenced alongside the following more detailed styleguides:
+
+* [General Front End Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-General)
+* [Accessibility Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Accessibility)
+* [HTML Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-HTML)
+* [Forms Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Forms)
+* [Sass & CSS Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Sass-&-CSS)
+* [JavaScript Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-JavaScript)
+
+---
+
 ### Sources
 The following were great sources of inspiration, guidance, and debate:
 
