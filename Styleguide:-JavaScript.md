@@ -83,8 +83,10 @@ require([
     '/public/pldoc/js/ui.js',
     '../../js/svg4everybody.min'
     ],
-    function($, Ui) {}
-);
+    function($, Ui) {
+    
+    ...your code here...
+});
 ```
 This is our `required.js` file. It sets the required files at site load and then sets aliases, if desired. Our `Ui` file here, loads our other front-end scripts.
 
@@ -96,7 +98,10 @@ define([
     '/public/pldoc/js/size-slider.js',
     '/public/pldoc/js/color-contrast.js',
     '/public/js/select-replace.js'
-    ], function($, smoothScroll, Tabs, IconSlider, ColorContrast) { });
+    ], function($, smoothScroll, Tabs, IconSlider, ColorContrast) {
+
+    ...your code here...
+});
 ```
 At the top of our `ui.js` file, here's where we load the rest of our front-end files. Similar to our `required.js` file, we reference the files and then give them an alias which we may use elsewhere.
 
@@ -108,7 +113,7 @@ define([
     'jquery'
     ], function($) {
     
-    ... your script here ...
+    ...your code here...
 
 });
 ```
