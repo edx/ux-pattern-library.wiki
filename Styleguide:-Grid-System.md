@@ -72,11 +72,143 @@ Susy has other settings (see - http://susy.readthedocs.org/en/latest/settings/) 
 - - -
 
 ## Using the Grid System
-
+The grid system can be used in a couple of different ways. For designers and Front End Development savvy folks,they can rely on the Sass layer while keeping their DOM as semantic and simple as possible. For those less familiar with Sass/CSS, a subset of utility classes have been made which can added to structural DOM elements without editing Sass.
 
 ### Basic Structure
+In general, the grid system is based off of the following structure:
+
+```
+Grid Container (will inherit the max width and positioning of the grid)
+├── Row (optional if only one row, but needed to create visual breaks between two full sets of columns)
+|   ├── Column (individual column in a row)
+|   ├── ...
+```
+
+* Rows (and their children columns) can be nested within columns
+* Columns can span 1-12 columns in width
+* Columns can be shifted left or right, also known as **pre and post-shifting**
+* 
 
 ### Semantic Use
+When working within the Sass layer to define a layout or use the grid system, any appropriate semantic markup can be targeted (according to our [Selector guidelines](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Sass-&-CSS#selectors)). 
+
+Using Sass to write the basic structure involves:
+
+* Grid Container - ``@extend grid-container;``
+* Row - ``@extend grid-row;``;
+* Column - @include span($column-count);
+
+Here are examples of both markup and Sass used to create a grid.
+
+**Example: Basic Page Layout**
+```html
+<div class="wrapper-content">
+    <section class="content">
+        <main class="content-main">
+            ...
+        </main>
+
+        <aside class="content-aside">
+            ...
+        </aside>
+    </section>
+</div>
+```
+
+```scss
+.content {
+    @extend grid-container;
+}
+
+.content-main {
+    @include span(8 of 12 first); // always set context (* of **)
+}
+
+.content-aside {
+    @include span(4 of 12 last);  // always set context (* of **)
+}
+```
+
+**Example: Nested Columns**
+```html
+<div class="wrapper-content">
+  <section class="content">
+    <main class="content-main">
+        
+        <div class="introduction">
+            <div class="introduction-copy">
+                <p>Donec sed odio dui. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum. Donec id elit non mi porta gravida at eget metus.</p>
+            </div>
+
+            <div class="introduction-more">
+                <h3>See Also</h3>
+
+                <a href="">Link Title would Go Here</a>
+                <a href="">Link Title would Go Here</a>
+                <a href="">Link Title would Go Here</a>
+                <a href="">Link Title would Go Here</a>
+                <a href="">Link Title would Go Here</a>
+                <a href="">Link Title would Go Here</a>
+            </div>
+        </div>
+
+    </main>
+
+    <aside class="content-aside">
+      ...
+    </aside>
+  </section>
+</div>
+```
+
+```scss
+.content {
+    @extend grid-container;
+}
+
+.content-main {
+    @include span(8 of 12 first);
+}
+
+.content-aside {
+  @include span(4 of 12 last);
+}
+
+.introduction {
+  @extend grid-row; // sets introduction as new row of grid columns
+}
+
+.introduction-copy {
+  @include span(5 of 8 first); // set context based on the parent/grandparent of this element
+}
+
+.introduction-more {
+  @include span(3 of 8 last); // set context based on the parent/grandparent of this element
+}
+```
+
+
+**Example: Shifting Elements Left and Right**
+```html
+<div class="wrapper-callout">
+    <a href="" class="callout">
+        <h3>I'm a callout!</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Saepe eaque excepturi recusandae ab quod adipisci nemo distinctio veritatis quidem doloremque aliquid, nostrum at sunt doloribus, accusamus sit facilis. Temporibus, sed.</p>
+    </a>
+</div>
+```
+
+```scss
+.wrapper-callout {
+    @extend grid-container;    // set as grid-container
+}
+
+.callout {
+    @include span(4 of 8);
+    @include pre(2 of 8);      // pushes callout 2 from left
+    @include post(2 of 8);     // pushes callout 2 from right
+}
+```
 
 ### DOM-based Manual Use
 
@@ -93,9 +225,11 @@ Susy has other settings (see - http://susy.readthedocs.org/en/latest/settings/) 
 - - -
 
 ## Best Practices
-
-#### With DOM-based Manual Use
-* Separate out structure from content
+* The grid should only be used for larger page and element layout, do not use this for micro-positioning of buttons, type, etc.
+* 
+* Do not mess with the natural flow of a page/document. Organize your HTML as it should be read/presented to a user (for accessibility support).
+* 
+* Separate out structure from content when using the DOM-based manual approach
 
 - - -
 
