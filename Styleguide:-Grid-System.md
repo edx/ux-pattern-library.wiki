@@ -44,7 +44,8 @@ Semantic vs. DOM-based Manual Use
 
 ## Best Practices
 
-#### With DOM-based Manual Use, Separate Out Structure from Content
+#### With DOM-based Manual Use
+* Separate Out Structure from Content
 
 ## Outstanding Questions and Issues
 
