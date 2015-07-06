@@ -19,6 +19,12 @@ Forms allow users to interact with the interface, set preferences, and enter any
 
 ## Configuration
 
+### Basic
+
+### RTL/LTR
+
+### Advanced
+
 ## Using the Grid System
 Semantic vs. DOM-based Manual Use
 
@@ -30,7 +36,15 @@ Semantic vs. DOM-based Manual Use
 
 ## Utilities
 
+### Responsive
+
+### Column Shifting
+
+### Use Grid Math/Values Elsewhere
+
 ## Best Practices
+
+#### With DOM-based Manual Use, Separate Out Structure from Content
 
 ## Outstanding Questions and Issues
 
