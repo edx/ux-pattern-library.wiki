@@ -13,3 +13,24 @@ This document is supplemental to our main styleguides:
 # Grid System
 Forms allow users to interact with the interface, set preferences, and enter any necessary personal information. They also form the base of individual exercises within each class. The examples below demonstrate how to use each type of form control and provides any applicable display options. 
 
+## About the Grid System
+
+## Dependencies
+
+## Configuration
+
+## Using the Grid System
+Semantic vs. DOM-based Manual Use
+
+### Basic Structure
+
+### Semantic Use
+
+### DOM-based Manual Use
+
+## Utilities
+
+## Best Practices
+
+## Outstanding Questions and Issues
+
