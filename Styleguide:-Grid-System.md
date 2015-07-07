@@ -336,6 +336,7 @@ For galleries, the following structure is expected:
 NOTE: both ``.col`` and ``.col-$columncount`` are needed to render columns within a grid.
 
 **Example: Nested Columns**
+```html
 <div class="grid-container grid-manual">
     <div class="row">
         <div class="col col-8">
@@ -380,6 +381,7 @@ NOTE: both ``.col`` and ``.col-$columncount`` are needed to render columns withi
         </div>
     </div>
 </div>
+```
 
 **Example: Galleries**
 ```html
