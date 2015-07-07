@@ -82,12 +82,14 @@ Grid Container (will inherit the max width and positioning of the grid)
 ├── Row (optional if only one row, but needed to create visual breaks between two full sets of columns)
 |   ├── Column (individual column in a row)
 |   ├── ...
+├── Gallery (special grid element that creates equal-width columns and manages their breaks)
+|   ├── Gallery Item (individual item in a gallery - uniform in width to siblings)
 ```
 
 * Rows (and their children columns) can be nested within columns
 * Columns can span 1-12 columns in width
 * Columns can be shifted left or right, also known as **pre and post-shifting**
-* 
+* Galleries are similar to rows, but should be used separately for listings of items within a page layout.
 
 ### Semantic Use
 When working within the Sass layer to define a layout or use the grid system, any appropriate semantic markup can be targeted (according to our [Selector guidelines](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Sass-&-CSS#selectors)). 
@@ -96,7 +98,14 @@ Using Sass to write the basic structure involves:
 
 * Grid Container - ``@extend grid-container;``
 * Row - ``@extend grid-row;``;
-* Column - @include span($column-count);
+* Column - ``@include span($columncount)``;
+
+NOTE: When using the susy ``span()`` mixin, make sure you mark your first and last columns in the grid accordingly with a ``first`` or ``last`` after the $column-count)
+
+For galleries, the following Sass is needed:
+
+* Gallery - ``@extend %grid-gallery``
+* Gallery Item - ``@include gallery($columncount per item)``
 
 Here are examples of both markup and Sass used to create a grid.
 
@@ -121,11 +130,11 @@ Here are examples of both markup and Sass used to create a grid.
 }
 
 .content-main {
-    @include span(8 of 12 first); // always set context (* of **)
+    @include span(8 of 12 first); // always set context (* of **) + note that this is the first column in the grid
 }
 
 .content-aside {
-    @include span(4 of 12 last);  // always set context (* of **)
+    @include span(4 of 12 last);  // always set context (* of **) + note that this is the last column in the grid
 }
 ```
 
@@ -187,6 +196,82 @@ Here are examples of both markup and Sass used to create a grid.
 }
 ```
 
+**Example: Galleries**
+```html
+<section class="photo-gallery photo-gallery-large">
+    <figure class="photo">
+        <img class="photo-source" src="http://placehold.it/200x100" alt="Puppies playing in a field">
+        <figcaption class="photo-caption copy-meta">Wobbled this darn and warthog compatibly that smoothly tediously ashamed while grouped around tangibly inanimately unkindly wailed awkward</figcaption>
+    </figure>
+
+    <figure class="photo">
+        <img class="photo-source" src="http://placehold.it/200x100" alt="Puppies playing in a field">
+        <figcaption class="photo-caption copy-meta">Wobbled this darn and warthog compatibly that smoothly tediously ashamed while grouped around tangibly inanimately unkindly wailed awkward</figcaption>
+    </figure>
+
+    <figure class="photo">
+        <img class="photo-source" src="http://placehold.it/200x100" alt="Puppies playing in a field">
+        <figcaption class="photo-caption copy-meta">Wobbled this darn and warthog compatibly that smoothly tediously ashamed while grouped around tangibly inanimately unkindly wailed awkward</figcaption>
+    </figure>
+
+    <figure class="photo">
+        <img class="photo-source" src="http://placehold.it/200x100" alt="Puppies playing in a field">
+       <figcaption class="photo-caption copy-meta">Wobbled this darn and warthog compatibly that smoothly tediously ashamed while grouped around tangibly inanimately unkindly wailed awkward</figcaption>
+    </figure>
+
+    <figure class="photo">
+        <img class="photo-source" src="http://placehold.it/200x100" alt="Puppies playing in a field">
+        <figcaption class="photo-caption copy-meta">Wobbled this darn and warthog compatibly that smoothly tediously ashamed while grouped around tangibly inanimately unkindly wailed awkward</figcaption>
+    </figure>
+
+    <figure class="photo">
+        <img class="photo-source" src="http://placehold.it/200x100" alt="Puppies playing in a field">
+        <figcaption class="photo-caption copy-meta">Wobbled this darn and warthog compatibly that smoothly tediously ashamed while grouped around tangibly inanimately unkindly wailed awkward</figcaption>
+    </figure>
+</section>
+
+<section class="photo-gallery">
+    <figure class="photo">
+        <img class="photo-source" src="http://placehold.it/200x100" alt="Puppies playing in a field">
+        <figcaption class="photo-caption copy-micro">Wobbled this darn and warthog compatibly that smoothly tediously ashamed while grouped around tangibly inanimately unkindly wailed awkward</figcaption>
+    </figure>
+
+    <figure class="photo">
+        <img class="photo-source" src="http://placehold.it/200x100" alt="Puppies playing in a field">
+        <figcaption class="photo-caption copy-micro">Wobbled this darn and warthog compatibly that smoothly tediously ashamed while grouped around tangibly inanimately unkindly wailed awkward</figcaption>
+    </figure>
+
+    <figure class="photo">
+        <img class="photo-source" src="http://placehold.it/200x100" alt="Puppies playing in a field">
+        <figcaption class="photo-caption copy-micro">Wobbled this darn and warthog compatibly that smoothly tediously ashamed while grouped around tangibly inanimately unkindly wailed awkward</figcaption>
+    </figure>
+
+    <figure class="photo">
+        <img class="photo-source" src="http://placehold.it/200x100" alt="Puppies playing in a field">
+        <figcaption class="photo-caption copy-micro">Wobbled this darn and warthog compatibly that smoothly tediously ashamed while grouped around tangibly inanimately unkindly wailed awkward</figcaption>
+    </figure>
+
+    <figure class="photo">
+        <img class="photo-source" src="http://placehold.it/200x100" alt="Puppies playing in a field">
+        <figcaption class="photo-caption copy-micro">Wobbled this darn and warthog compatibly that smoothly tediously ashamed while grouped around tangibly inanimately unkindly wailed awkward</figcaption>
+    </figure>
+
+    <figure class="photo">
+        <img class="photo-source" src="http://placehold.it/200x100" alt="Puppies playing in a field">
+        <figcaption class="photo-caption copy-micro">Wobbled this darn and warthog compatibly that smoothly tediously ashamed while grouped around tangibly inanimately unkindly wailed awkward</figcaption>
+    </figure>
+</section>
+```
+
+```scss
+.photo-gallery {
+    @extend %grid-gallery; // creates a new gallery-based row
+
+    .photo {
+        @include gallery(3); // 3 .photo elements will be placed on the grid and a break will occur between the next three.
+    }
+}
+```
 
 **Example: Shifting Elements Left and Right**
 ```html
@@ -210,13 +295,249 @@ Here are examples of both markup and Sass used to create a grid.
 }
 ```
 
+When using media-queries
+
 ### DOM-based Manual Use
+When using only classes on DOM elements to configure a layout, **you need to separate out your structural DOM elements (the ones that will have the grid-based classes assigned to them) from your content**. The following structure is expected on your structural DOM elements:
+
+* Grid Container - ``.grid-container .grid-manual``
+* Row - ``.row``;
+* Column - ``.col .col-$columncount``;
+
+NOTE: ``.grid-manual`` is needed to invoke the grid system manually. This will make sure certain settings are turned on for columns and rows.
+
+For galleries, the following structure is expected:
+
+* Gallery - ``.gallery`` + ``gallery-$columncount``
+* Gallery Item - ``.gallery-item``
+
+**Example: Basic Grid System**
+```html
+<div class="grid-container grid-manual">
+    <div class="row">
+        <div class="col col-3">
+            <!-- 3 columns wide -->
+            <nav class="nav-global"> ... </nav>
+        </div>
+
+        <div class="col col-6">
+            <!-- 3 columns wide -->
+            <main class="content"> ... </main>
+        </div>
+
+        <div class="col col-3">
+            <!-- 3 columns wide -->
+            <aside class="utilities"> ... </aside>
+        </div>
+    </div>
+</div>
+```
+
+NOTE: both ``.col`` and ``.col-$columncount`` are needed to render columns within a grid.
+
+**Example: Nested Columns**
+<div class="grid-container grid-manual">
+    <div class="row">
+        <div class="col col-8">
+            <!-- parent spans 8 of 12 columns -->
+            ...
+            
+            <div class="row">
+                <div class="col col-4">
+                    <!-- child spans 4 of 8 columns -->
+                </div>
+
+                <div class="col col-2">
+                    <!-- child spans 2 of 8 columns -->
+                </div>
+
+                <div class="col col-2">
+                    <!-- child spans 2 of 8 columns -->
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col col-2">
+                    <!-- child spans 2 of 8 columns -->
+                </div>
+
+                <div class="col col-2">
+                    <!-- child spans 2 of 8 columns -->
+                </div>
+
+                <div class="col col-2">
+                    <!-- child spans 2 of 8 columns -->
+                </div>
+
+                <div class="col col-2">
+                    <!-- child spans 2 of 8 columns -->
+                </div>
+            </div>
+        </div>
+
+        <div class="col col-4">
+            ...
+        </div>
+    </div>
+</div>
+
+**Example: Galleries**
+```html
+<div class="grid-container grid-manual">
+    <!-- gallery items will take up 2 columns each -->
+    <ul class="gallery gallery-2">
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+    </ul>
+    
+    <!-- gallery items will take up 3 columns each -->
+    <ul class="gallery gallery-3">
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+    </ul>
+    
+    <!-- gallery items will take up 4 columns each -->
+    <ul class="gallery gallery-4">
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+        <li class="gallery-item"> ... </li>
+    </ul>
+</div>
+```
+
+NOTE: Not all column counts are accounted for with manual DOM-based classes. 1,2,3,4,6, and 12 columns are the current options.
 
 - - -
 
 ## Utilities
+The grid system also provides several utilities to handle specific design and layout situations.
 
 ### Responsive
+Considering layouts from a [mobile-first perspective](http://www.lukew.com/resources/mobile_first.asp), layouts can be defined on a per breakpoint basis.
+
+When using the Sass layer to invoke the grid system, here's how to define specific layouts per defined breakpoint:
+
+**Example: Sass-based responsive page layout**
+```html
+<div class="wrapper-content">
+    <main class="content-main">
+        <h1>Example News Page</h1>
+
+        <div class="news">
+            <article class="news-story">
+                ...
+            </article>
+
+            <article class="news-story">
+                ...
+            </article>
+
+            <article class="news-story">
+                ...
+            </article>
+
+            <article class="news-story">
+                ...
+            </article>
+
+            <article class="news-story">
+                ...
+            </article>
+
+            <article class="news-story">
+                ...
+            </article>
+        </div>
+    </main>
+    <aside class="content-supplemental">
+        ....
+    </aside>
+</div>
+```
+
+```scss
+.wrapper-content {
+    @extend grid-container;
+}
+
+.content-main {
+    @include span(full); // take up the whole grid by default for smaller screens
+    
+    // use susy-breakpoint mixin and pass media query + susy layout configuration as arguments
+
+    // CASE: medium viewport breakpoint
+    @include susy-breakpoint($bp-screen-md, $susy-default) {
+        @include span(8 of 12);
+    }
+    
+    // CASE: large viewport breakpoint
+    @include susy-breakpoint($bp-screen-lg, $susy-default) {
+        @include span(9 of 12);
+    }
+}
+
+.content-supplemental {
+    @include span(full);
+    
+    // CASE: medium viewport breakpoint
+    @include susy-breakpoint($bp-screen-md, $susy-default) {
+        @include span(4 of 12);
+    }
+    
+    // CASE: large viewport breakpoint
+    @include susy-breakpoint($bp-screen-lg, $susy-default) {
+        @include span(3 of 12);
+    }
+}
+
+.news {
+    @extend %grid-gallery;
+}
+
+.news-story {
+    @include span(full);
+
+    // CASE: medium viewport breakpoint
+    @include susy-breakpoint($bp-screen-md, $susy-default) {
+        @include gallery(4 of 8);
+    }
+    
+    // CASE: large viewport breakpoint
+    @include susy-breakpoint($bp-screen-lg, $susy-default) {
+        @include gallery(3 of 9);
+    }
+}
+
+NOTE: please use or add to preset global breakpoint variables found in [_variables.scss](https://github.com/edx/ux-pattern-library/blob/master/_src/pattern-library/sass/utilities/_variables.scss) or if breakpoints are specific to your project, app, or view, create variables within the proper project sass directory.
+
+
+```
 
 ### Column Shifting
 
@@ -225,8 +546,9 @@ Here are examples of both markup and Sass used to create a grid.
 - - -
 
 ## Best Practices
+* The grid is by default 12 columns. Use this max when calculating columns per row and plan your visual breaks accordingly
 * The grid should only be used for larger page and element layout, do not use this for micro-positioning of buttons, type, etc.
-* 
+* Consider your layouts from a [mobile-first perspective](http://www.lukew.com/resources/mobile_first.asp), making sure that elements' default states render well on mobile and then are changed/augmented for larger viewports.
 * Do not mess with the natural flow of a page/document. Organize your HTML as it should be read/presented to a user (for accessibility support).
 * 
 * Separate out structure from content when using the DOM-based manual approach
