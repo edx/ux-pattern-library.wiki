@@ -180,19 +180,19 @@ Here are examples of both markup and Sass used to create a grid.
 }
 
 .content-aside {
-  @include span(4 of 12 last);
+    @include span(4 of 12 last);
 }
 
 .introduction {
-  @extend grid-row; // sets introduction as new row of grid columns
+    @extend grid-row; // sets introduction as new row of grid columns
 }
 
 .introduction-copy {
-  @include span(5 of 8 first); // set context based on the parent/grandparent of this element
+    @include span(5 of 8 first); // set context based on the parent/grandparent of this element
 }
 
 .introduction-more {
-  @include span(3 of 8 last); // set context based on the parent/grandparent of this element
+    @include span(3 of 8 last); // set context based on the parent/grandparent of this element
 }
 ```
 
