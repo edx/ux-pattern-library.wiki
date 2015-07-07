@@ -273,30 +273,6 @@ Here are examples of both markup and Sass used to create a grid.
 }
 ```
 
-**Example: Shifting Elements Left and Right**
-```html
-<div class="wrapper-callout">
-    <a href="" class="callout">
-        <h3>I'm a callout!</h3>
-        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Saepe eaque excepturi recusandae ab quod adipisci nemo distinctio veritatis quidem doloremque aliquid, nostrum at sunt doloribus, accusamus sit facilis. Temporibus, sed.</p>
-    </a>
-</div>
-```
-
-```scss
-.wrapper-callout {
-    @extend grid-container;    // set as grid-container
-}
-
-.callout {
-    @include span(4 of 8);
-    @include pre(2 of 8);      // pushes callout 2 from left
-    @include post(2 of 8);     // pushes callout 2 from right
-}
-```
-
-When using media-queries
-
 ### DOM-based Manual Use
 When using only classes on DOM elements to configure a layout, **you need to separate out your structural DOM elements (the ones that will have the grid-based classes assigned to them) from your content**. The following structure is expected on your structural DOM elements:
 
@@ -478,7 +454,7 @@ When using the Sass layer to invoke the grid system, here's how to define specif
         </div>
     </main>
     <aside class="content-supplemental">
-        ....
+        ...
     </aside>
 </div>
 ```
@@ -539,12 +515,120 @@ When using the Sass layer to invoke the grid system, here's how to define specif
 
 NOTE: please use or add to preset global breakpoint variables found in [_variables.scss](https://github.com/edx/ux-pattern-library/blob/master/_src/pattern-library/sass/utilities/_variables.scss) or if breakpoints are specific to your project, app, or view, create variables within the proper project sass directory.
 
+When using the DOM-based Manual approach...
 
+1. You are limited to the pre-defined breakpoints as part of the Pattern Library or your app/project.
+2. You need to add more classes to your structural elements for specific breakpoint cases.
+
+**Example: DOM-based Manual responsive page layout**
+```html
+<div class="wrapper-content">
+    <div class="grid-container grid-manual">
+        <div class="row">
+            <main class="content-main col col-12 md-col-8 lg-col-9">
+                <h1>Example News Page</h1>
+                
+                <div class="news gallery gallery-12 md-gallery-4 lg-gallery-3">
+                    <article class="news-story gallery-item">
+                        ...
+                    </article>
+
+                    <article class="news-story gallery-item">
+                        ...
+                    </article>
+
+                    <article class="news-story gallery-item">
+                        ...
+                    </article>
+
+                    <article class="news-story gallery-item">
+                        ...
+                    </article>
+
+                    <article class="news-story gallery-item">
+                        ...
+                    </article>
+
+                    <article class="news-story gallery-item">
+                        ...
+                    </article>
+                </div>
+            </main>
+
+            <aside class="content-supplemental col col-12 md-col-4 lg-col-3">
+                ...
+            </aside>
+        </div>
+    </div>    
+</div>
 ```
 
 ### Column Shifting
+Shifting columns in a row left/right (or pre/post in Susy speak) can also be done. 
+
+When using the Sass layer to invoke the grid system, here's how to shift columns using the Susy ``pre()`` and ``post()`` mixins
+
+**Example: Shifting Elements Left and Right**
+```html
+<div class="wrapper-callout">
+    <a href="" class="callout">
+        <h3>I'm a callout!</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Saepe eaque excepturi recusandae ab quod adipisci nemo distinctio veritatis quidem doloremque aliquid, nostrum at sunt doloribus, accusamus sit facilis. Temporibus, sed.</p>
+    </a>
+</div>
+```
+
+```scss
+.wrapper-callout {
+    @extend grid-container;    // set as grid-container
+}
+
+.callout {
+    @include span(4 of 8);
+    @include pre(2 of 8);      // pushes callout 2 from left
+    @include post(2 of 8);     // pushes callout 2 from right
+}
+```
+
+When using the DOM-based Manual approach, you need to use the following classes on ``.col`` elements:
+
+* ``pre-$columncount``: amount of columns to shift before element
+* ``post-$columncount``: amount of columns to shift after element
+
+```html
+<div class="grid-container grid-manual">
+    <div class="row">
+        <div class="col col-2 pre-5 post-5">
+            <!-- 2 columns wide + 5 columns shift before and after -->
+        </div>
+
+        <div class="col col-4 pre-4 post-4">
+            <!-- 4 columns wide + 3 columns shift before and after -->
+        </div>
+
+        <div class="col col-6 pre-3 post-3">
+            <!-- 6 columns wide + 3 columns shift before and after -->
+        </div>
+
+        <div class="col col-8 pre-2 post-2">
+            <!-- 8 columns wide + 2 columns shift before and after -->
+        </div>
+
+        <div class="col col-10 pre-1 post-1">
+            <!-- 10 columns wide + 1 columns shift before and after -->
+        </div>
+    </div>
+</div>
+```
 
 ### Use Grid Math/Values Elsewhere
+Susy allows you to use utility functions to reference grid math and calculations elsewhere in your styling. The following are common and useful methods:
+
+* ``span($columncount)`` function: returns the width of X amount of columns - see http://susy.readthedocs.org/en/latest/toolkit/#span-function
+* ``gutter($guttercount)`` function: returns the width of X amount of gutters - see http://susy.readthedocs.org/en/latest/toolkit/#gutters
+* ``container($layout)`` function: returns the width of either the default or a specifc layout's grid container - see http://susy.readthedocs.org/en/latest/toolkit/#container
+
+* ``show-grid(overlay)`` mixin: shows the visual grid on the element you call the mixin from - see http://susy.readthedocs.org/en/latest/toolkit/#show-grid
 
 - - -
 
@@ -559,4 +643,6 @@ NOTE: please use or add to preset global breakpoint variables found in [_variabl
 - - -
 
 ## Outstanding Questions and Issues
+
+* Currently there is an issue with nesting layouts/columns using the DOM-based manual technique that has to do with Susy not having the context it needs  (see [this article for more information on susy context](http://www.zell-weekeat.com/context-with-susy/)).
 
