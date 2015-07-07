@@ -535,6 +535,7 @@ When using the Sass layer to invoke the grid system, here's how to define specif
         @include gallery(3 of 9);
     }
 }
+```
 
 NOTE: please use or add to preset global breakpoint variables found in [_variables.scss](https://github.com/edx/ux-pattern-library/blob/master/_src/pattern-library/sass/utilities/_variables.scss) or if breakpoints are specific to your project, app, or view, create variables within the proper project sass directory.
 
