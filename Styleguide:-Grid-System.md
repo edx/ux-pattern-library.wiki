@@ -18,10 +18,10 @@ The Pattern Library grid system:
 
 * leverages Susy (susy.oddbird.net) for grid utilities, math, and Sass syntax
 * leverages Breakpoint Sass (breakpoint-sass.com) for breakpoint and media query management
-* fluid by default (%-based widths are set by Susy)
-* RTL friendly
-* controllable via Sass (which keeps your grid rules at that layer + your semantic markup clean)
-* responsive in nature, using predefined, customizable breakpoints.
+* is fluid by default (%-based widths are set by Susy)
+* is RTL friendly
+* is controllable via Sass (which keeps your grid rules at that layer + your semantic markup clean)
+* is responsive in nature, using predefined, customizable breakpoints.
 
 - - -
 
