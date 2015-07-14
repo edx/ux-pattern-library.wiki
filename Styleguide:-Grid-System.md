@@ -14,7 +14,7 @@ This document is supplemental to our main styleguides:
 A grid is a structure comprising a series of horizontal and vertical lines which intersect and are then used to arrange content. A **grid system** is a grid design which has been designed in such a way that it can be applied to several different uses (pages, specific areas, contexts, media) without altering it’s form.
 
 ## About the Grid System
-The Pattern Library grid system is:
+The Pattern Library grid system:
 
 * leverages Susy (susy.oddbird.net) for grid utilities, math, and Sass syntax
 * leverages Breakpoint Sass (breakpoint-sass.com) for breakpoint and media query management
