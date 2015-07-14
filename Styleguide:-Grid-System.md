@@ -518,7 +518,7 @@ When using the DOM-based Manual approach...
 ```
 
 ### Column Shifting
-Shifting columns in a row left/right (or pre/post in Susy speak) can also be done. 
+Offsetting columns in a row left/right (or pre/post in Susy speak) can also be done. 
 
 When using the Sass layer to invoke the grid system, here's how to shift columns using the Susy ``pre()`` and ``post()`` mixins
 
@@ -589,6 +589,7 @@ Susy allows you to use utility functions to reference grid math and calculations
 ## Best Practices
 * The grid is by default 12 columns. Use this max when calculating columns per row and plan your visual breaks accordingly
 * The grid should only be used for larger page and element layout, do not use this for micro-positioning of buttons, type, etc.
+* Apply your margins and padding to children of a grid cell, rather than the grid cell itself.
 * Consider your layouts from a [mobile-first perspective](http://www.lukew.com/resources/mobile_first.asp), making sure that elements' default states render well on mobile and then are changed/augmented for larger viewports.
 * Do not mess with the natural flow of a page/document. Organize your HTML as it should be read/presented to a user (for accessibility support).
 * Separate out structure from content when using the DOM-based manual approach
