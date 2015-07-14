@@ -34,12 +34,12 @@ These Pattern Library variables have been added for easier customization of Susy
 ```scss
 // grid - dimensions
 $grid-max-width:                rem(1170) !default; // max width grid will expand to
-$grid-column-count:             12 !default; // column count
-$grid-gutter-width:             (1/3) !default; // gutter width (based on calculated column width)
 $grid-container-position:       center !default; // position the grid
+$grid-column-count:             12 !default; // column count
+$grid-column-width:             false !default;  // set to false for fluid
+$grid-gutter-width:             (1/3) !default; // gutter width (based on calculated column width)
 $grid-gutter-position:          after !default; // how/where to calculate gutters in general
 $grid-manual-gutter-position:   inside !default;
-$grid-column-width:             false !default;  // set to false for fluid
 $grid-debug-color:              rgba(203, 89, 141, 0.33) !default; // debug color
 ```
 See Susy's setting documentation for more detail - http://susy.readthedocs.org/en/latest/settings/.
@@ -596,4 +596,3 @@ Susy allows you to use utility functions to reference grid math and calculations
 - - -
 
 ## Outstanding Questions and Issues
-
