@@ -311,53 +311,7 @@ For galleries, the following structure is expected:
 
 NOTE: both ``.col`` and ``.col-$columncount`` are needed to render columns within a grid.
 
-**Example: Nested Columns**
-```html
-<div class="grid-container grid-manual">
-    <div class="row">
-        <div class="col col-8">
-            <!-- parent spans 8 of 12 columns -->
-            ...
-            
-            <div class="row">
-                <div class="col col-4">
-                    <!-- child spans 4 of 8 columns -->
-                </div>
-
-                <div class="col col-2">
-                    <!-- child spans 2 of 8 columns -->
-                </div>
-
-                <div class="col col-2">
-                    <!-- child spans 2 of 8 columns -->
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="col col-2">
-                    <!-- child spans 2 of 8 columns -->
-                </div>
-
-                <div class="col col-2">
-                    <!-- child spans 2 of 8 columns -->
-                </div>
-
-                <div class="col col-2">
-                    <!-- child spans 2 of 8 columns -->
-                </div>
-
-                <div class="col col-2">
-                    <!-- child spans 2 of 8 columns -->
-                </div>
-            </div>
-        </div>
-
-        <div class="col col-4">
-            ...
-        </div>
-    </div>
-</div>
-```
+NOTE: **Nesting utility-based grid layouts is currently not supported. Please use the Sass method to write the basic structure in this case**.
 
 **Example: Galleries**
 ```html
@@ -642,6 +596,4 @@ Susy allows you to use utility functions to reference grid math and calculations
 - - -
 
 ## Outstanding Questions and Issues
-
-* Currently there is an issue with nesting layouts/columns using the DOM-based manual technique that has to do with Susy not having the context it needs  (see [this article for more information on susy context](http://www.zell-weekeat.com/context-with-susy/)).
 
