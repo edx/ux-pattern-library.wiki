@@ -72,7 +72,7 @@ Susy has other settings (see - http://susy.readthedocs.org/en/latest/settings/) 
 - - -
 
 ## Using the Grid System
-The grid system can be used in a couple of different ways. For designers and Front End Development savvy folks,they can rely on the Sass layer while keeping their DOM as semantic and simple as possible. For those less familiar with Sass/CSS, a subset of utility classes have been made which can added to structural DOM elements without editing Sass.
+The grid system can be used in a couple of different ways. For designers and Front End Development savvy folks, they can rely on the Sass layer while keeping their DOM as semantic and simple as possible. For those less familiar with Sass/CSS, a subset of utility classes have been made which can added to structural DOM elements without editing Sass/CSS.
 
 ### Basic Structure
 In general, the grid system is based off of the following structure:
