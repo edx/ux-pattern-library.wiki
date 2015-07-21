@@ -370,6 +370,10 @@ NOTE: Not all column counts are accounted for with manual DOM-based classes. 1,2
 ## Utilities
 The grid system also provides several utilities to handle specific design and layout situations.
 
+### Fill Column
+If you want a quick way for an element contained in a column to fill that column's width, you can either use the Sass ``@extend %grid-fill-col;`` or the utility class ``.fill-col`` on that element.
+
+
 ### Responsive
 Considering layouts from a [mobile-first perspective](http://www.lukew.com/resources/mobile_first.asp), layouts can be defined on a per breakpoint basis.
 
