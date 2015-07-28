@@ -533,15 +533,13 @@ Example Table of Contents:
 
 // About: Sass partial for styling all of the LMS's actions (buttons, links, form actions, etc.). Further customization per view or UI element (e.g. header, primary nav) should be done in those specific files/partials.
 
-// #SETTINGS
+// #CONFIG
 // Global:                    scoped variables and config.
 
-// #TOOLS
+// #UTILITIES
 // Mixins:                    Useful mixins.
 // Functions:                 Useful functions.
 // Animations/Transitions:    Canned motion/stateful changing.
-
-// #BASE
 // Reset:                     Basic reset of button/action elements.
 // Visual Styles:             Presentation styles/types for actions.
 
@@ -560,17 +558,12 @@ Example Table of Contents:
 // ------------------------------
 
 // ------------------------------
-// #SETTINGS
+// #CONFIG
 // ------------------------------
 // sections content goes here...
 
 // ------------------------------
-// #TOOLS
-// ------------------------------
-// sections content goes here...
-
-// ------------------------------
-// #BASE
+// #UTILITIES
 // ------------------------------
 // sections content goes here...
 
