@@ -764,17 +764,11 @@ Example ``main-ltr.scss`` compile (using edX UX Pattern Library):
 @import '{path to edX UX PL}/sass/utilities/variables';
 @import '{path to edX UX PL}/sass/utilities/mixins';
 @import '{path to edX UX PL}/sass/utilities/helpers';
+@import '{path to edX UX PL}/sass/utilities/normalize';
+@import '{path to edX UX PL}/sass/utilities/reset';
+@import '{path to edX UX PL}/sass/utilities/typography';
 
 @import 'utilities';
-
-// ------------------------------
-// #BASE
-// ------------------------------
-@import '{path to edX UX PL}/sass/base/normalize';
-@import '{path to edX UX PL}/sass/base/reset';
-@import '{path to edX UX PL}/sass/base/typography';
-
-@import 'base';
 
 // ------------------------------
 // #COMPONENTS
@@ -837,7 +831,6 @@ Example ``themes/[theme-name]/[application-name]-main-ltr.scss`` compile (overri
 // #THEME
 // ------------------------------
 @import 'utilities'; // variable and utility configuration
-@import 'base';
 @import 'components';
 @import 'layouts';
 @import 'views';
