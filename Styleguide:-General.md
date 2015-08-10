@@ -35,6 +35,7 @@ Per application, we adhere to the following Front-End directory structure, with 
 ...
 ├── static
 |   └── vendor                       // vendor packages
+|   └── edx-ux-pattern-library        // edX UX Pattern Library source
 |   └── vendor-extensions            // customizations to vendor packages
 |   └── css
 |   |   └── main.css                 // compiled css
