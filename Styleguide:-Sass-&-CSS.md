@@ -639,30 +639,23 @@ Here's an example:
 
 ```
 [pattern-library]
-├── static
-|   └── vendor                       // vendor packages
-|   └── vendor-extensions            // customizations to vendor packages
-|   └── sass
-|   |   └── base                     // set up, and reset
-|   |   └── components               // atomic, elemental, and molecular-level UI
-|   |   └── layouts                  // grid, canned layouts, layout-based rules
-|   |   └── utilities                // variables, helpers, shame + developer-based overrides
-|   |   └── views                    // page/view specifics
+├── sass
+|   └── utilities                // variables, helpers, functions, and configuration
+|   └── components               // atomic, elemental, and molecular-level UI
 ...
 [application-name]
 ├── static
-|   └── vendor                       // vendor packages
-|   └── vendor-extensions            // customizations to vendor packages
 |   └── css
 |   |   └── main-ltr.css             // compiled LTR css
 |   |   └── main-rtl.css             // compiled RTL css
 |   └── sass
-|   |   └── base                     // set up, and reset
+|   |   └── utilities                // variables, helpers, set up, and reset
 |   |   └── components               // atomic, elemental, and molecular-level UI
 |   |   └── layouts                  // grid, canned layouts, layout-based rules
-|   |   └── utilities                // variables, helpers, shame + developer-based overrides
 |   |   └── views                    // page/view specifics
-|   |   └── main.scss                // main application compile
+|   |   └── overrides                // shame + developer-based overrides
+|   |   └── main-ltr.scss            // main LTR application compile
+|   |   └── main-rtl.scss            // main RTL application compile
 ...
 themes                               // canned/formal themes for application 
 └── [theme-name]                     // individual theme
@@ -687,7 +680,7 @@ We adhere to the following conventions when naming:
 
 * files should be named in all lowercase with ``-`` separating legible words (e.g. ``main-rtl.scss``)
 * Sass partial files (ones to never be compiled on their own) are prefixed with an underscore (e.g. ``_modal.scss``) for native Sass compilation parsing and for a visual cue that the file is not standalone.
-* Main Sass compilation files
+* Main Sass compilation files per app and per layout direction (RTL/LTR)
 * Vendor files that need to be given the ``.scss`` file format (for compilation purposes), should preserve their original file names for easier maintenance and updating
 
 ### Vendor Files
@@ -696,143 +689,97 @@ When using vendor files within our CSS/Sass, we follow [our general vendor rules
 ##### Known/Chosen Vendor Files
 We use the following Front End Development centric utilities and vendors to help with our Sass/CSS:
 
-* [Bourbon](http://bourbon.io/) ([docs](http://bourbon.io/docs/)) - A set of utilities for writing SCSS
-* [Neat](http://neat.bourbon.io/) ([docs](http://thoughtbot.github.io/neat-docs/latest/)) - A responsive-friendly grid framework based upon Bourbon.
-* [normalize](http://necolas.github.io/normalize.css/) - A common and basic CSS reset that makes cross-browser/agent rendering more consistent.
+| Library  | Version | Purpose | 
+| ------------- | ------------- | ------------- |
+| [Bourbon](https://github.com/thoughtbot/bourbon)  | 4.2.3  | basic sass/CSS utilities |
+| [Animate.css](https://github.com/daneden/animate.css)  | 3.3.0 | 4.2.3  | pre-set CSS animations
+| [bi-app-sass](https://github.com/anasnakawa/bi-app-sass)  | latest | right-to-left/left-to-right directional support for layouts |
+| [breakpoint-sass](https://github.com/at-import/breakpoint)  | 2.6.1 | CSS breakpoint/media-query management |
+| [susy](https://github.com/ericam/susy)  | 2.2.5 | Grid configuration and utilities | 
+| [svg4everybody](https://github.com/jonathantneal/svg4everybody)  | 1.0.0 | SVG support across browsers |
+| [normalize.css](https://github.com/necolas/normalize.css)  | 3.0.3 | A common and basic CSS reset that makes cross-browser/agent rendering more consistent. |
 
 #### Vendor CSS + Sass Compilation
 While some vendor CSS files are best left out to a separate asset/reference call when loading a page (through another ``<link>`` element), any vendor Sass/CSS files that our Sass compiled application CSS will benefit from should be included in the compilation. A good example of this is [normalize](http://necolas.github.io/normalize.css/), where both future rules in our styling (both vendor-extensions and everything else) may be dependending on that vendor code being parsed by the browser and being placed in the cascade already. When this is the case, we **do not edit the file, but do edit the file's extension and name to become a Sass partial**, so ``normalize.css`` becomes ``_normalize.scss``.
 
 ### Theming
-Basic and controlled levels of theming (core settings such as colors, typography, etc.) can be set on a per-theme level using the ``_variables.scss`` partial in a configured themes ``static/themes/[theme-name]/sass/`` directory.
+Basic and controlled levels of theming (core settings such as colors, typography, etc.) can be set on a per-theme level using the ``_config.scss`` partial in a configured themes ``/themes/[theme-name]/static/sass/`` directory.
 
-More advanced Sass/CSS overrides to particular parts of the styling/compilation can occur in specific partials (which are always listed at the bottom of each compilation section) in a configured themes ``static/themes/[theme-name]/sass/`` directory. 
+More advanced Sass/CSS overrides to particular parts of the styling/compilation can occur in specific partials (which are always listed at the bottom of each compilation section) in a configured themes ``/themes/[theme-name]/static/sass/`` directory. 
 
 **NOTE:** writing custom overrides for Open edX Sass/CSS is welcome, but not directly supported within the Open edX theming service currently.
 
 ### Main Style Compile
-The main file (usually labelled ``main.scss``) should be the only Sass file from the whole code base not to begin with an underscore. This file should not contain anything but ``@import`` and comments.
+The main file (usually labelled ``main.scss``, ``main-ltr.scss``or ``main-rtl.scss``) should be the only Sass file from the whole code base not to begin with an underscore. This file should not contain anything but ``@import`` and comments.
 
-Example ``main-ltr.scss`` compile (using edX UX Pattern Library): 
+Example ``main-ltr.scss`` (left-to-right layout direction) compile (using edX UX Pattern Library): 
 
 
 ```scss
 // ------------------------------
-// edX [application-name]: Main Style Compile
+// edX [application-name: Main Style Compile
 
 // About: Sass compile for the edX [application-name]. This does not contain styles for other edX products/experiences (e.g. account/onboarding).
 
-// NOTE: This is the left to right (LTR) configured style compile. It should mirror main-rtl w/ the exception of bi-app references.
+// ------------------------------
+// #CONFIG
+// ------------------------------
+$layout-direction: ltr;
+@import 'config';
 
 // ------------------------------
-// #VENDOR
+// #LIB - PATTERN-LIBRARY
 // ------------------------------
-@import '{path to static vendor packages}/bourbon/bourbon';
-@import '{path to static vendor packages}/susy/susy';
-@import '{path to static vendor packages}/breakpoint/breakpoint';
-@import '{path to static vendor packages}/bi-app/bi-app-ltr';   // LTR support
+@import '{path to edx-pattern-library Bower package}/pattern-library/sass/edx-pattern-library';
 
 // ------------------------------
-// #UTILITIES
+// #EXTENSIONS
 // ------------------------------
-@import '{path to edX UX PL}/sass/utilities/variables-ltr';
-
-// ------------------------------
-// #BUILD
-// ------------------------------
-@import 'build';                                         // shared compile/build order for both LTR and RTL UI
-```
-
-#### Example _build.scss Partial
-```scss
-// ------------------------------
-// edX [application-name]: Shared Build Compile
-
-// About: About: Sass compile for [application-name] elements that are shared between LTR and RTL UI. Configuration and vendor specific imports happen before this shared set of imports are compiled in the main-*.scss files.
-
-// ------------------------------
-// #UTILITIES
-// ------------------------------
-@import '{path to edX UX PL}/sass/utilities/functions';
-@import '{path to edX UX PL}/sass/utilities/variables';
-@import '{path to edX UX PL}/sass/utilities/mixins';
-@import '{path to edX UX PL}/sass/utilities/helpers';
-@import '{path to edX UX PL}/sass/utilities/normalize';
-@import '{path to edX UX PL}/sass/utilities/reset';
-@import '{path to edX UX PL}/sass/utilities/typography';
-
 @import 'utilities';
-
-// ------------------------------
-// #COMPONENTS
-// ------------------------------
-@import '{path to edX UX PL}/sass/components/colors';
-@import '{path to edX UX PL}/sass/components/buttons';
-@import '{path to edX UX PL}/sass/components/headings';
-@import '{path to edX UX PL}/sass/components/copy';
-@import '{path to edX UX PL}/components/carousel';
-@import '{path to edX UX PL}/components/cover';
-@import '{path to edX UX PL}/components/dropdown';
-@import '{path to edX UX PL}/components/forms';
-...
 @import 'components';
-
-// ------------------------------
-// #LAYOUTS
-// ------------------------------
-@import '{path to edX UX PL}/pattern-library/layouts/grid';
-@import '{path to edX UX PL}/pattern-library/layouts/navigation';
-@import '{path to edX UX PL}/pattern-library/layouts/header';
-@import '{path to edX UX PL}/layouts/footer';
-@import '{path to edX UX PL}/layouts/sidebar';
-...
 @import 'layouts';
-
-// ------------------------------
-// #VIEWS
-// ------------------------------
-@import '{path to edX UX PL}/views/admin';
-@import '{path to edX UX PL}/views/home';
-@import '{path to edX UX PL}/views/login';
-@import '{path to edX UX PL}/views/register';
-...
 @import 'views';
-
-// ------------------------------
-// #CONTEXTS
-// ------------------------------
 @import 'print';
-
-// ------------------------------
-// #SHAME
-// ------------------------------
-@import 'utilities/developers';
-@import 'utilities/shame';
 @import 'overrides';
 ```
 
+**Note**: the ``#EXTENSIONS`` in the import above cover the following aspects:
+
+* ``utilities`` - configuration, functions, variables, mixins, and general helpers for rendering.
+* ``components`` - styling for specific UI components ranging from global to modular.
+* ``layouts`` - styling for generic layouts and responsive support.
+* ``views`` - styling for specific views.
+* ``print`` - styling for print-specific context.
+* ``overrides`` -  Additional sass rules that must come at the end of the compilation for overriding purposes - either for temporary/specific developer styling needs or for known poorly scoped/written styling (aka shame CSS)
+
+
+
 #### Compiling a Theme on Top of an Application's Sass
-Example ``themes/[theme-name]/[application-name]-main-ltr.scss`` compile (overriding application-main.css): 
+Example ``/themes/[theme-name]/[application-name]/main-ltr.scss`` compile (overriding ``application/main-ltr.css``): 
 
 ```scss
 // ------------------------------
-// edX [application-name]: Main Style Compile
+// [theme-name] [application-name]: Main Style Compile
 
-// About: Sass compile for the edX [application-name]. This does not contain styles for other edX products/experiences (e.g. account/onboarding).
+// About: Sass compile for the [theme-name] thene of [application-name].
 
 // ------------------------------
-// #THEME
+// #THEME - CONFIG
 // ------------------------------
-@import 'utilities'; // variable and utility configuration
-@import 'components';
-@import 'layouts';
-@import 'views';
-@import 'overrides'; // specific overrides
+@import 'config'; // variable and utility configuration
 
 // ------------------------------
 // #CORE APPLICATION
 // ------------------------------
-@import '[path to application-name]/[application-name]-main-ltr'; // application's main Sass (with configuration set with !default flags)
+@import '[path to application-name]/main-ltr'; // application's main Sass (with configuration set with !default flags)
+
+// ------------------------------
+// #THEME - OVERRIDES
+// ------------------------------
+@import 'components';
+@import 'layouts';
+@import 'views';
+@import 'overrides'; // specific overrides
 ```
 
 - - -
@@ -1082,7 +1029,13 @@ When possible, we should apply archetype layouts to each view using a class on t
 #### Right to Left (RTL) Support
 We are using [Bi-App Sass](http://anasnakawa.github.io/bi-app-sass/) to help reverse the layout of our UI for languages that read right to left. The primary css properties that are involved in flipping are ``float``, ``margin``, ``padding``, ``text-align``, ``positioning``, ``border-left`` and ``border-right``. When using these properties, we confirm if these properties need to be flipped for right-to-left languages. If so, use the bi-app mixins instead of the regular property: value syntax. For instructions on usage, check the [bi-app readme](https://github.com/anasnakawa/bi-app-sass/blob/master/README.md).
 
-In addition to referencing the Bi-App Sass methods, we must import the correct Bi-App direction based on either RTL or LTR support in our main application compilation file with the proper suffix attached to the file:
+In addition to referencing the Bi-App Sass methods, we must import the correct Bi-App direction based on either RTL or LTR support in our main application compilation file with the proper suffix attached to the file. This is now done by the ``edx-pattern-library`` package by default when you import into your app's Sass compilation.
+
+**NOTE:** You however still do have to set a ``layout-direction`` Sass variable to one of two values in your main application's compilation:
+
+* ``ltr`` - left-to-right direction
+* ``rtl`` - right-to-left direction
+
 
 Example ``main-ltr.scss`` compile: 
 
@@ -1090,23 +1043,27 @@ Example ``main-ltr.scss`` compile:
 // ------------------------------
 // edX [application-name]: Main Style Compile - LTR
 
-// About: Sass compile for the edX [application-name],with Left to Right support. This does not contain styles for other edX products/experiences (e.g. account/onboarding). This should come before any vendor extensions or any application-centric Sass.
+// About: Sass compile for [application-name]. This does not contain styles for other edX products/experiences (e.g. account/onboarding).
 
 // ------------------------------
-// #VENDOR
+// #CONFIG
 // ------------------------------
-@import '../vendor/bourbon/bourbon';
-@import '../vendor/neat/neat';
-@import '../vendor/jquery-ui';
-@import '../vendor/bi-app/bi-app-ltr';    // LTR support
-...
-@import '../vendor-extensions/jquery-ui';
-...
+$layout-direction: ltr;
+@import 'config';
 
 // ------------------------------
-// #UTILITIES
+// #LIB - PATTERN-LIBRARY
 // ------------------------------
-...
+@import '../../../pattern-library/sass/edx-pattern-library';
+
+// ------------------------------
+// #EXTENSIONS
+// ------------------------------
+@import 'utilities';
+@import 'components';
+@import 'layouts';
+@import 'views';
+@import 'overrides';
 ```
 
 Example ``main-rtl.scss`` compile: 
@@ -1115,23 +1072,27 @@ Example ``main-rtl.scss`` compile:
 // ------------------------------
 // edX [application-name]: Main Style Compile - RTL
 
-// About: Sass compile for the edX [application-name],with Right to Left support. This does not contain styles for other edX products/experiences (e.g. account/onboarding). This should come before any vendor extensions or any application-centric Sass.
+// About: Sass compile for [application-name]. This does not contain styles for other edX products/experiences (e.g. account/onboarding).
 
 // ------------------------------
-// #VENDOR
+// #CONFIG
 // ------------------------------
-@import '../vendor/bourbon/bourbon';
-@import '../vendor/neat/neat';
-@import '../vendor/jquery-ui';
-@import '../vendor/bi-app/bi-app-rtl';    // RTL support
-...
-@import '../vendor-extensions/jquery-ui';
-...
+$layout-direction: rtl;
+@import 'config';
 
 // ------------------------------
-// #UTILITIES
+// #LIB - PATTERN-LIBRARY
 // ------------------------------
-...
+@import '../../../pattern-library/sass/edx-pattern-library';
+
+// ------------------------------
+// #EXTENSIONS
+// ------------------------------
+@import 'utilities';
+@import 'components';
+@import 'layouts';
+@import 'views';
+@import 'overrides';
 ```
 
 ### Responsive Breakpoints
@@ -1142,10 +1103,16 @@ At this point, any naming convention that makes crystal clear that a design is n
 ```scss
 // Example: Yep
 $breakpoints: (
-    'medium':   (min-width: 800px),
-    'large':    (min-width: 1000px),
-    'huge':     (min-width: 1200px),
+    'medium':       (min-width: 800px),
+    'large':        (min-width: 1000px),
+    'huge':         (min-width: 1200px),
 );
+
+// Example: Yep
+$bp-screen-sm:      320px !default;
+$bp-screen-md:      768px !default;
+$bp-screen-lg:      1024px !default;
+$bp-screen-xl:      1280px !default;
 
 // Example: Nope
 $breakpoints: (
