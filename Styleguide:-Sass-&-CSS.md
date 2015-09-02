@@ -649,6 +649,8 @@ Here's an example:
 |   |   └── main-ltr.css             // compiled LTR css
 |   |   └── main-rtl.css             // compiled RTL css
 |   └── sass
+|   |   └── config                   // overrides to preset/!default edx-pattern-library variables
+|   |   └── lib                      // third party dependencies and libraries import
 |   |   └── utilities                // variables, helpers, set up, and reset
 |   |   └── components               // atomic, elemental, and molecular-level UI
 |   |   └── layouts                  // grid, canned layouts, layout-based rules
@@ -728,8 +730,9 @@ $layout-direction: ltr;
 @import 'config';
 
 // ------------------------------
-// #LIB - PATTERN-LIBRARY
+// #LIB
 // ------------------------------
+@import 'lib';
 @import '{path to edx-pattern-library Bower package}/pattern-library/sass/edx-pattern-library';
 
 // ------------------------------
@@ -751,8 +754,6 @@ $layout-direction: ltr;
 * ``views`` - styling for specific views.
 * ``print`` - styling for print-specific context.
 * ``overrides`` -  Additional sass rules that must come at the end of the compilation for overriding purposes - either for temporary/specific developer styling needs or for known poorly scoped/written styling (aka shame CSS)
-
-
 
 #### Compiling a Theme on Top of an Application's Sass
 Example ``/themes/[theme-name]/[application-name]/main-ltr.scss`` compile (overriding ``application/main-ltr.css``): 
