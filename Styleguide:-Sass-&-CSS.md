@@ -50,6 +50,7 @@ In general, edX styling should adhere to:
 * ideally, 100-characters wide lines;
 * properly written multi-line CSS rules (one rule per line);
 * meaningful use of whitespace (breaking up sections/ different definitions, legibility of comments, etc.);
+* no trailing whitespace on lines;
 * multiple selectors display related selectors on the same line; unrelated selectors on new lines;
 * a space before any opening brace (``{``);
 * properties and values on the same line;
@@ -84,6 +85,8 @@ In general, edX styling should adhere to:
     display: block; overflow: hidden; padding: 0 1rem;
 }
 ```
+
+**Tip: If using Sublime Text 2/3, set the `translate_tabs_to_spaces`, `ensure_newline_at_eof_on_save`, and `trim_trailing_white_space_on_save` options to `true` in your user preferences.**
 
 ### Sass specifically
 Adding to those CSS-related guidelines, we want to pay attention to:
