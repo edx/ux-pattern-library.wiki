@@ -25,7 +25,7 @@ This document is supplemental to our main styleguides:
 ## Other accessibility considerations
 * [Hiding content](#hiding-content)
 * [Using images: DOM or CSS?](#css-dom-images)
-* [Embrace the focus ring](#focus-indicator)
+* [Embrace the focus ring](#-embrace-the-focus-ring)
 * [Don't over-engineer](#overoveroverengineered)
 
 ---
