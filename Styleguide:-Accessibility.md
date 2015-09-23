@@ -387,7 +387,7 @@ If the images are purely decorative, they can be shown using CSS. If a decorativ
 ## <a href="#focus-indicator"></a> Embrace the focus ring
 The focus ring (the blue glow or dotted line that appears on buttons, links, or anything that has focus) is extremely important to people who rely on the keyboard to navigate. It indicates where focus is! Many designers disable or downplay the focus indicator, but this severely limits the ability to use a keyboard effectively and hurts the overall user experience.
 
-We recommend leaving the styles alone and letting the browsers determine how they are displayed. If you feel strongly against the native browser styling of the outline and a focused state, you may re-style the focus (keeping in mind existing application focus style standards and options), but under no circumstances are you to remove it.
+We recommend leaving the styles alone and letting the browsers determine how they are displayed. If you feel strongly against the native browser styling of the outline and a focused state, you may re-style the focus (keeping in mind existing application focus style standards and options), but under no circumstances should you remove it.
 ```scss
 // Example: nope
 :focus {
@@ -398,11 +398,11 @@ We recommend leaving the styles alone and letting the browsers determine how the
 :focus {
     outline: 2px solid yellow;
 }
-
-// Example: Yep (just use the browser default)
-:focus {
-}
 ```
+
+### Using What-Input to determine focus
+
+We are utilizing the [What Input JavaScript plugin](https://github.com/ten1seven/what-input) which monitors the input device (keyboard, mouse, finger) used for interactions and allows us to customize the experience accordingly. For example, if a user is Tabbing through the interface with a keyboard we want focus indicators to appear on everything. But if a user is interacting with a mouse, we may want to hide the focus indicators. This plugin allows us to design the perfect experience for every user.
 - - -
 
 ## <a href="#overoveroverengineered"></a> Don't over-engineer
