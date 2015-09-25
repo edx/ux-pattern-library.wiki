@@ -286,6 +286,9 @@ Some utilities we leverage include:
 * [Neat](http://neat.bourbon.io/) - for grid implementation/management
 
 
+#### Margin/Visual Space
+We prefer that larger visual spacing within a layout be set in one consistent single direction. This means always use ``margin-bottom`` or ``padding-bottom`` to push items down the page/view, and ``margin-left`` or ``padding-left`` to push them across the page (See RTL best practices for the latter case).
+
 ### Colors
 In order to make colors as simple as they can be, my advice would be to respect the following order of preference for color formats:
 
