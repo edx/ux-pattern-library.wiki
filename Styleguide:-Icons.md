@@ -217,4 +217,27 @@ Once you've downloaded your updated icon font set, simply upload
 the individual files or folders to the platform, overwriting any 
 existing files if desired.
 
+### Updating the icon variables
+
+Next, you'll want to find the CSS file with all of the font icon 
+variables (likely `edx-icons.css`) and copy the icon styles. Then, 
+paste those styles into `/pattern-library/sass/components/_icons.scss` 
+overwriting the previous matching rules.
+
+For specificity, we'll want to add the name of our icon class to 
+the front of each `.icon`. An example of this can be seen on the 
+[pattern library file](https://github.com/edx/ux-pattern-library/blob/master/pattern-library/sass/components/_icons.scss) 
+of the same.
+
+An example would be:
+```
+.icon-pencil:before
+```
+__before__
+
+```
+.edx-icon .icon-pencil:before
+```
+__after__
+
 And that's it, enjoy!
