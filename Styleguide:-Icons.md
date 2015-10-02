@@ -97,6 +97,7 @@ available. This is the simplest to implement.
     <span class="text">Edit</span>
 </span>
 ```
+_HTML_
 
 If the icon font - `fa-pencil` - doesn't load, the text "Edit" will 
 appear instead, allowing this action to continue to be useful and 
@@ -113,14 +114,14 @@ available.
     <span class="text">Edit</span>
 </span>
 ```
-__Markup__
+_HTML_
 
 ```
 .fa-pencil {
     background: url('path/to/pencil.svg') center center no-repeat;
 }
 ```
-__CSS__
+_CSS_
 
 #### Fallback with a glyph
 
@@ -134,19 +135,19 @@ glyph tables online.
     <span class="text">Edit</span>
 </span>
 ```
-__Markup__
+_HTML_
 
 ```
 .fa-pencil {
     content: "\uE265";
 }
 ```
-__CSS__
+_CSS_
 
 ### Initialization script
 
 All of this is initialized by a final piece of JavaScript that 
-should be loaded __after__ the previous scripts. If using Require, 
+should be loaded _after_ the previous scripts. If using Require, 
 then you'll want to define the above scripts at the top as 
 dependencies.
 
@@ -161,6 +162,7 @@ define([
     });
 });
 ```
+_the initialization script_
 
 ### RequireJS
 
@@ -186,8 +188,8 @@ edx-icons
 |-- edx-icons.woff
 |-- selection.json
 ```
-The TTF and WOFF files are the actual icon fonts. The third file 
-is the stored settings for our customized build.
+_The TTF and WOFF files are the actual icon fonts. The third file 
+is the stored settings for our customized build._
 
 Navigate to [Icomoon's free online app](https://icomoon.io/app/#/select) 
 and click "Import Icons" in the top header bar. You will be 
@@ -234,11 +236,11 @@ An example would be:
 ```
 .icon-pencil:before
 ```
-__before__
+_before_
 
 ```
 .edx-icon .icon-pencil:before
 ```
-__after__
+_after_
 
 And that's it, enjoy!
