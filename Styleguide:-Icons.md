@@ -71,8 +71,9 @@ If the browser is capable (and in almost every instance they will be
 The second library consists of a simple CSS and JS file. The JS file 
 leverages the custom Modernizr and attempts to render a few random 
 glyphs from the specified font name. If this test passes, a third 
-class is appendd to the `html` element - the name of the icon font 
-we're using (i.e., `fontawesome`).
+class is appenddd to the `html` element - the name of the icon font 
+we're using (i.e., `fontawesome` in the platform and `edx-icons` in 
+the pattern library).
 
 The CSS file then handles the display of the icons based on a number 
 of markup use cases, which I'll explain next.
