@@ -1,6 +1,7 @@
 # General
 
 This document is supplemental to our main styleguides:
+
 * [General Front End Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-General)
 * [Accessibility Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Accessibility)
 * [HTML Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-HTML)
@@ -8,76 +9,212 @@ This document is supplemental to our main styleguides:
 * [Sass & CSS Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Sass-&-CSS)
 * [JavaScript Styleguide](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-JavaScript)
 
----
+Additionally, there are two main sections you should focus on:
 
-## Icon fonts in general
-
-Icons are used to make certain actions more visible at-a-glance and can sometimes reduce on-screen clutter and wordiness. Icon fonts are a relatively new method that use scalable images (very similar to fonts) instead of pixel graphics. Some advantages of icon fonts are that they use many of the same CSS styles as fonts, such as size, color, line-height, etc.
-
-When using icon fonts in your markup, consider its purpose as there are different use cases, each with different accessibility practices.
-
-Misusing icon fonts and not being mindful of users with disabilities or other impairments, may severely hurt the user experience and usability of the interface.
-
-## EdX icon fonts
-
-EdX uses a custom set of icon fonts built using the Icomoon service. Icomoon is a free service that offers various collections of free-to-use icon fonts with which you can build a customized set. In addition to creating a custom set of icons, Icomoon lets you manage them at any time. We chose Icomoon because it offers SVGs in addition to normal CSS-based icon fonts, which are more accessible.
-
-## Using icon fonts
-
-Find out how to use icon fonts by selecting from the following use cases:
-* [Icons by themselves (no accompanying text)](#icons-by-themselves)
-* [Icons with accompanying text](#icons-with-text)
-
-### <a name="icons-by-themselves"></a> Icons by themselves
-
-#### Example
-
-![edX social media icons](http://i.imgur.com/MfCa6RE.png?1)
-
-#### Code
-
-```
-...
-<a href="http://www.twitter.com">
-    <svg class="icon icon-twitter"><use xlink:href="svgdefs.svg#icon-twitter-square"></use></svg>
-    <span class="icon-text sr-only">Twitter</span
-</a>
-...
-```
-#### Explanation
-
-Non-sighted users won't be able to see these icons so having text in the markup that can be read with a screen reader is needed. Provide appropriate `sr-only` text that describes the icon. It is this text that is announced in place of the visual icon. In this case, a screenreader may read:
-
-_"Link, Twitter"_
-
-
-- - -
-
-### <a name="icons-with-text"></a> Icons with text
-
-#### Example
-
-![An icon with visible text](http://i.imgur.com/wYMIEwh.png?1)
-
-#### Code
-
-```
-<button>
-    <svg class="icon icon-pencil"><use xlink:href="svgdefs.svg#icon-pencil"></use></svg>
-    <span class="icon-text">Write a review</span>
-</button>
-```
-
-#### Explanation
-
-This example is very similar to the previous one, except we're not hiding the icon text visually.
+* [Using icon fonts](#using-icon-fonts)
+* [Updating the icon font set](#updating-font-set)
 
 ---
 
-## Best practices
+## <a name="using-icon-fonts"></a> Using icon fonts
 
-We encourage you to follow these guidelines when using icon fonts in your interfaces:
-* always include accompanying text with your icon
-* use the `sr-only` class on the accompanying text if you want only the icon to be displayed
-* make sure your icon text clearly describes the visual icon and make sure it would make sense on its own
-* remove the `title` attribute from inline SVGs if one is present (we don't want to overwhelm or confuse users with icon meanings; we want to rely on our inline `icon-text` instead)
+Icons are used to make certain actions more visible at-a-glance 
+and can sometimes reduce on-screen clutter and wordiness. Icon 
+fonts are a relatively new method that use scalable images (very 
+similar to fonts) instead of pixel graphics. Some advantages of 
+icon fonts are that they use many of the same CSS styles as fonts, 
+such as size, color, line-height, etc.
+
+When using icon fonts in your markup, consider its purpose as 
+there are different use cases, each with different accessibility 
+practices.
+
+Misusing icon fonts and not being mindful of users with 
+disabilities or other impairments, may severely hurt the user 
+experience and usability of the interface.
+
+We've implemented a new, fully accessible method of using icon fonts 
+in our platform. Much of the usage will look familiar as we still 
+rely on our Font Awesome 4.3 set of CSS class-based icons. However, 
+we now offer a graceful fallback for instances where either the icon 
+font doesn't load, or when users specifically choose to not let them 
+load. This brief guide will introduce our new method to you and show 
+you some simple markup to get up and running.
+
+### EdX icon fonts
+
+EdX uses a custom set of icon fonts built using the Icomoon 
+service. Icomoon is a free service that offers various collections 
+of free-to-use icon fonts with which you can build a customized 
+set. In addition to creating a custom set of icons, Icomoon lets 
+you manage them at any time. We chose Icomoon because it offers a 
+number of different font filetypes in addition to normal CSS-based 
+icon fonts, giving us more accessible options.
+
+### Additional libraries
+
+In addition to our Font Awesome 4.3 set of icons, we are utilizing 
+a custom [Modernizr](http://modernizr.org) which determines if the 
+browser can actually process `@font-face` CSS rules. We're also 
+using [A Font Garde](https://github.com/filamentgroup/a-font-garde), 
+a small CSS and JS file offered by The Filament Group.
+
+#### Modernizr
+
+The custom version of Modernizr we are using simply checks if the 
+browser is capable of a) `@font-face` and b) `generated content`. 
+If the browser is capable (and in almost every instance they will be
+) two classes are appended to the `html` element indicating as such.
+
+#### A Font Garde
+
+The second library consists of a simple CSS and JS file. The JS file 
+leverages the custom Modernizr and attempts to render a few random 
+glyphs from the specified font name. If this test passes, a third 
+class is appendd to the `html` element - the name of the icon font 
+we're using (i.e., `fontawesome`).
+
+The CSS file then handles the display of the icons based on a number 
+of markup use cases, which I'll explain next.
+
+### Options
+
+You have three options:
+
+* fallback with text
+* fallback with an image
+* fallback with a glyph
+
+#### Fallback with text
+
+In this case, text is used in place of the icon font if it isn't 
+available. This is the simplest to implement.
+
+```
+<span class="icon-fallback-text">
+    <span class="icon fa fa-pencil" aria-hidden="true"></span>
+    <span class="text">Edit</span>
+</span>
+```
+
+If the icon font - `fa-pencil` - doesn't load, the text "Edit" will 
+appear instead, allowing this action to continue to be useful and 
+make sense.
+
+#### Fallback with an icon
+
+Here, we'll leverage CSS background images if the icon font isn't 
+available.
+
+```
+<span class="icon-fallback-img">
+    <span class="icon fa fa-pencil" aria-hidden="true"></span>
+    <span class="text">Edit</span>
+</span>
+```
+__Markup__
+
+```
+.fa-pencil {
+    background: url('path/to/pencil.svg') center center no-repeat;
+}
+```
+__CSS__
+
+#### Fallback with a glyph
+
+Finally, you may use a unicode glyph as a fallback, but only if an 
+appropriate and similar glyph is avialable. You can find unicode 
+glyph tables online.
+
+```
+<span class="icon-fallback-glyph">
+    <span class="icon fa fa-pencil" aria-hidden="true"></span>
+    <span class="text">Edit</span>
+</span>
+```
+__Markup__
+
+```
+.fa-pencil {
+    content: "\uE265";
+}
+```
+__CSS__
+
+### Initialization script
+
+All of this is initialized by a final piece of JavaScript that 
+should be loaded __after__ the previous scripts. If using Require, 
+then you'll want to define the above scripts at the top as 
+dependencies.
+
+```
+define([
+    'afontgarde.js'
+    ], function() {
+
+    AFontGarde('fontawesome', { // font icon font family
+        // Check a few random icons to see if our font loads
+        glyphs: '\uE621\uE622\uE623'
+    });
+});
+```
+
+### RequireJS
+
+Finally, all of these are RequireJS ready.
+
+Enjoy!
+
+---
+
+## <a name="updating-font-set"></a> Updating the icon font set
+
+We've custom built our set of icons to provide nearly every useful 
+option that may exist. But, if you need an icon that isn't in this 
+set, or if you find yourself wanting to slim down the set to save 
+weight, doing so is easy.
+
+### Using the Icomoon service
+
+Our font icon set contains the following files:
+```
+edx-icons
+|-- edx-icons.ttf
+|-- edx-icons.woff
+|-- selection.json
+```
+The TTF and WOFF files are the actual icon fonts. The third file 
+is the stored settings for our customized build.
+
+Navigate to [Icomoon's free online app](https://icomoon.io/app/#/select) 
+and click "Import Icons" in the top header bar. You will be 
+prompted to upload your settings file. Find `selection.json` on the 
+system and upload it to the app.
+
+The screen will update, automatically loading and selecting all of 
+the icons in our set.
+
+You can click an icon that is already selected to remove it from the 
+set, or search for additional icons to add to the set. It is 
+important to note that you may add icons from a number of different 
+font icon packs; you aren't limited to the Font Awesome pack.
+
+At the bottom of the screen are three buttons: "Generate SVG, PNG, PDF", 
+"Selection (number)", and "Generate Font". To generate individual 
+image files, click the first button. While we don't include images 
+in our pattern library, this option is important should you wish to 
+use the A Font Garde fallback method of an image instead of a glyph 
+or text.
+
+To generate the font files click the third button.
+
+Both options allow you further define and customize your icon font 
+set, but this JSON file should pre-set all of that for you.
+
+Once you've downloaded your updated icon font set, simply upload 
+the individual files or folders to the platform, overwriting any 
+existing files if desired.
+
+And that's it, enjoy!
