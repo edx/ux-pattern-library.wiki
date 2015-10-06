@@ -91,13 +91,13 @@ You have three options:
 In this case, text is used in place of the icon font if it isn't 
 available. This is the simplest to implement.
 
+**HTML**
 ```
 <span class="icon-fallback-text">
     <span class="icon fa fa-pencil" aria-hidden="true"></span>
     <span class="text">Edit</span>
 </span>
 ```
-_HTML_
 
 If the icon font - `fa-pencil` - doesn't load, the text "Edit" will 
 appear instead, allowing this action to continue to be useful and 
@@ -108,20 +108,20 @@ make sense.
 Here, we'll leverage CSS background images if the icon font isn't 
 available.
 
+**HTML**
 ```
 <span class="icon-fallback-img">
     <span class="icon fa fa-pencil" aria-hidden="true"></span>
     <span class="text">Edit</span>
 </span>
 ```
-_HTML_
 
+**CSS**
 ```
 .fa-pencil {
     background: url('path/to/pencil.svg') center center no-repeat;
 }
 ```
-_CSS_
 
 #### Fallback with a glyph
 
@@ -129,20 +129,20 @@ Finally, you may use a unicode glyph as a fallback, but only if an
 appropriate and similar glyph is avialable. You can find unicode 
 glyph tables online.
 
+**HTML**
 ```
 <span class="icon-fallback-glyph">
     <span class="icon fa fa-pencil" aria-hidden="true"></span>
     <span class="text">Edit</span>
 </span>
 ```
-_HTML_
 
+**CSS**
 ```
 .fa-pencil {
     content: "\uE265";
 }
 ```
-_CSS_
 
 ### Initialization script
 
@@ -233,14 +233,15 @@ the front of each `.icon`. An example of this can be seen on the
 of the same.
 
 An example would be:
+
+**before**
 ```
 .icon-pencil:before
 ```
-_before_
 
+**after**
 ```
 .edx-icon .icon-pencil:before
 ```
-_after_
 
 And that's it, enjoy!
