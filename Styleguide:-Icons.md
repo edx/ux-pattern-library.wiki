@@ -244,4 +244,10 @@ An example would be:
 .edx-icon .icon-pencil:before
 ```
 
+## Protip: testing your fallbacks
+
+The best way to test to see if your fallbacks work is to disallow your browser from using CSS-supplied font families and a single font family for everything. Firefox allows you to do this easily by navigating to `Preferences` -> `Content` and clicking "Advanced" next to Fonts & Colors. Once there, uncheck the checkbox that says "Allow pages to choose their own fonts, instead of my selections above".
+
+By default all fonts on the site will load in Times New Roman (or whatever font you've got it set to), preventing alternate font families from being loaded, forcing the icon fonts to use their fallbacks.
+
 And that's it, enjoy!
