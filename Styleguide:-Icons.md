@@ -103,7 +103,7 @@ If the icon font - `fa-pencil` - doesn't load, the text "Edit" will
 appear instead, allowing this action to continue to be useful and 
 make sense.
 
-#### Fallback with an icon
+#### Fallback with an image
 
 Here, we'll leverage CSS background images if the icon font isn't 
 available.
