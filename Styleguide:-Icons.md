@@ -94,12 +94,12 @@ available. This is the simplest to implement.
 **HTML**
 ```
 <span class="icon-fallback-text">
-    <span class="icon fa fa-pencil" aria-hidden="true"></span>
+    <span class="icon icon-pencil" aria-hidden="true"></span>
     <span class="text">Edit</span>
 </span>
 ```
 
-If the icon font - `fa-pencil` - doesn't load, the text "Edit" will 
+If the icon font - `icon-pencil` - doesn't load, the text "Edit" will 
 appear instead, allowing this action to continue to be useful and 
 make sense.
 
@@ -111,14 +111,14 @@ available.
 **HTML**
 ```
 <span class="icon-fallback-img">
-    <span class="icon fa fa-pencil" aria-hidden="true"></span>
+    <span class="icon icon-pencil" aria-hidden="true"></span>
     <span class="text">Edit</span>
 </span>
 ```
 
 **CSS**
 ```
-.fa-pencil {
+.icon-pencil {
     background: url('path/to/pencil.svg') center center no-repeat;
 }
 ```
@@ -132,14 +132,14 @@ glyph tables online.
 **HTML**
 ```
 <span class="icon-fallback-glyph">
-    <span class="icon fa fa-pencil" aria-hidden="true"></span>
+    <span class="icon icon-pencil" aria-hidden="true"></span>
     <span class="text">Edit</span>
 </span>
 ```
 
 **CSS**
 ```
-.fa-pencil {
+.icon-pencil {
     content: "\uE265";
 }
 ```
