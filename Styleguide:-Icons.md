@@ -80,11 +80,24 @@ of markup use cases, which I'll explain next.
 
 ### Options
 
-You have three options:
+You have four options:
 
+* purely decorative; no fallback
 * fallback with text
 * fallback with an image
 * fallback with a glyph
+
+#### No fallback (the icon is purely decorative)
+
+In some cases you may have an icon alongside text. An example might be a button with a trash can icon and text "Delete". Since there is visible text that describes the action, a fallback for the icon isn't necessary.
+
+**HTML**
+```
+<span class="icon-fallback-text">
+    <span class="icon icon-pencil" aria-hidden="true"></span>
+    <span class="text">Edit</span>
+</span>
+```
 
 #### Fallback with text
 
@@ -93,7 +106,7 @@ available. This is the simplest to implement.
 
 **HTML**
 ```
-<span class="icon-fallback-text">
+<span class="icon-fallback icon-fallback-text">
     <span class="icon icon-pencil" aria-hidden="true"></span>
     <span class="text">Edit</span>
 </span>
@@ -110,7 +123,7 @@ available.
 
 **HTML**
 ```
-<span class="icon-fallback-img">
+<span class="icon-fallback icon-fallback-img">
     <span class="icon icon-pencil" aria-hidden="true"></span>
     <span class="text">Edit</span>
 </span>
@@ -126,12 +139,14 @@ available.
 #### Fallback with a glyph
 
 Finally, you may use a unicode glyph as a fallback, but only if an 
-appropriate and similar glyph is avialable. You can find unicode 
+appropriate and similar glyph is available. You can find unicode 
 glyph tables online.
+
+_Note, because unicode glyphs vary from platform to platform, and because screen readers will speak the description (i.e., "black spade") of the glyph, we do not recommend using this method._
 
 **HTML**
 ```
-<span class="icon-fallback-glyph">
+<span class="icon-fallback icon-fallback-glyph">
     <span class="icon icon-pencil" aria-hidden="true"></span>
     <span class="text">Edit</span>
 </span>
@@ -143,6 +158,8 @@ glyph tables online.
     content: "\uE265";
 }
 ```
+
+_Note that omitting the `icon-fallback` class will assume the icon is decorative and not provide a fallback._
 
 ### Initialization script
 
