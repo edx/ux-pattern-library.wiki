@@ -102,7 +102,7 @@ In this case, text is used in place of the icon font if it isn't
 available. This is the simplest to implement.
 
 **HTML**
-```
+```html
 <span class="icon-fallback icon-fallback-text">
     <span class="icon icon-pencil" aria-hidden="true"></span>
     <span class="text">Edit</span>
@@ -119,7 +119,7 @@ Here, we'll leverage CSS background images if the icon font isn't
 available.
 
 **HTML**
-```
+```html
 <span class="icon-fallback icon-fallback-img">
     <span class="icon icon-pencil" aria-hidden="true"></span>
     <span class="text">Edit</span>
@@ -127,7 +127,7 @@ available.
 ```
 
 **CSS**
-```
+```css
 .icon-pencil {
     background: url('path/to/pencil.svg') center center no-repeat;
 }
@@ -142,7 +142,7 @@ glyph tables online.
 _Note, because unicode glyphs vary from platform to platform, and because screen readers will speak the description (i.e., "black spade") of the glyph, we do not recommend using this method._
 
 **HTML**
-```
+```html
 <span class="icon-fallback icon-fallback-glyph">
     <span class="icon icon-pencil" aria-hidden="true"></span>
     <span class="text">Edit</span>
@@ -150,7 +150,7 @@ _Note, because unicode glyphs vary from platform to platform, and because screen
 ```
 
 **CSS**
-```
+```css
 .icon-pencil {
     content: "\uE265";
 }
@@ -165,7 +165,7 @@ should be loaded _after_ the previous scripts. If using Require,
 then you'll want to define the above scripts at the top as 
 dependencies.
 
-```
+```js
 define([
     'afontgarde.js'
     ], function() {
@@ -249,12 +249,12 @@ of the same.
 An example would be:
 
 **before**
-```
+```css
 .icon-pencil:before
 ```
 
 **after**
-```
+```css
 .edx-icon .icon-pencil:before
 ```
 
