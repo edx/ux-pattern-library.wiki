@@ -646,8 +646,8 @@ Here's an example:
 ```
 [pattern-library]
 ├── sass
-|   └── utilities                // variables, helpers, functions, and configuration
-|   └── components               // atomic, elemental, and molecular-level UI
+|   └── global                       // settings, helpers, functions, and resets/foundation
+|   └── patterns                     // atomic, elemental, and molecular-level UI
 ...
 [application-name]
 ├── static
@@ -704,7 +704,6 @@ We use the following Front End Development centric utilities and vendors to help
 | [bi-app-sass](https://github.com/anasnakawa/bi-app-sass)  | latest | right-to-left/left-to-right directional support for layouts |
 | [breakpoint-sass](https://github.com/at-import/breakpoint)  | 2.6.1 | CSS breakpoint/media-query management |
 | [susy](https://github.com/ericam/susy)  | 2.2.5 | Grid configuration and utilities | 
-| [svg4everybody](https://github.com/jonathantneal/svg4everybody)  | 1.0.0 | SVG support across browsers |
 | [normalize.css](https://github.com/necolas/normalize.css)  | 3.0.3 | A common and basic CSS reset that makes cross-browser/agent rendering more consistent. |
 
 #### Vendor CSS + Sass Compilation
@@ -1066,11 +1065,7 @@ $layout-direction: ltr;
 // ------------------------------
 // #EXTENSIONS
 // ------------------------------
-@import 'utilities';
-@import 'components';
-@import 'layouts';
-@import 'views';
-@import 'overrides';
+...
 ```
 
 Example ``main-rtl.scss`` compile: 
@@ -1095,11 +1090,7 @@ $layout-direction: rtl;
 // ------------------------------
 // #EXTENSIONS
 // ------------------------------
-@import 'utilities';
-@import 'components';
-@import 'layouts';
-@import 'views';
-@import 'overrides';
+...
 ```
 
 ### Responsive Breakpoints
@@ -1494,7 +1485,7 @@ If using IE comments, class the html tag with the appropriate version of IE and 
 Never check production-ready files into a codebase's repository including:
 
 * Sass sourcemaps
-* compiled CSS files
+* compiled CSS files (unless it is part of an installable package, a la [the Pattern Library's compiled static CSS](https://github.com/edx/ux-pattern-library/blob/master/pattern-library%2Fcss%2Fedx-pattern-library-ltr.min.css)
 * local editor/project management files
 
 All of these files should be added to either your local global .gitignore file or better yet the edX project's .gitignore file.
