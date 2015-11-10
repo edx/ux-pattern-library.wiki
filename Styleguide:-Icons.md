@@ -92,11 +92,8 @@ You have four options:
 In some cases you may have an icon alongside text. An example might be a button with a trash can icon and text "Delete". Since there is visible text that describes the action, a fallback for the icon isn't necessary.
 
 **HTML**
-```
-<span class="icon-fallback-text">
-    <span class="icon icon-pencil" aria-hidden="true"></span>
-    <span class="text">Edit</span>
-</span>
+```html
+<span class="icon icon-pencil" aria-hidden="true"></span>
 ```
 
 #### Fallback with text
