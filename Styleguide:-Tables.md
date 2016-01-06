@@ -10,9 +10,21 @@ This document is supplemental to our main styleguides:
 
 ---
 
-## Table Usage
+## Tables
+
+Tables are used for displaying tabular data. You can think of them as a way to describe and display data that would make sense in spreadsheet software. Essentially: columns and rows. 
+
+Tables should not be used purely as a means to manage layouts.
 
 ## Table Semantics/Anatomy
+
+### Summaries and Captions
+
+### Table Head and Headers
+
+### Table Rows and Columns
+
+### Table Footer
 
 ## Tables & Responsive Design
 
