@@ -10,10 +10,10 @@ This document is supplemental to our main styleguides:
 
 ---
 
-# Table Usage
+## Table Usage
 
-# Table Semantics/Anatomy
+## Table Semantics/Anatomy
 
-# Tables & Responsive Design
+## Tables & Responsive Design
 
-# Tables & Accessibility
+## Tables & Accessibility
