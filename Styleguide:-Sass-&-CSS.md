@@ -1003,11 +1003,7 @@ We are using [Bi-App Sass](http://anasnakawa.github.io/bi-app-sass/) to help rev
 
 In addition to referencing the Bi-App Sass methods, we must:
 
-1. set a ``$layout-direction`` Sass variable to one of two values in your main application's compilation:
-
-* ``ltr`` - left-to-right direction
-* ``rtl`` - right-to-left direction
-
+1. set a ``$layout-direction`` Sass variable to one of two values in your main application's compilation: ``ltr`` - left-to-right direction or ``rtl`` - right-to-left direction
 2. import the correct Bi-App-Sass direction based on either RTL or LTR support in our main application compilation file with the proper suffix attached to the file. 
 
 Example ``main-ltr.scss`` compile: 
