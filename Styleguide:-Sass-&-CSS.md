@@ -655,30 +655,17 @@ Here's an example:
 |   |   └── main-ltr.css             // compiled LTR css
 |   |   └── main-rtl.css             // compiled RTL css
 |   └── sass
-|   |   └── config                   // overrides to preset/!default edx-pattern-library variables
-|   |   └── lib                      // third party dependencies and libraries import
-|   |   └── utilities                // variables, helpers, set up, and reset
-|   |   └── components               // atomic, elemental, and molecular-level UI
-|   |   └── layouts                  // grid, canned layouts, layout-based rules
-|   |   └── views                    // page/view specifics
-|   |   └── overrides                // shame + developer-based overrides
+|   |   └── _config.scss             // overrides to preset/!default edx-pattern-library variables
+|   |   └── _lib.scss                // third party dependencies and libraries import
+|   |   └── _utilities.scss          // variables, helpers, set up, and reset
+|   |   └── _rtl.scss                // RTL-specific settings and utilities
+|   |   └── _ltr.scss                // LTR-specific settings and utilities
+|   |   └── _components.scss         // atomic, elemental, and molecular-level UI
+|   |   └── _layouts.scss            // grid, canned layouts, layout-based rules
+|   |   └── _views.scss              // page/view specifics
+|   |   └── _overrides.scss          // shame + developer-based overrides
 |   |   └── main-ltr.scss            // main LTR application compile
 |   |   └── main-rtl.scss            // main RTL application compile
-...
-themes                               // canned/formal themes for application 
-└── [theme-name]                     // individual theme
-|   └── static
-|   |   └── css
-|   |   |   └── main-ltr.css         // compiled LTR css
-|   |   |   └── main-rtl.css         // compiled RTL css
-|   |   └── sass
-|   |   |   └── base.scss            // base overrides/additions
-|   |   |   └── components.scss      // components overrides/additions
-|   |   |   └── layouts.scss         // layouts overrides/additions
-|   |   |   └── views.scss           // views overrides/additions
-|   |   |   └── overrides.scss       // ultimate overrides/additions
-|   |   |   └── utilities.scss       // utilities overrides/additions
-|   |   ...
 ```
 
 See the [main style compile section](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Sass-&-CSS#main-style-compile) for an example of how the edX UX Pattern Library is referenced during a Sass compilation.
@@ -710,35 +697,43 @@ We use the following Front End Development centric utilities and vendors to help
 While some vendor CSS files are best left out to a separate asset/reference call when loading a page (through another ``<link>`` element), any vendor Sass/CSS files that our Sass compiled application CSS will benefit from should be included in the compilation. A good example of this is [normalize](http://necolas.github.io/normalize.css/), where both future rules in our styling (both vendor-extensions and everything else) may be dependending on that vendor code being parsed by the browser and being placed in the cascade already. When this is the case, we **do not edit the file, but do edit the file's extension and name to become a Sass partial**, so ``normalize.css`` becomes ``_normalize.scss``.
 
 ### Theming
-Basic and controlled levels of theming (core settings such as colors, typography, etc.) can be set on a per-theme level using the ``_config.scss`` partial in a configured themes ``/themes/[theme-name]/static/sass/`` directory.
+Basic and controlled levels of theming (core settings such as colors, typography, etc. set as Sass variables) can be set on a per-theme level. Please read more about edX's theming options elsewhere.
 
-More advanced Sass/CSS overrides to particular parts of the styling/compilation can occur in specific partials (which are always listed at the bottom of each compilation section) in a configured themes ``/themes/[theme-name]/static/sass/`` directory. 
+More advanced Sass/CSS overrides to particular parts of the styling/compilation can occur in specific partials (which are always listed at the bottom of each compilation section). 
 
 **NOTE:** writing custom overrides for Open edX Sass/CSS is welcome, but not directly supported within the Open edX theming service currently.
 
 ### Main Style Compile
 The main file (usually labelled ``main.scss``, ``main-ltr.scss``or ``main-rtl.scss``) should be the only Sass file from the whole code base not to begin with an underscore. This file should not contain anything but ``@import`` and comments.
 
-Example ``main-ltr.scss`` (left-to-right layout direction) compile (using edX UX Pattern Library): 
+Expanded/Flat example ``main-ltr.scss`` (left-to-right layout direction) compile (using edX UX Pattern Library): 
 
 
 ```scss
 // ------------------------------
-// edX [application-name: Main Style Compile
+// edX Pattern Library Site: Main Style Compile - LTR
 
-// About: Sass compile for the edX [application-name]. This does not contain styles for other edX products/experiences (e.g. account/onboarding).
+// About: Sass compile for the edX Pattern Library Site. This does not contain styles for other edX products/experiences (e.g. account/onboarding).
+
+
+// ------------------------------
+// #CONFIG - layout direction
+// ------------------------------
+@import 'ltr';                                                       // LTR-specifc settings and utilities
+
 
 // ------------------------------
 // #CONFIG
 // ------------------------------
-$layout-direction: ltr;
 @import 'config';
+
 
 // ------------------------------
 // #LIB
 // ------------------------------
-@import 'lib';
-@import '{path to edx-pattern-library Bower package}/pattern-library/sass/edx-pattern-library';
+@import 'lib';                                                      // third party libraries
+@import '../../../pattern-library/sass/edx-pattern-library';        // UXPL
+
 
 // ------------------------------
 // #EXTENSIONS
@@ -747,7 +742,6 @@ $layout-direction: ltr;
 @import 'components';
 @import 'layouts';
 @import 'views';
-@import 'print';
 @import 'overrides';
 ```
 
@@ -759,34 +753,6 @@ $layout-direction: ltr;
 * ``views`` - styling for specific views.
 * ``print`` - styling for print-specific context.
 * ``overrides`` -  Additional sass rules that must come at the end of the compilation for overriding purposes - either for temporary/specific developer styling needs or for known poorly scoped/written styling (aka shame CSS)
-
-#### Compiling a Theme on Top of an Application's Sass
-Example ``/themes/[theme-name]/[application-name]/main-ltr.scss`` compile (overriding ``application/main-ltr.css``): 
-
-```scss
-// ------------------------------
-// [theme-name] [application-name]: Main Style Compile
-
-// About: Sass compile for the [theme-name] thene of [application-name].
-
-// ------------------------------
-// #THEME - CONFIG
-// ------------------------------
-@import 'config'; // variable and utility configuration
-
-// ------------------------------
-// #CORE APPLICATION
-// ------------------------------
-@import '[path to application-name]/main-ltr'; // application's main Sass (with configuration set with !default flags)
-
-// ------------------------------
-// #THEME - OVERRIDES
-// ------------------------------
-@import 'components';
-@import 'layouts';
-@import 'views';
-@import 'overrides'; // specific overrides
-```
 
 - - -
 
@@ -1035,13 +1001,14 @@ When possible, we should apply archetype layouts to each view using a class on t
 #### Right to Left (RTL) Support
 We are using [Bi-App Sass](http://anasnakawa.github.io/bi-app-sass/) to help reverse the layout of our UI for languages that read right to left. The primary css properties that are involved in flipping are ``float``, ``margin``, ``padding``, ``text-align``, ``positioning``, ``border-left`` and ``border-right``. When using these properties, we confirm if these properties need to be flipped for right-to-left languages. If so, use the bi-app mixins instead of the regular property: value syntax. For instructions on usage, check the [bi-app readme](https://github.com/anasnakawa/bi-app-sass/blob/master/README.md).
 
-In addition to referencing the Bi-App Sass methods, we must import the correct Bi-App direction based on either RTL or LTR support in our main application compilation file with the proper suffix attached to the file. This is now done by the ``edx-pattern-library`` package by default when you import into your app's Sass compilation.
+In addition to referencing the Bi-App Sass methods, we must:
 
-**NOTE:** You however still do have to set a ``layout-direction`` Sass variable to one of two values in your main application's compilation:
+1. set a ``$layout-direction`` Sass variable to one of two values in your main application's compilation:
 
 * ``ltr`` - left-to-right direction
 * ``rtl`` - right-to-left direction
 
+2. import the correct Bi-App-Sass direction based on either RTL or LTR support in our main application compilation file with the proper suffix attached to the file. 
 
 Example ``main-ltr.scss`` compile: 
 
@@ -1051,16 +1018,20 @@ Example ``main-ltr.scss`` compile:
 
 // About: Sass compile for [application-name]. This does not contain styles for other edX products/experiences (e.g. account/onboarding).
 
+
 // ------------------------------
 // #CONFIG
 // ------------------------------
-$layout-direction: ltr;
 @import 'config';
+$layout-direction: ltr;
+
 
 // ------------------------------
-// #LIB - PATTERN-LIBRARY
+// #LIB
 // ------------------------------
+@import '../../../node_modules/bi-app-sass/bi-app/bi-app-ltr';
 @import '../../../pattern-library/sass/edx-pattern-library';
+
 
 // ------------------------------
 // #EXTENSIONS
@@ -1076,15 +1047,18 @@ Example ``main-rtl.scss`` compile:
 
 // About: Sass compile for [application-name]. This does not contain styles for other edX products/experiences (e.g. account/onboarding).
 
+
 // ------------------------------
 // #CONFIG
 // ------------------------------
-$layout-direction: rtl;
 @import 'config';
+$layout-direction: rtl;
+
 
 // ------------------------------
-// #LIB - PATTERN-LIBRARY
+// #LIB
 // ------------------------------
+@import '../../../node_modules/bi-app-sass/bi-app/bi-app-rtl';
 @import '../../../pattern-library/sass/edx-pattern-library';
 
 // ------------------------------
