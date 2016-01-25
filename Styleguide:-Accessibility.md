@@ -276,12 +276,12 @@ When using icon fonts, it's important to remember to:
 
 #### Icons with visible labels
 ```html
-<a href="#"><i class="icon fa-question-mark" aria-hidden="true"></i> Get help</a>
+<a href="#"><span class="icon fa-question-mark" aria-hidden="true"></span> Get help</a>
 ```
 
 #### Icons by themselves, without a visible label
 ```html
-<a href="#"><i class="icon fa-close" aria-hidden="true"></i> <span class="sr">Close</span></a>
+<a href="#"><span class="icon fa-close" aria-hidden="true"></span> <span class="sr">Close</span></a>
 ```
 
 #### Using `aria-hidden`
@@ -345,7 +345,7 @@ Note: edX provides an `.sr` class that can be applied to any element or content 
 
 Example:
 ```
-<i class="icon fa fa-home" aria-hidden="true"></i>
+<span class="icon fa fa-home" aria-hidden="true"></span>
 <span class="sr">Dashboard for:</span> John Smith
 ```
 
@@ -357,7 +357,7 @@ aria-hidden="true"
 
 An example of this would be:
 ```
-<i class="icon-font icon-angle" aria-hidden="true"></i>
+<span class="icon-font icon-angle" aria-hidden="true"></span>
 ```
 
 This would display the icon visually, but not announce it to screen readers. Since icon fonts often precede actual text, the text would still be announced and the action would still be clear. Hiding the icon only helps add clarity.
