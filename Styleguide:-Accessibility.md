@@ -276,17 +276,27 @@ When using icon fonts, it's important to remember to:
 
 #### Icons with visible labels
 ```html
-<a href="#"><span class="icon fa-question-mark" aria-hidden="true"></span> Get help</a>
+<div class="icon-display">
+    <span class="icon-fallback icon-fallback-text">
+        <span class="icon icon-exclamation-circle" aria-hidden="true"></span>
+        <span class="text">Error</span>
+    </span>
+</div>
 ```
 
 #### Icons by themselves, without a visible label
 ```html
-<a href="#"><span class="icon fa-close" aria-hidden="true"></span> <span class="sr">Close</span></a>
+<div class="icon-display">
+    <span class="icon-fallback icon-fallback-text">
+        <span class="icon icon-exclamation-circle" aria-hidden="true"></span>
+        <span class="text sr">Error</span>
+    </span>
+</div>
 ```
 
 #### Using `aria-hidden`
 Make sure to include `aria-hidden="true"` with _all_ icons. Otherwise screen readers may try to 
-announce the icon which could confuse users.
+announce the icon which could confuse users. Make sure there is equivalent text that explains the icon if it's being used by itself. This text may use the `.sr` class to hide it visually if only the icon is desired.
 
 ---
 
