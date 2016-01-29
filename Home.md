@@ -1,4 +1,4 @@
-Welcome to the edX UX Pattern Library wiki. We are using this space to communicate working standards, how-tos, and configuration for the static UX Pattern Library work.
+Welcome to the edX Pattern Library wiki. We are using this space to communicate working standards, how-tos, and configuration for the static Pattern Library work.
 
 ## Styleguides
 
@@ -11,7 +11,7 @@ Welcome to the edX UX Pattern Library wiki. We are using this space to communica
 
 - - -
 
-## How to Work/Develop on the UX Pattern Library Package
+## How to Work/Develop on the Pattern Library Package
 
 If you add or edit any patterns in this repo (found in ``/pattern-library/``) or change any package-centric settings (e.g. ``package.json`` or ``bower.json``), please do the following:
 
@@ -112,7 +112,7 @@ When developing changes or new work within the PLDOC, please make sure to:
 
 ## How to Use and Deploy the UXPL in your Project
 
-The UX Pattern Library is meant to be a starting UI Framework to support edX and Open edX applications and sites. To start using the UX Pattern Library in an edX/Open edX app, please follow these steps:
+The Pattern Library is meant to be a starting UI Framework to support edX and Open edX applications and sites. To start using the Pattern Library in an edX/Open edX app, please follow these steps:
 
 ### Step 0: Install Node
 You'll need to [download Node.js](https://nodejs.org/en/download/) in order to use either of the UXPL packages.
@@ -157,10 +157,10 @@ bower install edx-pattern-library --save
 
 **NOTE:** Bower recommends initializing your project as a bower project in order to manage third party dependencies such as the `edx-pattern-library` bower package. [Bower explains how to do that well with bower.json](http://bower.io/docs/creating-packages/#bowerjson).
 
-### Step 2: Use the UX Pattern Library in your project's Styling
+### Step 2: Use the Pattern Library in your project's Styling
 
-#### Use the pre-compiled UX Pattern Library CSS files (BETA)
-You can use the edX UX Pattern Library as a static CSS base alongside other CSS files. To do so add a reference in the ``<head>`` of your app's HTML
+#### Use the pre-compiled Pattern Library CSS files (BETA)
+You can use the edX Pattern Library as a static CSS base alongside other CSS files. To do so add a reference in the ``<head>`` of your app's HTML
 
 ```html
 <link rel="stylesheet" href="[path to your package manager (npm or bower) or manually managed assets]/edx-pattern-library-ltr.min.css" />
@@ -171,10 +171,10 @@ You can use the edX UX Pattern Library as a static CSS base alongside other CSS 
 * RTL and LTR support - noted by either a ``*-ltr`` or ``*-rtl`` suffix.
 * Minified and expanded CSS output formats - for production and development/debugging purposes respectively.
 
-**NOTE:** This way of using the edX UX Pattern Library is currently in beta is not as widely tested as the Sass method (described below). If you find bugs/issues, please [log them](#bugs-and-issues).
+**NOTE:** This way of using the edX Pattern Library is currently in beta is not as widely tested as the Sass method (described below). If you find bugs/issues, please [log them](#bugs-and-issues).
 
-#### Reference UX Pattern Library Partials in your Sass Compile
-You can also use the edX UX Pattern Library as part of your CSS's Sass compilation (**our preferred method**). To do so,
+#### Reference Pattern Library Partials in your Sass Compile
+You can also use the edX Pattern Library as part of your CSS's Sass compilation (**our preferred method**). To do so,
 just import all utilities (see the ``utilities`` directory) and what components  (see the ``components`` directory)  you want. 
 
 ##### Default Reference/Import
@@ -220,7 +220,7 @@ All components and utilities can be imported by default by importing the ``_edx-
 
 **NOTE**: We support right-to-left and left-to-right-based layouts. View more details on what [configuration and utilities are needed alongside the UXPL](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Sass-&-CSS#right-to-left-rtl-support)
 
-See [the UX Pattern Library Files + Application Files guidelines](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Sass-&-CSS#ux-pattern-library-files--application-files) and [example style compile](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Sass-&-CSS#main-style-compile) for more examples, details on how to use partials, and general background.
+See [the Pattern Library Files + Application Files guidelines](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Sass-&-CSS#ux-pattern-library-files--application-files) and [example style compile](https://github.com/edx/ux-pattern-library/wiki/Styleguide:-Sass-&-CSS#main-style-compile) for more examples, details on how to use partials, and general background.
 
 ##### Custom Reference/Import
 If you'd like to customize what to import, you can manually import specific elements from the edx-pattern-library package. Here's an example of customizing the default import demo above:
