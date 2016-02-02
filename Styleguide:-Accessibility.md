@@ -289,14 +289,14 @@ When using icon fonts, it's important to remember to:
 <div class="icon-display">
     <span class="icon-fallback icon-fallback-text">
         <span class="icon icon-exclamation-circle" aria-hidden="true"></span>
-        <span class="text sr">Error</span>
+        <span class="text sr-only">Error</span>
     </span>
 </div>
 ```
 
 #### Using `aria-hidden`
 Make sure to include `aria-hidden="true"` with _all_ icons. Otherwise screen readers may try to 
-announce the icon which could confuse users. Make sure there is equivalent text that explains the icon if it's being used by itself. This text may use the `.sr` class to hide it visually if only the icon is desired.
+announce the icon which could confuse users. Make sure there is equivalent text that explains the icon if it's being used by itself. This text may use the `.sr-only` class to hide it visually if only the icon is desired.
 
 ---
 
