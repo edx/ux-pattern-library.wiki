@@ -16,7 +16,7 @@ Additionally, there are two main sections you should focus on:
 
 ---
 
-## <a name="using-icon-fonts"></a> Using icon fonts
+## <a name="using-icon-fonts"></a>Using icon fonts
 
 Icons are used to make certain actions more visible at-a-glance 
 and can sometimes reduce on-screen clutter and wordiness. Icon 
