@@ -60,7 +60,7 @@ available. This is the simplest to implement.
 ```html
 <span>
     <span class="icon fa fa-pencil" aria-hidden="true"></span>
-    <span class="text">Edit</span>
+    <span class="sr-only">Edit</span>
 </span>
 ```
 
@@ -68,12 +68,5 @@ If the icon font - `fa-pencil` - doesn't load, the text "Edit" will
 appear instead, allowing this action to continue to be useful and 
 make sense.
 
-**HTML**
-```html
-<span>
-    <span class="icon fa fa-pencil" aria-hidden="true"></span>
-    <span class="text">Edit</span>
-</span>
-```
 
 Enjoy!
