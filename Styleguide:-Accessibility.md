@@ -277,20 +277,16 @@ When using icon fonts, it's important to remember to:
 #### Icons with visible labels
 ```html
 <div class="icon-display">
-    <span class="icon-fallback icon-fallback-text">
-        <span class="icon icon-exclamation-circle" aria-hidden="true"></span>
-        <span class="text">Error</span>
-    </span>
+    <span class="fa fa-exclamation-circle" aria-hidden="true"></span>
+    <span class="text">Error</span>
 </div>
 ```
 
 #### Icons by themselves, without a visible label
 ```html
 <div class="icon-display">
-    <span class="icon-fallback icon-fallback-text">
-        <span class="icon icon-exclamation-circle" aria-hidden="true"></span>
-        <span class="text sr-only">Error</span>
-    </span>
+    <span class="fa fa-exclamation-circle" aria-hidden="true"></span>
+    <span class="sr-only">Error</span>
 </div>
 ```
 
