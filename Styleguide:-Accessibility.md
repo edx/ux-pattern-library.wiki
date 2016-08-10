@@ -277,7 +277,7 @@ When using icon fonts, it's important to remember to:
 #### Icons with visible labels
 ```html
 <div class="icon-display">
-    <span class="fa fa-exclamation-circle" aria-hidden="true"></span>
+    <span class="icon fa fa-exclamation-circle" aria-hidden="true"></span>
     <span class="text">Error</span>
 </div>
 ```
@@ -285,7 +285,7 @@ When using icon fonts, it's important to remember to:
 #### Icons by themselves, without a visible label
 ```html
 <div class="icon-display">
-    <span class="fa fa-exclamation-circle" aria-hidden="true"></span>
+    <span class="icon fa fa-exclamation-circle" aria-hidden="true"></span>
     <span class="sr-only">Error</span>
 </div>
 ```
