@@ -1,3 +1,9 @@
+- - -
+
+Note: edX is adopting Bootstrap 4, and so the edX Pattern Library should be considered deprecated. To find out more, see [Bootstrap 4 (Open edX wiki)](https://openedx.atlassian.net/wiki/spaces/FEDX/pages/159174259/Bootstrap+4)
+
+- - -
+
 Welcome to the edX Pattern Library wiki. We are using this space to communicate working standards, how-tos, and configuration for the static Pattern Library work.
 
 ## Styleguides
